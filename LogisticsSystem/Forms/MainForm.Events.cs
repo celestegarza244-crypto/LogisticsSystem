@@ -45,4 +45,8 @@ public partial class MainForm
     private void btnAddRoad_Click(object? sender, EventArgs e) => Guard(AddRoad);
 
     private void btnAddVehicle_Click(object? sender, EventArgs e) => Guard(AddVehicle);
+
+    private void btnCalculateRoute_Click(object? sender, EventArgs e) => Guard(CalculateRoute);
+
+    private void btnSaveRouteSheet_Click(object? sender, EventArgs e) => Guard(SaveRouteSheet);
 }

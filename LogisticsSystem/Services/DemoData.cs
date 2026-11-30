@@ -29,5 +29,9 @@ public static class DemoData
         network.AddRoad(monclova.Index, guadalupe.Index, 6.8, true);
         network.AddRoad(castanos.Index, hidalgo.Index, 5.5, true);
         network.AddRoad(centro.Index, guadalupe.Index, 3.1, true);
+
+        // Atajos que NO son la mejor ruta: sirven para ver que Dijkstra compara alternativas (Fase 5).
+        network.AddRoad(warehouseNode.Index, centro.Index, 14.0, true);   // directo 14.0 km, pero via Monclova son 12.7 km
+        network.AddRoad(castanos.Index, guadalupe.Index, 12.0, true);
     }
 }

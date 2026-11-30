@@ -70,7 +70,7 @@ public partial class MainForm
 
         Ui.Fill(_lvNodes, rows);
         _lblNetworkInfo.Text = $"{_network.NodeCount} nodo(s), {_network.EdgeCount} arista(s) dirigida(s). " +
-                               "Dijkstra se agregará en la Fase 5.";
+                               "Calcula rutas óptimas en la pestaña 5.";
 
         object? previousOrigin = _cmbRoadFrom.SelectedItem;
         object? previousDestination = _cmbRoadTo.SelectedItem;
@@ -100,5 +100,7 @@ public partial class MainForm
         }
 
         Ui.Fill(_lvFleetEditor, fleetRows);
+
+        RefreshRoutes();
     }
 }

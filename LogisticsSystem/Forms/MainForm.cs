@@ -5,7 +5,7 @@ using LogisticsSystem.Services;
 namespace LogisticsSystem.Forms
 {
 
-    /// <summary>Ventana principal: una pestaña por área del sistema (recepción, despacho, catálogo y red/flota).</summary>
+    /// <summary>Ventana principal: una pestaña por área del sistema (recepción, despacho, catálogo, red/flota y rutas).</summary>
     public partial class MainForm : Form
     {
         private readonly PackageCatalog _catalog = new(IndexKind.HashTable);
@@ -13,6 +13,7 @@ namespace LogisticsSystem.Forms
         private readonly DistributionNetwork _network = new();
         private readonly WarehouseService _warehouse;
         private readonly DispatchService _dispatch;
+        private readonly DijkstraRouter _router;
 
         /// <summary>Construye la ventana (diseño en MainForm.Designer.cs), los servicios y los datos de demostración.</summary>
         public MainForm()
@@ -21,6 +22,7 @@ namespace LogisticsSystem.Forms
 
             _warehouse = new WarehouseService(_catalog);
             _dispatch = new DispatchService(_warehouse, _fleet);
+            _router = new DijkstraRouter(_network);
             DemoData.Seed(_warehouse, _fleet, _network);
 
             RefreshAll();

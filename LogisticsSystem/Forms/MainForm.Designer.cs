@@ -215,6 +215,34 @@ namespace LogisticsSystem.Forms
             this.colFleetEditor4 = new System.Windows.Forms.ColumnHeader();
             this.colFleetEditor5 = new System.Windows.Forms.ColumnHeader();
             this._lvFleetEditor = new System.Windows.Forms.ListView();
+            this.tabRoutes = new System.Windows.Forms.TabPage();
+            this.gbRoute = new System.Windows.Forms.GroupBox();
+            this.lblRouteFrom = new System.Windows.Forms.Label();
+            this._cmbRouteFrom = new System.Windows.Forms.ComboBox();
+            this.lblRouteTo = new System.Windows.Forms.Label();
+            this._cmbRouteTo = new System.Windows.Forms.ComboBox();
+            this.lblRouteVehicle = new System.Windows.Forms.Label();
+            this._cmbRouteVehicle = new System.Windows.Forms.ComboBox();
+            this.btnCalculateRoute = new System.Windows.Forms.Button();
+            this.btnSaveRouteSheet = new System.Windows.Forms.Button();
+            this._lblRouteSummary = new System.Windows.Forms.Label();
+            this.gbMap = new System.Windows.Forms.GroupBox();
+            this._map = new LogisticsSystem.Forms.NetworkMapPanel();
+            this.gbSheet = new System.Windows.Forms.GroupBox();
+            this._txtRouteSheet = new System.Windows.Forms.TextBox();
+            this.gbTrace = new System.Windows.Forms.GroupBox();
+            this.colTrace1 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace2 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace3 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace4 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace5 = new System.Windows.Forms.ColumnHeader();
+            this._lvTrace = new System.Windows.Forms.ListView();
+            this.gbDistances = new System.Windows.Forms.GroupBox();
+            this.colDist1 = new System.Windows.Forms.ColumnHeader();
+            this.colDist2 = new System.Windows.Forms.ColumnHeader();
+            this.colDist3 = new System.Windows.Forms.ColumnHeader();
+            this.colDist4 = new System.Windows.Forms.ColumnHeader();
+            this._lvDistances = new System.Windows.Forms.ListView();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this._statusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.tabs.SuspendLayout();
@@ -237,6 +265,12 @@ namespace LogisticsSystem.Forms
             this.gbRoad.SuspendLayout();
             this.gbNodes.SuspendLayout();
             this.gbFleetEditor.SuspendLayout();
+            this.tabRoutes.SuspendLayout();
+            this.gbRoute.SuspendLayout();
+            this.gbMap.SuspendLayout();
+            this.gbSheet.SuspendLayout();
+            this.gbTrace.SuspendLayout();
+            this.gbDistances.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -246,6 +280,7 @@ namespace LogisticsSystem.Forms
             this.tabs.Controls.Add(this.tabDispatch);
             this.tabs.Controls.Add(this.tabCatalog);
             this.tabs.Controls.Add(this.tabNetwork);
+            this.tabs.Controls.Add(this.tabRoutes);
             this.tabs.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabs.Location = new System.Drawing.Point(0, 0);
             this.tabs.SelectedIndex = 0;
@@ -1916,6 +1951,259 @@ namespace LogisticsSystem.Forms
             this._lvFleetEditor.Name = "_lvFleetEditor";
             this._lvFleetEditor.TabIndex = 7;
             // 
+            // tabRoutes
+            // 
+            this.tabRoutes.Controls.Add(this.gbRoute);
+            this.tabRoutes.Controls.Add(this.gbMap);
+            this.tabRoutes.Controls.Add(this.gbSheet);
+            this.tabRoutes.Controls.Add(this.gbTrace);
+            this.tabRoutes.Controls.Add(this.gbDistances);
+            this.tabRoutes.UseVisualStyleBackColor = true;
+            this.tabRoutes.Text = "5. Rutas (Fase 5)";
+            this.tabRoutes.Name = "tabRoutes";
+            this.tabRoutes.TabIndex = 4;
+            // 
+            // gbRoute
+            // 
+            this.gbRoute.Controls.Add(this.lblRouteFrom);
+            this.gbRoute.Controls.Add(this._cmbRouteFrom);
+            this.gbRoute.Controls.Add(this.lblRouteTo);
+            this.gbRoute.Controls.Add(this._cmbRouteTo);
+            this.gbRoute.Controls.Add(this.lblRouteVehicle);
+            this.gbRoute.Controls.Add(this._cmbRouteVehicle);
+            this.gbRoute.Controls.Add(this.btnCalculateRoute);
+            this.gbRoute.Controls.Add(this.btnSaveRouteSheet);
+            this.gbRoute.Controls.Add(this._lblRouteSummary);
+            this.gbRoute.Location = new System.Drawing.Point(10, 10);
+            this.gbRoute.Size = new System.Drawing.Size(1150, 88);
+            this.gbRoute.TabStop = false;
+            this.gbRoute.Text = "Ruta óptima (algoritmo de Dijkstra)";
+            this.gbRoute.Name = "gbRoute";
+            this.gbRoute.TabIndex = 0;
+            // 
+            // lblRouteFrom
+            // 
+            this.lblRouteFrom.AutoSize = false;
+            this.lblRouteFrom.Location = new System.Drawing.Point(15, 31);
+            this.lblRouteFrom.Size = new System.Drawing.Size(45, 20);
+            this.lblRouteFrom.Text = "Origen";
+            this.lblRouteFrom.Name = "lblRouteFrom";
+            this.lblRouteFrom.TabIndex = 0;
+            // 
+            // _cmbRouteFrom
+            // 
+            this._cmbRouteFrom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRouteFrom.FormattingEnabled = true;
+            this._cmbRouteFrom.Location = new System.Drawing.Point(65, 28);
+            this._cmbRouteFrom.Size = new System.Drawing.Size(235, 23);
+            this._cmbRouteFrom.Name = "_cmbRouteFrom";
+            this._cmbRouteFrom.TabIndex = 1;
+            // 
+            // lblRouteTo
+            // 
+            this.lblRouteTo.AutoSize = false;
+            this.lblRouteTo.Location = new System.Drawing.Point(312, 31);
+            this.lblRouteTo.Size = new System.Drawing.Size(50, 20);
+            this.lblRouteTo.Text = "Destino";
+            this.lblRouteTo.Name = "lblRouteTo";
+            this.lblRouteTo.TabIndex = 2;
+            // 
+            // _cmbRouteTo
+            // 
+            this._cmbRouteTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRouteTo.FormattingEnabled = true;
+            this._cmbRouteTo.Location = new System.Drawing.Point(365, 28);
+            this._cmbRouteTo.Size = new System.Drawing.Size(235, 23);
+            this._cmbRouteTo.Name = "_cmbRouteTo";
+            this._cmbRouteTo.TabIndex = 3;
+            // 
+            // lblRouteVehicle
+            // 
+            this.lblRouteVehicle.AutoSize = false;
+            this.lblRouteVehicle.Location = new System.Drawing.Point(612, 31);
+            this.lblRouteVehicle.Size = new System.Drawing.Size(55, 20);
+            this.lblRouteVehicle.Text = "Vehículo";
+            this.lblRouteVehicle.Name = "lblRouteVehicle";
+            this.lblRouteVehicle.TabIndex = 4;
+            // 
+            // _cmbRouteVehicle
+            // 
+            this._cmbRouteVehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRouteVehicle.FormattingEnabled = true;
+            this._cmbRouteVehicle.Location = new System.Drawing.Point(672, 28);
+            this._cmbRouteVehicle.Size = new System.Drawing.Size(150, 23);
+            this._cmbRouteVehicle.Name = "_cmbRouteVehicle";
+            this._cmbRouteVehicle.TabIndex = 5;
+            // 
+            // btnCalculateRoute
+            // 
+            this.btnCalculateRoute.Location = new System.Drawing.Point(835, 26);
+            this.btnCalculateRoute.Size = new System.Drawing.Size(160, 28);
+            this.btnCalculateRoute.Text = "Calcular ruta óptima";
+            this.btnCalculateRoute.UseVisualStyleBackColor = true;
+            this.btnCalculateRoute.Name = "btnCalculateRoute";
+            this.btnCalculateRoute.TabIndex = 6;
+            this.btnCalculateRoute.Click += new System.EventHandler(this.btnCalculateRoute_Click);
+            // 
+            // btnSaveRouteSheet
+            // 
+            this.btnSaveRouteSheet.Location = new System.Drawing.Point(1005, 26);
+            this.btnSaveRouteSheet.Size = new System.Drawing.Size(130, 28);
+            this.btnSaveRouteSheet.Text = "Guardar hoja (.txt)";
+            this.btnSaveRouteSheet.UseVisualStyleBackColor = true;
+            this.btnSaveRouteSheet.Name = "btnSaveRouteSheet";
+            this.btnSaveRouteSheet.TabIndex = 7;
+            this.btnSaveRouteSheet.Click += new System.EventHandler(this.btnSaveRouteSheet_Click);
+            // 
+            // _lblRouteSummary
+            // 
+            this._lblRouteSummary.AutoSize = false;
+            this._lblRouteSummary.Location = new System.Drawing.Point(15, 62);
+            this._lblRouteSummary.Size = new System.Drawing.Size(1120, 20);
+            this._lblRouteSummary.Text = "Elige origen y destino y presiona \"Calcular ruta óptima\".";
+            this._lblRouteSummary.Name = "_lblRouteSummary";
+            this._lblRouteSummary.TabIndex = 8;
+            // 
+            // gbMap
+            // 
+            this.gbMap.Controls.Add(this._map);
+            this.gbMap.Location = new System.Drawing.Point(10, 104);
+            this.gbMap.Size = new System.Drawing.Size(610, 282);
+            this.gbMap.TabStop = false;
+            this.gbMap.Text = "Demostración gráfica (la ruta óptima en rojo)";
+            this.gbMap.Name = "gbMap";
+            this.gbMap.TabIndex = 1;
+            // 
+            // _map
+            // 
+            this._map.Location = new System.Drawing.Point(10, 22);
+            this._map.Size = new System.Drawing.Size(590, 250);
+            this._map.Name = "_map";
+            this._map.TabIndex = 0;
+            // 
+            // gbSheet
+            // 
+            this.gbSheet.Controls.Add(this._txtRouteSheet);
+            this.gbSheet.Location = new System.Drawing.Point(630, 104);
+            this.gbSheet.Size = new System.Drawing.Size(530, 282);
+            this.gbSheet.TabStop = false;
+            this.gbSheet.Text = "Hoja de ruta del transportista (recorrido recursivo del camino mínimo)";
+            this.gbSheet.Name = "gbSheet";
+            this.gbSheet.TabIndex = 2;
+            // 
+            // _txtRouteSheet
+            // 
+            this._txtRouteSheet.BackColor = System.Drawing.Color.White;
+            this._txtRouteSheet.Font = new System.Drawing.Font("Consolas", 9F);
+            this._txtRouteSheet.Location = new System.Drawing.Point(10, 22);
+            this._txtRouteSheet.Multiline = true;
+            this._txtRouteSheet.ReadOnly = true;
+            this._txtRouteSheet.ScrollBars = System.Windows.Forms.ScrollBars.Both;
+            this._txtRouteSheet.Size = new System.Drawing.Size(510, 250);
+            this._txtRouteSheet.WordWrap = false;
+            this._txtRouteSheet.Name = "_txtRouteSheet";
+            this._txtRouteSheet.TabIndex = 0;
+            // 
+            // gbTrace
+            // 
+            this.gbTrace.Controls.Add(this._lvTrace);
+            this.gbTrace.Location = new System.Drawing.Point(10, 392);
+            this.gbTrace.Size = new System.Drawing.Size(760, 252);
+            this.gbTrace.TabStop = false;
+            this.gbTrace.Text = "Traza de ejecución de Dijkstra (filas rosadas: nodos de la ruta)";
+            this.gbTrace.Name = "gbTrace";
+            this.gbTrace.TabIndex = 3;
+            // 
+            // colTrace1
+            // 
+            this.colTrace1.Text = "Paso";
+            this.colTrace1.Width = 45;
+            this.colTrace1.Name = "colTrace1";
+            // 
+            // colTrace2
+            // 
+            this.colTrace2.Text = "Nodo extraído";
+            this.colTrace2.Width = 165;
+            this.colTrace2.Name = "colTrace2";
+            // 
+            // colTrace3
+            // 
+            this.colTrace3.Text = "Dist. final";
+            this.colTrace3.Width = 70;
+            this.colTrace3.Name = "colTrace3";
+            // 
+            // colTrace4
+            // 
+            this.colTrace4.Text = "Aristas relajadas (antes -> nuevo)";
+            this.colTrace4.Width = 300;
+            this.colTrace4.Name = "colTrace4";
+            // 
+            // colTrace5
+            // 
+            this.colTrace5.Text = "Cola de prioridad (nodo y km)";
+            this.colTrace5.Width = 160;
+            this.colTrace5.Name = "colTrace5";
+            // 
+            // _lvTrace
+            // 
+            this._lvTrace.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colTrace1, this.colTrace2, this.colTrace3, this.colTrace4, this.colTrace5 });
+            this._lvTrace.FullRowSelect = true;
+            this._lvTrace.GridLines = true;
+            this._lvTrace.HideSelection = false;
+            this._lvTrace.Location = new System.Drawing.Point(10, 22);
+            this._lvTrace.MultiSelect = false;
+            this._lvTrace.Size = new System.Drawing.Size(740, 220);
+            this._lvTrace.View = System.Windows.Forms.View.Details;
+            this._lvTrace.Name = "_lvTrace";
+            this._lvTrace.TabIndex = 0;
+            // 
+            // gbDistances
+            // 
+            this.gbDistances.Controls.Add(this._lvDistances);
+            this.gbDistances.Location = new System.Drawing.Point(780, 392);
+            this.gbDistances.Size = new System.Drawing.Size(380, 252);
+            this.gbDistances.TabStop = false;
+            this.gbDistances.Text = "Distancias mínimas desde el origen";
+            this.gbDistances.Name = "gbDistances";
+            this.gbDistances.TabIndex = 4;
+            // 
+            // colDist1
+            // 
+            this.colDist1.Text = "Nodo";
+            this.colDist1.Width = 165;
+            this.colDist1.Name = "colDist1";
+            // 
+            // colDist2
+            // 
+            this.colDist2.Text = "Distancia (km)";
+            this.colDist2.Width = 90;
+            this.colDist2.Name = "colDist2";
+            // 
+            // colDist3
+            // 
+            this.colDist3.Text = "Previo";
+            this.colDist3.Width = 50;
+            this.colDist3.Name = "colDist3";
+            // 
+            // colDist4
+            // 
+            this.colDist4.Text = "En ruta";
+            this.colDist4.Width = 55;
+            this.colDist4.Name = "colDist4";
+            // 
+            // _lvDistances
+            // 
+            this._lvDistances.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colDist1, this.colDist2, this.colDist3, this.colDist4 });
+            this._lvDistances.FullRowSelect = true;
+            this._lvDistances.GridLines = true;
+            this._lvDistances.HideSelection = false;
+            this._lvDistances.Location = new System.Drawing.Point(10, 22);
+            this._lvDistances.MultiSelect = false;
+            this._lvDistances.Size = new System.Drawing.Size(360, 220);
+            this._lvDistances.View = System.Windows.Forms.View.Details;
+            this._lvDistances.Name = "_lvDistances";
+            this._lvDistances.TabIndex = 0;
+            // 
             // statusStrip
             // 
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this._statusLabel });
@@ -1940,6 +2228,12 @@ namespace LogisticsSystem.Forms
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sistema de Gestión Logística y Enrutamiento Dinámico";
             this.statusStrip.ResumeLayout(false);
+            this.gbDistances.ResumeLayout(false);
+            this.gbTrace.ResumeLayout(false);
+            this.gbSheet.ResumeLayout(false);
+            this.gbMap.ResumeLayout(false);
+            this.gbRoute.ResumeLayout(false);
+            this.tabRoutes.ResumeLayout(false);
             this.gbFleetEditor.ResumeLayout(false);
             this.gbNodes.ResumeLayout(false);
             this.gbRoad.ResumeLayout(false);
@@ -2159,6 +2453,34 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colFleetEditor4;
         private System.Windows.Forms.ColumnHeader colFleetEditor5;
         private System.Windows.Forms.ListView _lvFleetEditor;
+        private System.Windows.Forms.TabPage tabRoutes;
+        private System.Windows.Forms.GroupBox gbRoute;
+        private System.Windows.Forms.Label lblRouteFrom;
+        private System.Windows.Forms.ComboBox _cmbRouteFrom;
+        private System.Windows.Forms.Label lblRouteTo;
+        private System.Windows.Forms.ComboBox _cmbRouteTo;
+        private System.Windows.Forms.Label lblRouteVehicle;
+        private System.Windows.Forms.ComboBox _cmbRouteVehicle;
+        private System.Windows.Forms.Button btnCalculateRoute;
+        private System.Windows.Forms.Button btnSaveRouteSheet;
+        private System.Windows.Forms.Label _lblRouteSummary;
+        private System.Windows.Forms.GroupBox gbMap;
+        private LogisticsSystem.Forms.NetworkMapPanel _map;
+        private System.Windows.Forms.GroupBox gbSheet;
+        private System.Windows.Forms.TextBox _txtRouteSheet;
+        private System.Windows.Forms.GroupBox gbTrace;
+        private System.Windows.Forms.ColumnHeader colTrace1;
+        private System.Windows.Forms.ColumnHeader colTrace2;
+        private System.Windows.Forms.ColumnHeader colTrace3;
+        private System.Windows.Forms.ColumnHeader colTrace4;
+        private System.Windows.Forms.ColumnHeader colTrace5;
+        private System.Windows.Forms.ListView _lvTrace;
+        private System.Windows.Forms.GroupBox gbDistances;
+        private System.Windows.Forms.ColumnHeader colDist1;
+        private System.Windows.Forms.ColumnHeader colDist2;
+        private System.Windows.Forms.ColumnHeader colDist3;
+        private System.Windows.Forms.ColumnHeader colDist4;
+        private System.Windows.Forms.ListView _lvDistances;
         private System.Windows.Forms.StatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel _statusLabel;
     }

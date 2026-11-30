@@ -5,7 +5,7 @@ namespace LogisticsSystem.Services;
 
 /// <summary>
 /// Weighted graph of the logistics network (adjacency lists). Phase 2 provides the vertices and edges;
-/// the shortest-path algorithm (Dijkstra) is added in Phase 5.
+/// the shortest-path algorithm lives in <see cref="DijkstraRouter"/> (Phase 5) and reads this graph.
 /// </summary>
 public sealed class DistributionNetwork
 {
