@@ -1,0 +1,240 @@
+﻿using LogisticsSystem.Abstractions;
+using LogisticsSystem.DataStructures;
+using LogisticsSystem.Models;
+
+namespace LogisticsSystem.Services;
+
+/// <summary>
+/// Dispatch module: priority queue of orders, assignment to vehicles (load module) and revert of
+/// operations through the audit stack.
+/// </summary>
+public sealed class DispatchService
+{
+    private readonly WarehouseService _warehouse;
+    private readonly IPriorityQueue<Order> _queue = new BinaryHeapPriorityQueue<Order>();
+
+    /// <summary>Creates the service.</summary>
+    public DispatchService(WarehouseService warehouse, VehicleFleet fleet)
+    {
+        _warehouse = warehouse;
+        Fleet = fleet;
+    }
+
+    /// <summary>Fleet used to assign loads.</summary>
+    public VehicleFleet Fleet { get; }
+
+    /// <summary>Audit stack.</summary>
+    public AuditLog Audit { get; } = new();
+
+    /// <summary>When true, new orders move from the reception buffer to the priority queue immediately.</summary>
+    public bool AutoRelease { get; set; } = true;
+
+    /// <summary>Number of orders waiting in the priority queue.</summary>
+    public int QueuedCount => _queue.Count;
+
+    /// <summary>Orders in dispatch order (express first, then FIFO).</summary>
+    public Order[] GetQueueSnapshot() => _queue.ToSortedArray();
+
+    /// <summary>Registers an order (reception buffer + audit) and optionally releases it to the queue.</summary>
+    public Order SubmitOrder(Customer customer, PackageDraft[] drafts)
+    {
+        Order order = _warehouse.CreateOrder(customer, drafts);
+        Audit.Record(OperationType.OrderRegistered, order, ShipmentStatus.Received, null,
+            $"Pedido {order.Id} registrado para {customer.Name} ({order.PackageCount} paquete(s), {order.Service}).");
+
+        if (AutoRelease)
+        {
+            MoveToQueue(order, recordAudit: false);
+        }
+
+        return order;
+    }
+
+    /// <summary>Moves every order of the reception buffer into the priority queue (FIFO order). Returns how many.</summary>
+    public int ReleaseAll()
+    {
+        Order[] waiting = _warehouse.Buffer.ToArray();
+        foreach (Order order in waiting)
+        {
+            MoveToQueue(order, recordAudit: true);
+        }
+
+        return waiting.Length;
+    }
+
+    /// <summary>
+    /// Takes the highest-priority order and assigns it to the best-fit vehicle.
+    /// The order is only removed from the queue when a vehicle can carry it.
+    /// </summary>
+    public DispatchResult DispatchNext()
+    {
+        if (_queue.IsEmpty)
+        {
+            return new DispatchResult(DispatchOutcome.QueueEmpty, null, null, "No hay pedidos en espera de despacho.");
+        }
+
+        Order next = _queue.Peek();
+        Vehicle? vehicle = Fleet.FindBestFit(next.TotalWeightKg);
+        if (vehicle is null)
+        {
+            return new DispatchResult(DispatchOutcome.NoVehicleAvailable, next, null,
+                $"Ningún vehículo tiene {next.TotalWeightKg:0.##} kg disponibles para {next.Id}. El pedido permanece al inicio de la cola.");
+        }
+
+        _queue.Dequeue();
+        vehicle.Load(next);
+        next.SetStatus(ShipmentStatus.Dispatched);
+        Audit.Record(OperationType.Dispatch, next, ShipmentStatus.Queued, vehicle,
+            $"Pedido {next.Id} ({next.Service}) asignado al vehículo {vehicle.Plate}.");
+
+        return new DispatchResult(DispatchOutcome.Dispatched, next, vehicle,
+            $"Pedido {next.Id} ({next.Service}, {next.TotalWeightKg:0.##} kg) asignado a {vehicle.Plate}.");
+    }
+
+    /// <summary>Cancels an order that has not been dispatched yet.</summary>
+    public void Cancel(Order order)
+    {
+        ArgumentNullException.ThrowIfNull(order);
+        ShipmentStatus previous = order.Status;
+        if (previous == ShipmentStatus.Received)
+        {
+            _warehouse.Buffer.Remove(order);
+        }
+        else if (previous == ShipmentStatus.Queued)
+        {
+            _queue.Remove(order);
+        }
+        else
+        {
+            throw new InvalidOperationException("Solo se pueden cancelar los pedidos que esperan en el buffer o en la cola.");
+        }
+
+        order.SetStatus(ShipmentStatus.Cancelled);
+        Audit.Record(OperationType.Cancellation, order, previous, null, $"Pedido {order.Id} cancelado.");
+    }
+
+    /// <summary>Marks a dispatched order as delivered.</summary>
+    public void MarkDelivered(Order order)
+    {
+        ArgumentNullException.ThrowIfNull(order);
+        if (order.Status != ShipmentStatus.Dispatched)
+        {
+            throw new InvalidOperationException("Solo los pedidos despachados pueden marcarse como entregados.");
+        }
+
+        order.SetStatus(ShipmentStatus.Delivered);
+        Audit.Record(OperationType.StatusChange, order, ShipmentStatus.Dispatched, null,
+            $"Pedido {order.Id} entregado.");
+    }
+
+    /// <summary>Reverts the last recorded operation (pop of the audit stack) and returns it.</summary>
+    public AuditEntry Undo()
+    {
+        if (Audit.IsEmpty)
+        {
+            throw new EmptyStructureException("pila de auditoría");
+        }
+
+        AuditEntry entry = Audit.Peek();
+        Revert(entry);   // if it fails, the entry stays in the stack
+        Audit.Pop();
+        return entry;
+    }
+
+    private void MoveToQueue(Order order, bool recordAudit)
+    {
+        if (!_warehouse.Buffer.Remove(order))
+        {
+            throw new InvalidOperationException($"El pedido {order.Id} no está en el buffer de recepción.");
+        }
+
+        order.SetStatus(ShipmentStatus.Queued);
+        _queue.Enqueue(order);
+        if (recordAudit)
+        {
+            Audit.Record(OperationType.StatusChange, order, ShipmentStatus.Received, null,
+                $"Pedido {order.Id} liberado a la cola de prioridad.");
+        }
+    }
+
+    private void Revert(AuditEntry entry)
+    {
+        Order order = entry.Order;
+        switch (entry.Type)
+        {
+            case OperationType.OrderRegistered:
+                if (order.Status == ShipmentStatus.Received)
+                {
+                    _warehouse.Buffer.Remove(order);
+                }
+                else if (order.Status == ShipmentStatus.Queued)
+                {
+                    _queue.Remove(order);
+                }
+                else
+                {
+                    throw new InvalidOperationException("El registro no se puede revertir porque el pedido ya salió de la cola.");
+                }
+
+                foreach (Package package in order.GetPackages())
+                {
+                    _warehouse.Catalog.Remove(package.TrackingNumber);
+                }
+
+                order.SetStatus(ShipmentStatus.Cancelled);
+                break;
+
+            case OperationType.StatusChange:
+                if (order.Status == ShipmentStatus.Queued && entry.PreviousStatus == ShipmentStatus.Received)
+                {
+                    if (!_warehouse.Buffer.TryEnqueue(order))
+                    {
+                        throw new StructureFullException("buffer de recepción");
+                    }
+
+                    _queue.Remove(order);
+                    order.SetStatus(ShipmentStatus.Received);
+                }
+                else if (order.Status == ShipmentStatus.Delivered && entry.PreviousStatus == ShipmentStatus.Dispatched)
+                {
+                    order.SetStatus(ShipmentStatus.Dispatched);
+                }
+                else
+                {
+                    throw new InvalidOperationException("Este cambio de estado no se puede revertir.");
+                }
+
+                break;
+
+            case OperationType.Dispatch:
+                if (entry.Vehicle is null)
+                {
+                    throw new InvalidOperationException("La entrada de auditoría no tiene vehículo.");
+                }
+
+                entry.Vehicle.Unload(order);
+                order.SetStatus(ShipmentStatus.Queued);
+                _queue.Enqueue(order);
+                break;
+
+            case OperationType.Cancellation:
+                if (entry.PreviousStatus == ShipmentStatus.Received)
+                {
+                    if (!_warehouse.Buffer.TryEnqueue(order))
+                    {
+                        throw new StructureFullException("buffer de recepción");
+                    }
+                }
+                else
+                {
+                    _queue.Enqueue(order);
+                }
+
+                order.SetStatus(entry.PreviousStatus);
+                break;
+
+            default:
+                throw new InvalidOperationException("Operación desconocida.");
+        }
+    }
+}

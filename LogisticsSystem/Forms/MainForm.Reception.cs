@@ -1,0 +1,150 @@
+﻿using LogisticsSystem.DataStructures;
+using LogisticsSystem.Models;
+
+namespace LogisticsSystem.Forms;
+
+public partial class MainForm
+{
+    private readonly DynamicArray<PackageDraft> _drafts = new();
+
+    private void RegisterCustomer()
+    {
+        Customer customer = _warehouse.RegisterCustomer(_txtCustomerName.Text, _txtCustomerPhone.Text, _txtCustomerAddress.Text);
+        _txtCustomerName.Clear();
+        _txtCustomerPhone.Clear();
+        _txtCustomerAddress.Clear();
+        RefreshCustomers();
+        SetStatus($"Cliente {customer.Id} registrado.");
+    }
+
+    private void AddDraftPackage()
+    {
+        if (!Ui.TryParseDouble(_txtWeight.Text, out double weight)
+            || !Ui.TryParseDouble(_txtLength.Text, out double length)
+            || !Ui.TryParseDouble(_txtWidth.Text, out double width)
+            || !Ui.TryParseDouble(_txtHeight.Text, out double height))
+        {
+            throw new ArgumentException("El peso y las dimensiones deben ser números válidos.");
+        }
+
+        ServiceType service = _cmbService.SelectedIndex == 1 ? ServiceType.Express : ServiceType.Standard;
+        PackageDraft draft = new(weight, length, width, height, _txtZip.Text.Trim(), service);
+        draft.Validate();
+        _drafts.Add(draft);
+        RefreshDraft();
+        SetStatus($"Paquete agregado al borrador ({_drafts.Count} en total).");
+    }
+
+    private void RemoveDraftPackage()
+    {
+        if (_lvDraft.SelectedIndices.Count == 0)
+        {
+            throw new InvalidOperationException("Primero selecciona un paquete del borrador.");
+        }
+
+        _drafts.RemoveAt(_lvDraft.SelectedIndices[0]);
+        RefreshDraft();
+    }
+
+    private void CreateOrder()
+    {
+        if (_cmbOrderCustomer.SelectedItem is not Customer customer)
+        {
+            throw new InvalidOperationException("Primero selecciona un cliente (registra uno si la lista está vacía).");
+        }
+
+        _dispatch.AutoRelease = _chkAutoRelease.Checked;
+        Order order = _dispatch.SubmitOrder(customer, _drafts.ToArray());
+        _drafts.Clear();
+        RefreshDraft();
+        RefreshAll();
+        SetStatus($"Pedido {order.Id} creado: {order.PackageCount} paquete(s), {order.Service}, {order.TotalWeightKg:0.##} kg.");
+    }
+
+    private void ApplyBuffer()
+    {
+        if (!int.TryParse(_txtBufferCapacity.Text, out int capacity) || capacity < 1 || capacity > 100_000)
+        {
+            throw new ArgumentException("La capacidad debe ser un entero entre 1 y 100,000.");
+        }
+
+        bool dynamicMode = _cmbBufferKind.SelectedIndex == 1;
+        if (!_warehouse.ConfigureBuffer(dynamicMode, capacity))
+        {
+            throw new InvalidOperationException(
+                "El buffer debe estar vacío antes de reemplazarlo. Libera o cancela primero los pedidos en espera.");
+        }
+
+        RefreshBuffer();
+        SetStatus($"Buffer {_warehouse.Buffer.Kind} configurado con {capacity} espacio(s).");
+    }
+
+    private void ReleaseAll()
+    {
+        int released = _dispatch.ReleaseAll();
+        RefreshAll();
+        SetStatus($"{released} pedido(s) liberado(s) a la cola de prioridad.");
+    }
+
+    private void RefreshDraft()
+    {
+        PackageDraft[] drafts = _drafts.ToArray();
+        ListViewItem[] rows = new ListViewItem[drafts.Length];
+        for (int i = 0; i < drafts.Length; i++)
+        {
+            PackageDraft d = drafts[i];
+            rows[i] = Ui.Row(d, d.WeightKg.ToString("0.##"), d.LengthCm.ToString("0.##"), d.WidthCm.ToString("0.##"),
+                d.HeightCm.ToString("0.##"), d.DestinationZip, ServiceText(d.Service));
+        }
+
+        Ui.Fill(_lvDraft, rows);
+    }
+
+    private void RefreshCustomers()
+    {
+        Customer[] customers = _warehouse.GetCustomers();
+        ListViewItem[] rows = new ListViewItem[customers.Length];
+        for (int i = 0; i < customers.Length; i++)
+        {
+            Customer c = customers[i];
+            rows[i] = Ui.Row(c, c.Id, c.Name, c.Phone, c.Address);
+        }
+
+        Ui.Fill(_lvCustomers, rows);
+
+        object? selected = _cmbOrderCustomer.SelectedItem;
+        _cmbOrderCustomer.Items.Clear();
+        foreach (Customer customer in customers)
+        {
+            _cmbOrderCustomer.Items.Add(customer);
+        }
+
+        if (selected is not null && _cmbOrderCustomer.Items.Contains(selected))
+        {
+            _cmbOrderCustomer.SelectedItem = selected;
+        }
+        else if (_cmbOrderCustomer.Items.Count > 0)
+        {
+            _cmbOrderCustomer.SelectedIndex = 0;
+        }
+    }
+
+    private void RefreshBuffer()
+    {
+        var buffer = _warehouse.Buffer;
+        _lblBufferInfo.Text = $"Buffer {buffer.Kind}: {buffer.Count} / {buffer.Capacity} espacios usados   |   " +
+                              $"arreglo interno: aprox. {buffer.EstimatedMemoryBytes:N0} bytes";
+        _barBuffer.Value = buffer.Capacity == 0 ? 0 : Math.Min(100, buffer.Count * 100 / buffer.Capacity);
+
+        Order[] waiting = buffer.ToArray();
+        ListViewItem[] rows = new ListViewItem[waiting.Length];
+        for (int i = 0; i < waiting.Length; i++)
+        {
+            Order o = waiting[i];
+            rows[i] = Ui.Row(o, o.Id, o.Customer.Name, ServiceText(o.Service), o.PackageCount.ToString(),
+                o.TotalWeightKg.ToString("0.##"), o.Status.ToString(), o.ArrivalSequence.ToString());
+        }
+
+        Ui.Fill(_lvBuffer, rows);
+    }
+}

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <RootNamespace>LogisticsSystem</RootNamespace>
+    <AssemblyName>LogisticsSystem</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Antes de compilar, cierra cualquier instancia anterior del programa que siga abierta.
+       Si el .exe esta en uso, Windows lo bloquea y Visual Studio muestra
+       "Errores de compilacion. Desea continuar y ejecutar la ultima version generada correctamente?". -->
+  <Target Name="CerrarInstanciaAnterior" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="taskkill /F /IM $(AssemblyName).exe /T" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" ContinueOnError="true" />
+  </Target>
+
+</Project>
