@@ -49,4 +49,10 @@ public partial class MainForm
     private void btnCalculateRoute_Click(object? sender, EventArgs e) => Guard(CalculateRoute);
 
     private void btnSaveRouteSheet_Click(object? sender, EventArgs e) => Guard(SaveRouteSheet);
+
+    private void btnSortCatalog_Click(object? sender, EventArgs e) => Guard(SortCatalog);
+
+    private async void btnSortBenchmark_Click(object? sender, EventArgs e) => await RunSortBenchmarkAsync();
+
+    private void btnSortExport_Click(object? sender, EventArgs e) => Guard(SaveSortBenchmark);
 }

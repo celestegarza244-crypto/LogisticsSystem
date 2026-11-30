@@ -2,7 +2,7 @@
 
 Integrative project (Data Structures + Software Engineering) - Tecnologico Nacional de Mexico, Computer Engineering, 3rd semester.
 
-Windows Forms application written in C# on **.NET 10**. This repository contains **Phases 2, 3, 4 and 5**:
+Windows Forms application written in C# on **.NET 10**. This repository contains **Phases 2, 3, 4, 5 and 6**:
 
 | Phase | Content | Main files |
 |-------|---------|-----------|
@@ -10,6 +10,7 @@ Windows Forms application written in C# on **.NET 10**. This repository contains
 | 3 | Priority queue (binary heap), audit stack with undo, integration with vehicle load assignment | `BinaryHeapPriorityQueue.cs`, `LinkedStack.cs`, `AuditLog.cs`, `DispatchService.cs` |
 | 4 | Package index (BST and hash table with chaining), sequential baseline and benchmark | `BinarySearchTree.cs`, `ChainedHashTable.cs`, `SequentialIndex.cs`, `PackageCatalog.cs`, `SearchBenchmark.cs` |
 | 5 | Weighted graph routing: Dijkstra with our own binary heap, recursive reconstruction of the minimum path, driver's route sheet, step-by-step trace and network map | `IRouteFinder.cs`, `DijkstraRouter.cs`, `PathReconstructor.cs`, `RouteSheetBuilder.cs`, `RouteResult.cs`, `DijkstraStep.cs`, `RouteLeg.cs`, `NetworkMapPanel.cs`, `MainForm.Routes.cs` |
+| 6 | Mass sorting: QuickSort (median of three, recursion on the smaller part, insertion sort for small partitions), MergeSort and InsertionSort as references, package comparers by weight / ZIP code / urgency, automated benchmark with 10,000, 50,000 and 100,000 packages and log-log chart | `ISortAlgorithm.cs`, `QuickSorter.cs`, `MergeSorter.cs`, `InsertionSorter.cs`, `PackageComparers.cs`, `CountingComparer.cs`, `SortSupport.cs`, `SortBenchmark.cs`, `SortBenchmarkChart.cs`, `MainForm.Sorting.cs` |
 
 ## Requirements
 - Windows 10/11
@@ -30,6 +31,7 @@ No native collections (`List`, `Stack`, `Queue`, `Dictionary`, `PriorityQueue`) 
 3. **Catalog tab**: search / delete / update packages by guide, switch between BST and hash table, generate demo data and run the benchmark (10,000, 50,000 and 100,000 elements).
 4. **Network tab**: add nodes, roads and vehicles.
 5. **Routes tab**: pick an origin and a destination (and optionally a vehicle) and press *Calcular ruta óptima*. You get the network map with the optimal route in red, the driver's route sheet (can be saved as `.txt`), the step-by-step Dijkstra trace and the table of minimum distances from the origin. If the destination is unreachable (disconnected network) the application says so instead of failing. Tip: add a node without roads in the Network tab to see that case.
+6. **Sorting tab**: choose a criterion (weight, ZIP code or urgency) and an algorithm and press *Ordenar catálogo* to sort the packages of the catalog (generate demo packages in the Catalog tab first); the time and the number of comparisons are shown. *Ejecutar prueba* runs QuickSort, MergeSort and InsertionSort with 10,000, 50,000 and 100,000 packages (median of several repetitions), draws the log-log chart against the theoretical curves and can export the results to CSV. Run it in **Release** mode for reliable times.
 
 All data is fictitious (Ley Federal de Proteccion de Datos Personales).
 

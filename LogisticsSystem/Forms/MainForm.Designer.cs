@@ -243,6 +243,40 @@ namespace LogisticsSystem.Forms
             this.colDist3 = new System.Windows.Forms.ColumnHeader();
             this.colDist4 = new System.Windows.Forms.ColumnHeader();
             this._lvDistances = new System.Windows.Forms.ListView();
+            this.tabSorting = new System.Windows.Forms.TabPage();
+            this.gbSortBatch = new System.Windows.Forms.GroupBox();
+            this.lblSortCriterion = new System.Windows.Forms.Label();
+            this._cmbSortCriterion = new System.Windows.Forms.ComboBox();
+            this.lblSortAlgorithm = new System.Windows.Forms.Label();
+            this._cmbSortAlgorithm = new System.Windows.Forms.ComboBox();
+            this.btnSortCatalog = new System.Windows.Forms.Button();
+            this._lblSortResult = new System.Windows.Forms.Label();
+            this.colSorted1 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted2 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted3 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted4 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted5 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted6 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted7 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted8 = new System.Windows.Forms.ColumnHeader();
+            this._lvSortedCatalog = new System.Windows.Forms.ListView();
+            this.gbSortBench = new System.Windows.Forms.GroupBox();
+            this.lblSortReps = new System.Windows.Forms.Label();
+            this._txtSortReps = new System.Windows.Forms.TextBox();
+            this._chkSortQuadratic = new System.Windows.Forms.CheckBox();
+            this.btnSortBenchmark = new System.Windows.Forms.Button();
+            this.btnSortExport = new System.Windows.Forms.Button();
+            this._lblSortBenchmark = new System.Windows.Forms.Label();
+            this.colSortBench1 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench2 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench3 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench4 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench5 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench6 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench7 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench8 = new System.Windows.Forms.ColumnHeader();
+            this._lvSortBench = new System.Windows.Forms.ListView();
+            this._sortChart = new LogisticsSystem.Forms.SortBenchmarkChart();
             this.statusStrip = new System.Windows.Forms.StatusStrip();
             this._statusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.tabs.SuspendLayout();
@@ -271,6 +305,9 @@ namespace LogisticsSystem.Forms
             this.gbSheet.SuspendLayout();
             this.gbTrace.SuspendLayout();
             this.gbDistances.SuspendLayout();
+            this.tabSorting.SuspendLayout();
+            this.gbSortBatch.SuspendLayout();
+            this.gbSortBench.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -281,6 +318,7 @@ namespace LogisticsSystem.Forms
             this.tabs.Controls.Add(this.tabCatalog);
             this.tabs.Controls.Add(this.tabNetwork);
             this.tabs.Controls.Add(this.tabRoutes);
+            this.tabs.Controls.Add(this.tabSorting);
             this.tabs.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabs.Location = new System.Drawing.Point(0, 0);
             this.tabs.SelectedIndex = 0;
@@ -2204,6 +2242,293 @@ namespace LogisticsSystem.Forms
             this._lvDistances.Name = "_lvDistances";
             this._lvDistances.TabIndex = 0;
             // 
+            // tabSorting
+            // 
+            this.tabSorting.Controls.Add(this.gbSortBatch);
+            this.tabSorting.Controls.Add(this.gbSortBench);
+            this.tabSorting.UseVisualStyleBackColor = true;
+            this.tabSorting.Text = "6. Ordenamiento (Fase 6)";
+            this.tabSorting.Name = "tabSorting";
+            this.tabSorting.TabIndex = 5;
+            // 
+            // gbSortBatch
+            // 
+            this.gbSortBatch.Controls.Add(this.lblSortCriterion);
+            this.gbSortBatch.Controls.Add(this._cmbSortCriterion);
+            this.gbSortBatch.Controls.Add(this.lblSortAlgorithm);
+            this.gbSortBatch.Controls.Add(this._cmbSortAlgorithm);
+            this.gbSortBatch.Controls.Add(this.btnSortCatalog);
+            this.gbSortBatch.Controls.Add(this._lblSortResult);
+            this.gbSortBatch.Controls.Add(this._lvSortedCatalog);
+            this.gbSortBatch.Location = new System.Drawing.Point(10, 10);
+            this.gbSortBatch.Size = new System.Drawing.Size(1140, 300);
+            this.gbSortBatch.TabStop = false;
+            this.gbSortBatch.Text = "Clasificación del catálogo por peso, código postal o urgencia";
+            this.gbSortBatch.Name = "gbSortBatch";
+            this.gbSortBatch.TabIndex = 0;
+            // 
+            // lblSortCriterion
+            // 
+            this.lblSortCriterion.AutoSize = false;
+            this.lblSortCriterion.Location = new System.Drawing.Point(15, 28);
+            this.lblSortCriterion.Size = new System.Drawing.Size(55, 20);
+            this.lblSortCriterion.Text = "Criterio";
+            this.lblSortCriterion.Name = "lblSortCriterion";
+            this.lblSortCriterion.TabIndex = 0;
+            // 
+            // _cmbSortCriterion
+            // 
+            this._cmbSortCriterion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbSortCriterion.FormattingEnabled = true;
+            this._cmbSortCriterion.Items.AddRange(new object[] { "Peso (ascendente)", "Código postal (ascendente)", "Urgencia (Express primero)" });
+            this._cmbSortCriterion.Location = new System.Drawing.Point(75, 25);
+            this._cmbSortCriterion.Size = new System.Drawing.Size(200, 23);
+            this._cmbSortCriterion.SelectedIndex = 0;
+            this._cmbSortCriterion.Name = "_cmbSortCriterion";
+            this._cmbSortCriterion.TabIndex = 1;
+            // 
+            // lblSortAlgorithm
+            // 
+            this.lblSortAlgorithm.AutoSize = false;
+            this.lblSortAlgorithm.Location = new System.Drawing.Point(295, 28);
+            this.lblSortAlgorithm.Size = new System.Drawing.Size(65, 20);
+            this.lblSortAlgorithm.Text = "Algoritmo";
+            this.lblSortAlgorithm.Name = "lblSortAlgorithm";
+            this.lblSortAlgorithm.TabIndex = 2;
+            // 
+            // _cmbSortAlgorithm
+            // 
+            this._cmbSortAlgorithm.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbSortAlgorithm.FormattingEnabled = true;
+            this._cmbSortAlgorithm.Items.AddRange(new object[] { "QuickSort", "MergeSort", "InsertionSort" });
+            this._cmbSortAlgorithm.Location = new System.Drawing.Point(360, 25);
+            this._cmbSortAlgorithm.Size = new System.Drawing.Size(130, 23);
+            this._cmbSortAlgorithm.SelectedIndex = 0;
+            this._cmbSortAlgorithm.Name = "_cmbSortAlgorithm";
+            this._cmbSortAlgorithm.TabIndex = 3;
+            // 
+            // btnSortCatalog
+            // 
+            this.btnSortCatalog.Location = new System.Drawing.Point(505, 23);
+            this.btnSortCatalog.Size = new System.Drawing.Size(150, 28);
+            this.btnSortCatalog.Text = "Ordenar catálogo";
+            this.btnSortCatalog.UseVisualStyleBackColor = true;
+            this.btnSortCatalog.Name = "btnSortCatalog";
+            this.btnSortCatalog.TabIndex = 4;
+            this.btnSortCatalog.Click += new System.EventHandler(this.btnSortCatalog_Click);
+            // 
+            // _lblSortResult
+            // 
+            this._lblSortResult.AutoSize = false;
+            this._lblSortResult.Location = new System.Drawing.Point(665, 28);
+            this._lblSortResult.Size = new System.Drawing.Size(460, 20);
+            this._lblSortResult.Name = "_lblSortResult";
+            this._lblSortResult.TabIndex = 5;
+            // 
+            // 
+            // colSorted1
+            // 
+            this.colSorted1.Text = "#";
+            this.colSorted1.Width = 45;
+            this.colSorted1.Name = "colSorted1";
+            // 
+            // colSorted2
+            // 
+            this.colSorted2.Text = "Guía";
+            this.colSorted2.Width = 120;
+            this.colSorted2.Name = "colSorted2";
+            // 
+            // colSorted3
+            // 
+            this.colSorted3.Text = "Peso (kg)";
+            this.colSorted3.Width = 80;
+            this.colSorted3.Name = "colSorted3";
+            // 
+            // colSorted4
+            // 
+            this.colSorted4.Text = "C.P.";
+            this.colSorted4.Width = 70;
+            this.colSorted4.Name = "colSorted4";
+            // 
+            // colSorted5
+            // 
+            this.colSorted5.Text = "Servicio";
+            this.colSorted5.Width = 80;
+            this.colSorted5.Name = "colSorted5";
+            // 
+            // colSorted6
+            // 
+            this.colSorted6.Text = "Estado";
+            this.colSorted6.Width = 90;
+            this.colSorted6.Name = "colSorted6";
+            // 
+            // colSorted7
+            // 
+            this.colSorted7.Text = "Pedido";
+            this.colSorted7.Width = 90;
+            this.colSorted7.Name = "colSorted7";
+            // 
+            // colSorted8
+            // 
+            this.colSorted8.Text = "Ubicación";
+            this.colSorted8.Width = 130;
+            this.colSorted8.Name = "colSorted8";
+            // 
+            // _lvSortedCatalog
+            // 
+            this._lvSortedCatalog.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colSorted1, this.colSorted2, this.colSorted3, this.colSorted4, this.colSorted5, this.colSorted6, this.colSorted7, this.colSorted8 });
+            this._lvSortedCatalog.FullRowSelect = true;
+            this._lvSortedCatalog.GridLines = true;
+            this._lvSortedCatalog.HideSelection = false;
+            this._lvSortedCatalog.Location = new System.Drawing.Point(15, 62);
+            this._lvSortedCatalog.MultiSelect = false;
+            this._lvSortedCatalog.Size = new System.Drawing.Size(1110, 225);
+            this._lvSortedCatalog.View = System.Windows.Forms.View.Details;
+            this._lvSortedCatalog.Name = "_lvSortedCatalog";
+            this._lvSortedCatalog.TabIndex = 6;
+            // 
+            // gbSortBench
+            // 
+            this.gbSortBench.Controls.Add(this.lblSortReps);
+            this.gbSortBench.Controls.Add(this._txtSortReps);
+            this.gbSortBench.Controls.Add(this._chkSortQuadratic);
+            this.gbSortBench.Controls.Add(this.btnSortBenchmark);
+            this.gbSortBench.Controls.Add(this.btnSortExport);
+            this.gbSortBench.Controls.Add(this._lblSortBenchmark);
+            this.gbSortBench.Controls.Add(this._lvSortBench);
+            this.gbSortBench.Controls.Add(this._sortChart);
+            this.gbSortBench.Location = new System.Drawing.Point(10, 320);
+            this.gbSortBench.Size = new System.Drawing.Size(1140, 355);
+            this.gbSortBench.TabStop = false;
+            this.gbSortBench.Text = "Prueba de rendimiento de ordenamiento: QuickSort vs MergeSort vs InsertionSort (criterio elegido arriba)";
+            this.gbSortBench.Name = "gbSortBench";
+            this.gbSortBench.TabIndex = 1;
+            // 
+            // lblSortReps
+            // 
+            this.lblSortReps.AutoSize = false;
+            this.lblSortReps.Location = new System.Drawing.Point(15, 28);
+            this.lblSortReps.Size = new System.Drawing.Size(80, 20);
+            this.lblSortReps.Text = "Repeticiones";
+            this.lblSortReps.Name = "lblSortReps";
+            this.lblSortReps.TabIndex = 0;
+            // 
+            // _txtSortReps
+            // 
+            this._txtSortReps.Location = new System.Drawing.Point(100, 25);
+            this._txtSortReps.Size = new System.Drawing.Size(45, 23);
+            this._txtSortReps.Text = "5";
+            this._txtSortReps.Name = "_txtSortReps";
+            this._txtSortReps.TabIndex = 1;
+            // 
+            // _chkSortQuadratic
+            // 
+            this._chkSortQuadratic.Checked = true;
+            this._chkSortQuadratic.CheckState = System.Windows.Forms.CheckState.Checked;
+            this._chkSortQuadratic.Location = new System.Drawing.Point(160, 25);
+            this._chkSortQuadratic.Size = new System.Drawing.Size(240, 24);
+            this._chkSortQuadratic.Text = "Incluir InsertionSort O(n²) (lento)";
+            this._chkSortQuadratic.UseVisualStyleBackColor = true;
+            this._chkSortQuadratic.Name = "_chkSortQuadratic";
+            this._chkSortQuadratic.TabIndex = 2;
+            // 
+            // btnSortBenchmark
+            // 
+            this.btnSortBenchmark.Location = new System.Drawing.Point(410, 23);
+            this.btnSortBenchmark.Size = new System.Drawing.Size(290, 28);
+            this.btnSortBenchmark.Text = "Ejecutar prueba (10,000 / 50,000 / 100,000)";
+            this.btnSortBenchmark.UseVisualStyleBackColor = true;
+            this.btnSortBenchmark.Name = "btnSortBenchmark";
+            this.btnSortBenchmark.TabIndex = 3;
+            this.btnSortBenchmark.Click += new System.EventHandler(this.btnSortBenchmark_Click);
+            // 
+            // btnSortExport
+            // 
+            this.btnSortExport.Location = new System.Drawing.Point(710, 23);
+            this.btnSortExport.Size = new System.Drawing.Size(110, 28);
+            this.btnSortExport.Text = "Exportar CSV";
+            this.btnSortExport.UseVisualStyleBackColor = true;
+            this.btnSortExport.Name = "btnSortExport";
+            this.btnSortExport.TabIndex = 4;
+            this.btnSortExport.Click += new System.EventHandler(this.btnSortExport_Click);
+            // 
+            // _lblSortBenchmark
+            // 
+            this._lblSortBenchmark.AutoSize = false;
+            this._lblSortBenchmark.Location = new System.Drawing.Point(830, 28);
+            this._lblSortBenchmark.Size = new System.Drawing.Size(295, 20);
+            this._lblSortBenchmark.Name = "_lblSortBenchmark";
+            this._lblSortBenchmark.TabIndex = 5;
+            // 
+            // 
+            // colSortBench1
+            // 
+            this.colSortBench1.Text = "n";
+            this.colSortBench1.Width = 65;
+            this.colSortBench1.Name = "colSortBench1";
+            // 
+            // colSortBench2
+            // 
+            this.colSortBench2.Text = "Quick (ms)";
+            this.colSortBench2.Width = 75;
+            this.colSortBench2.Name = "colSortBench2";
+            // 
+            // colSortBench3
+            // 
+            this.colSortBench3.Text = "Merge (ms)";
+            this.colSortBench3.Width = 75;
+            this.colSortBench3.Name = "colSortBench3";
+            // 
+            // colSortBench4
+            // 
+            this.colSortBench4.Text = "Insert. (ms)";
+            this.colSortBench4.Width = 85;
+            this.colSortBench4.Name = "colSortBench4";
+            // 
+            // colSortBench5
+            // 
+            this.colSortBench5.Text = "Quick comp";
+            this.colSortBench5.Width = 95;
+            this.colSortBench5.Name = "colSortBench5";
+            // 
+            // colSortBench6
+            // 
+            this.colSortBench6.Text = "Merge comp";
+            this.colSortBench6.Width = 95;
+            this.colSortBench6.Name = "colSortBench6";
+            // 
+            // colSortBench7
+            // 
+            this.colSortBench7.Text = "Insert. comp";
+            this.colSortBench7.Width = 105;
+            this.colSortBench7.Name = "colSortBench7";
+            // 
+            // colSortBench8
+            // 
+            this.colSortBench8.Text = "Prof. pila";
+            this.colSortBench8.Width = 70;
+            this.colSortBench8.Name = "colSortBench8";
+            // 
+            // _lvSortBench
+            // 
+            this._lvSortBench.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colSortBench1, this.colSortBench2, this.colSortBench3, this.colSortBench4, this.colSortBench5, this.colSortBench6, this.colSortBench7, this.colSortBench8 });
+            this._lvSortBench.FullRowSelect = true;
+            this._lvSortBench.GridLines = true;
+            this._lvSortBench.HideSelection = false;
+            this._lvSortBench.Location = new System.Drawing.Point(15, 62);
+            this._lvSortBench.MultiSelect = false;
+            this._lvSortBench.Size = new System.Drawing.Size(700, 280);
+            this._lvSortBench.View = System.Windows.Forms.View.Details;
+            this._lvSortBench.Name = "_lvSortBench";
+            this._lvSortBench.TabIndex = 6;
+            // 
+            // _sortChart
+            // 
+            this._sortChart.Location = new System.Drawing.Point(725, 62);
+            this._sortChart.Size = new System.Drawing.Size(400, 280);
+            this._sortChart.Name = "_sortChart";
+            this._sortChart.TabIndex = 7;
+            // 
             // statusStrip
             // 
             this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this._statusLabel });
@@ -2228,6 +2553,9 @@ namespace LogisticsSystem.Forms
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sistema de Gestión Logística y Enrutamiento Dinámico";
             this.statusStrip.ResumeLayout(false);
+            this.gbSortBench.ResumeLayout(false);
+            this.gbSortBatch.ResumeLayout(false);
+            this.tabSorting.ResumeLayout(false);
             this.gbDistances.ResumeLayout(false);
             this.gbTrace.ResumeLayout(false);
             this.gbSheet.ResumeLayout(false);
@@ -2481,6 +2809,40 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colDist3;
         private System.Windows.Forms.ColumnHeader colDist4;
         private System.Windows.Forms.ListView _lvDistances;
+        private System.Windows.Forms.TabPage tabSorting;
+        private System.Windows.Forms.GroupBox gbSortBatch;
+        private System.Windows.Forms.Label lblSortCriterion;
+        private System.Windows.Forms.ComboBox _cmbSortCriterion;
+        private System.Windows.Forms.Label lblSortAlgorithm;
+        private System.Windows.Forms.ComboBox _cmbSortAlgorithm;
+        private System.Windows.Forms.Button btnSortCatalog;
+        private System.Windows.Forms.Label _lblSortResult;
+        private System.Windows.Forms.ColumnHeader colSorted1;
+        private System.Windows.Forms.ColumnHeader colSorted2;
+        private System.Windows.Forms.ColumnHeader colSorted3;
+        private System.Windows.Forms.ColumnHeader colSorted4;
+        private System.Windows.Forms.ColumnHeader colSorted5;
+        private System.Windows.Forms.ColumnHeader colSorted6;
+        private System.Windows.Forms.ColumnHeader colSorted7;
+        private System.Windows.Forms.ColumnHeader colSorted8;
+        private System.Windows.Forms.ListView _lvSortedCatalog;
+        private System.Windows.Forms.GroupBox gbSortBench;
+        private System.Windows.Forms.Label lblSortReps;
+        private System.Windows.Forms.TextBox _txtSortReps;
+        private System.Windows.Forms.CheckBox _chkSortQuadratic;
+        private System.Windows.Forms.Button btnSortBenchmark;
+        private System.Windows.Forms.Button btnSortExport;
+        private System.Windows.Forms.Label _lblSortBenchmark;
+        private System.Windows.Forms.ColumnHeader colSortBench1;
+        private System.Windows.Forms.ColumnHeader colSortBench2;
+        private System.Windows.Forms.ColumnHeader colSortBench3;
+        private System.Windows.Forms.ColumnHeader colSortBench4;
+        private System.Windows.Forms.ColumnHeader colSortBench5;
+        private System.Windows.Forms.ColumnHeader colSortBench6;
+        private System.Windows.Forms.ColumnHeader colSortBench7;
+        private System.Windows.Forms.ColumnHeader colSortBench8;
+        private System.Windows.Forms.ListView _lvSortBench;
+        private LogisticsSystem.Forms.SortBenchmarkChart _sortChart;
         private System.Windows.Forms.StatusStrip statusStrip;
         private System.Windows.Forms.ToolStripStatusLabel _statusLabel;
     }
