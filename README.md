@@ -11,8 +11,8 @@
 
 | Integrante | Rol |
 |---|---|
-| **Celeste Anyelique Garza Mauricio** | Integrante A |
-| **Rosembert Jared Ortiz Reyes** | Integrante B |
+| **Celeste Anyelique Garza Mauricio** | Integrante B |
+| **Rosembert Jared Ortiz Reyes** | Integrante A |
 
 > Rol A: Arquitectura, algoritmos de ruteo y gestión. Rol B: Gestión de datos, despacho y aseguramiento de calidad. Indiquen aquí quién tomó cada rol.
 
