@@ -145,6 +145,7 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public bool TryGet(string key, [MaybeNullWhen(false)] out TValue value)
     {
+        ArgumentNullException.ThrowIfNull(key);
         int bucket = ComputeBucket(key, _buckets.Length);
         for (Entry? e = _buckets[bucket]; e is not null; e = e.Next)
         {
@@ -163,6 +164,7 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public bool Remove(string key)
     {
+        ArgumentNullException.ThrowIfNull(key);
         int bucket = ComputeBucket(key, _buckets.Length);
         Entry? previous = null;
         for (Entry? e = _buckets[bucket]; e is not null; e = e.Next)

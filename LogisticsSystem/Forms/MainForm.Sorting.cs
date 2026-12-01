@@ -104,6 +104,10 @@ public partial class MainForm
                 _lblSortBenchmark.Text = $"Ejecutando n = {size:N0} ...";
                 SetStatus($"Prueba de ordenamiento en ejecución para n = {size:N0}.");
                 results[i] = await Task.Run(() => SortBenchmark.Run(size, repetitions, includeQuadratic, criterion));
+                if (IsDisposed)
+                {
+                    return;   // the window was closed while the benchmark was running
+                }
 
                 SortBenchmarkResult r = results[i];
                 string insertionMs = r.Insertion is null ? "-" : r.Insertion.Milliseconds.ToString("N1");
@@ -125,9 +129,12 @@ public partial class MainForm
         }
         finally
         {
-            btnSortBenchmark.Enabled = true;
-            btnSortCatalog.Enabled = true;
-            btnSortExport.Enabled = true;
+            if (!IsDisposed)
+            {
+                btnSortBenchmark.Enabled = true;
+                btnSortCatalog.Enabled = true;
+                btnSortExport.Enabled = true;
+            }
         }
     }
 

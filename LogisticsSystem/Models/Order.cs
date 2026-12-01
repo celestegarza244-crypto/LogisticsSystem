@@ -83,7 +83,7 @@ public sealed class Order : IComparable<Order>
     {
         if (other is null)
         {
-            return -1;
+            return 1;   // IComparable contract: any instance is greater than null
         }
 
         if (Service != other.Service)

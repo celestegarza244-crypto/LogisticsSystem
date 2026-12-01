@@ -55,9 +55,10 @@ public sealed class DistributionNode
             throw new ArgumentException("Un nodo no puede tener un camino hacia sí mismo.");
         }
 
-        if (distanceKm <= 0)
+        // "!(x > 0)" also rejects NaN, and IsFinite rejects +/-Infinity: both break Dijkstra's precondition.
+        if (!double.IsFinite(distanceKm) || distanceKm <= 0)
         {
-            throw new ArgumentException("La distancia debe ser mayor que 0 km.");
+            throw new ArgumentException("La distancia debe ser un número finito mayor que 0 km.");
         }
 
         if (HasEdgeTo(target))

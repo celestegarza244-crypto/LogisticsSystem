@@ -14,6 +14,7 @@ public class BenchmarkChart : Panel
 
     private SearchBenchmarkResult[] _results = Array.Empty<SearchBenchmarkResult>();
 
+    /// <summary>Creates the chart with a white, double-buffered surface.</summary>
     public BenchmarkChart()
     {
         DoubleBuffered = true;
@@ -21,6 +22,7 @@ public class BenchmarkChart : Panel
         BorderStyle = BorderStyle.FixedSingle;
     }
 
+    /// <summary>Sets the measurements to draw and repaints the chart.</summary>
     public void SetResults(SearchBenchmarkResult[] results)
     {
         _results = results;

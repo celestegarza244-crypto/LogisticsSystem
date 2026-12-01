@@ -55,6 +55,7 @@ public sealed class SequentialIndex<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public bool TryGet(string key, [MaybeNullWhen(false)] out TValue value)
     {
+        ArgumentNullException.ThrowIfNull(key);
         int index = IndexOf(key);
         if (index < 0)
         {
@@ -69,6 +70,7 @@ public sealed class SequentialIndex<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public bool Remove(string key)
     {
+        ArgumentNullException.ThrowIfNull(key);
         int index = IndexOf(key);
         if (index < 0)
         {

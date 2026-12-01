@@ -127,6 +127,7 @@ public sealed class BinarySearchTree<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public bool TryGet(string key, [MaybeNullWhen(false)] out TValue value)
     {
+        ArgumentNullException.ThrowIfNull(key);
         Node? current = _root;
         while (current is not null)
         {
@@ -148,6 +149,7 @@ public sealed class BinarySearchTree<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public bool Remove(string key)
     {
+        ArgumentNullException.ThrowIfNull(key);
         Node? parent = null;
         Node? current = _root;
         while (current is not null)

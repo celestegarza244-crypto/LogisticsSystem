@@ -21,13 +21,19 @@ public interface IIndex<TValue>
     /// <summary>Sets the comparison counter back to zero.</summary>
     void ResetComparisons();
 
-    /// <summary>Inserts a new entry. Throws <c>DuplicateKeyException</c> when the key already exists.</summary>
+    /// <summary>
+    /// Inserts a new entry. Throws <c>DuplicateKeyException</c> when the key already exists and
+    /// <see cref="ArgumentNullException"/> when the key is null.
+    /// </summary>
     void Insert(string key, TValue value);
 
-    /// <summary>Looks up a key.</summary>
+    /// <summary>Looks up a key. Throws <see cref="ArgumentNullException"/> when the key is null.</summary>
     bool TryGet(string key, [MaybeNullWhen(false)] out TValue value);
 
-    /// <summary>Removes the entry with the given key. Returns false when it does not exist.</summary>
+    /// <summary>
+    /// Removes the entry with the given key. Returns false when it does not exist.
+    /// Throws <see cref="ArgumentNullException"/> when the key is null.
+    /// </summary>
     bool Remove(string key);
 
     /// <summary>Returns every stored value (order depends on the structure).</summary>

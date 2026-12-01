@@ -13,6 +13,11 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
+  <!-- Phase 7: lets the test project exercise the internal helpers (SortSupport) directly. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="LogisticsSystem.Tests" />
+  </ItemGroup>
+
   <!-- Antes de compilar, cierra cualquier instancia anterior del programa que siga abierta.
        Si el .exe esta en uso, Windows lo bloquea y Visual Studio muestra
        "Errores de compilacion. Desea continuar y ejecutar la ultima version generada correctamente?". -->

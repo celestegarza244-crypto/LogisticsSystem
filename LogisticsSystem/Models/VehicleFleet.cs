@@ -45,6 +45,7 @@ public sealed class VehicleFleet
     /// <summary>Finds a vehicle by plate, O(n).</summary>
     public Vehicle? FindByPlate(string plate)
     {
+        ArgumentNullException.ThrowIfNull(plate);
         string normalized = plate.Trim().ToUpperInvariant();
         for (Node? n = _head; n is not null; n = n.Next)
         {

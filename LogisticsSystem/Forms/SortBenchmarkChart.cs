@@ -18,6 +18,7 @@ public class SortBenchmarkChart : Panel
 
     private SortBenchmarkResult[] _results = Array.Empty<SortBenchmarkResult>();
 
+    /// <summary>Creates the chart with a white, double-buffered surface.</summary>
     public SortBenchmarkChart()
     {
         DoubleBuffered = true;
@@ -25,6 +26,7 @@ public class SortBenchmarkChart : Panel
         BorderStyle = BorderStyle.FixedSingle;
     }
 
+    /// <summary>Sets the measurements to draw and repaints the chart.</summary>
     public void SetResults(SortBenchmarkResult[] results)
     {
         _results = results;

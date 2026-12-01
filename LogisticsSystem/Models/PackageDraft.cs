@@ -12,12 +12,13 @@ public sealed record PackageDraft(
     /// <summary>Throws <see cref="ArgumentException"/> when a field is invalid.</summary>
     public void Validate()
     {
-        if (WeightKg <= 0 || WeightKg > 1000)
+        if (!double.IsFinite(WeightKg) || WeightKg <= 0 || WeightKg > 1000)
         {
             throw new ArgumentException("El peso debe ser mayor que 0 y de máximo 1000 kg.");
         }
 
-        if (LengthCm <= 0 || WidthCm <= 0 || HeightCm <= 0)
+        if (!double.IsFinite(LengthCm) || !double.IsFinite(WidthCm) || !double.IsFinite(HeightCm)
+            || LengthCm <= 0 || WidthCm <= 0 || HeightCm <= 0)
         {
             throw new ArgumentException("Las dimensiones deben ser mayores que 0 cm.");
         }

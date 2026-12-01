@@ -2,7 +2,7 @@
 
 Integrative project (Data Structures + Software Engineering) - Tecnologico Nacional de Mexico, Computer Engineering, 3rd semester.
 
-Windows Forms application written in C# on **.NET 10**. This repository contains **Phases 2, 3, 4, 5 and 6**:
+Windows Forms application written in C# on **.NET 10**. This repository contains **Phases 2, 3, 4, 5, 6 and 7**:
 
 | Phase | Content | Main files |
 |-------|---------|-----------|
@@ -12,9 +12,17 @@ Windows Forms application written in C# on **.NET 10**. This repository contains
 | 5 | Weighted graph routing: Dijkstra with our own binary heap, recursive reconstruction of the minimum path, driver's route sheet, step-by-step trace and network map | `IRouteFinder.cs`, `DijkstraRouter.cs`, `PathReconstructor.cs`, `RouteSheetBuilder.cs`, `RouteResult.cs`, `DijkstraStep.cs`, `RouteLeg.cs`, `NetworkMapPanel.cs`, `MainForm.Routes.cs` |
 | 6 | Mass sorting: QuickSort (median of three, recursion on the smaller part, insertion sort for small partitions), MergeSort and InsertionSort as references, package comparers by weight / ZIP code / urgency, automated benchmark with 10,000, 50,000 and 100,000 packages and log-log chart | `ISortAlgorithm.cs`, `QuickSorter.cs`, `MergeSorter.cs`, `InsertionSorter.cs`, `PackageComparers.cs`, `CountingComparer.cs`, `SortSupport.cs`, `SortBenchmark.cs`, `SortBenchmarkChart.cs`, `MainForm.Sorting.cs` |
 
+| 7 | Tests, refactoring and closing: xUnit project with unit and integration tests (edge cases: empty stack/queue, full buffer, disconnected graph, invalid weights, cyclic predecessors), SOLID refactoring (dependency injection of the priority queue, `Revert` split by responsibility), input hardening (NaN / infinity), iterative fallback for very long routes, CI workflow | `LogisticsSystem.Tests/`, `.github/workflows/ci.yml`, `DispatchService.cs`, `PathReconstructor.cs`, `DistributionNode.cs`, `PackageDraft.cs`, `Vehicle.cs` |
+
 ## Requirements
 - Windows 10/11
 - Visual Studio 2026 with the ".NET desktop development" workload and the .NET 10 SDK
+
+## Run the tests (Phase 7)
+```
+dotnet test LogisticsSystem.sln
+```
+or *Test > Run All Tests* in Visual Studio. The `LogisticsSystem.Tests` project uses xUnit (a development-only dependency; the application itself still has no third-party packages). Code coverage: `dotnet test --collect:"XPlat Code Coverage"`. The same command runs on every push through GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Build and run
 1. Open `LogisticsSystem.sln`.
@@ -24,6 +32,14 @@ Windows Forms application written in C# on **.NET 10**. This repository contains
 `Forms` (UI) -> `Services` (use cases) -> `Models` (domain) -> `DataStructures` / `Abstractions` (TDAs written from scratch).
 
 No native collections (`List`, `Stack`, `Queue`, `Dictionary`, `PriorityQueue`) are used in the data structures or services; only arrays and our own classes. The UI uses WinForms controls only to display data.
+
+## Repository layout
+```
+LogisticsSystem.sln
+LogisticsSystem/            application (Forms, Services, Models, DataStructures, Abstractions)
+LogisticsSystem.Tests/      xUnit tests (DataStructures, Models, Services, Integration, Support)
+.github/workflows/ci.yml    build + tests on every push
+```
 
 ## Using the application
 1. **Reception tab**: register customers, add packages to a draft, create the order. Choose a static or dynamic buffer (it must be empty to change it).

@@ -11,13 +11,13 @@ public sealed class Vehicle
     public Vehicle(string plate, string description, double capacityKg)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(plate);
-        if (capacityKg <= 0)
+        if (!double.IsFinite(capacityKg) || capacityKg <= 0)
         {
             throw new ArgumentException("La capacidad debe ser mayor que 0 kg.", nameof(capacityKg));
         }
 
         Plate = plate.Trim().ToUpperInvariant();
-        Description = description;
+        Description = description?.Trim() ?? string.Empty;
         CapacityKg = capacityKg;
     }
 
@@ -55,7 +55,7 @@ public sealed class Vehicle
     public double AvailableKg => CapacityKg - CurrentLoadKg;
 
     /// <summary>True when an additional weight fits in the vehicle.</summary>
-    public bool CanLoad(double weightKg) => weightKg <= AvailableKg + 1e-9;
+    public bool CanLoad(double weightKg) => double.IsFinite(weightKg) && weightKg <= AvailableKg + 1e-9;
 
     /// <summary>Assigns an order to the vehicle. Throws when the capacity would be exceeded.</summary>
     public void Load(Order order)
@@ -73,6 +73,7 @@ public sealed class Vehicle
     /// <summary>Removes the last assigned order (LIFO). Used when a dispatch is reverted.</summary>
     public void Unload(Order order)
     {
+        ArgumentNullException.ThrowIfNull(order);
         if (_orders.IsEmpty || !ReferenceEquals(_orders.Peek(), order))
         {
             throw new InvalidOperationException($"El pedido {order.Id} no es el último pedido cargado en {Plate}.");

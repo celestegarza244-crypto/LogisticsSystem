@@ -25,6 +25,7 @@ public class NetworkMapPanel : Panel
     private RouteResult? _route;
     private int _hoverIndex = -1;
 
+    /// <summary>Creates the panel with a white, double-buffered surface.</summary>
     public NetworkMapPanel()
     {
         DoubleBuffered = true;

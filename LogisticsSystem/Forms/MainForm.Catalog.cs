@@ -142,6 +142,10 @@ public partial class MainForm
                 _lblBenchmark.Text = $"Ejecutando n = {size:N0} ...";
                 SetStatus($"Prueba en ejecución para n = {size:N0}.");
                 results[i] = await Task.Run(() => SearchBenchmark.Run(size, searches));
+                if (IsDisposed)
+                {
+                    return;   // the window was closed while the benchmark was running
+                }
 
                 SearchBenchmarkResult r = results[i];
                 _lvBenchmark.Items.Add(Ui.Row(r, r.Size.ToString("N0"), r.SequentialMicros.ToString("0.###"),
@@ -157,7 +161,10 @@ public partial class MainForm
         }
         finally
         {
-            _btnBenchmark.Enabled = true;
+            if (!IsDisposed)
+            {
+                _btnBenchmark.Enabled = true;
+            }
         }
     }
 
