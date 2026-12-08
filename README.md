@@ -1,70 +1,85 @@
-# Logistics Management and Dynamic Routing System
+# Sistema de Gestión Logística y Ruteo Dinámico de Envíos
 
-Integrative project (Data Structures + Software Engineering) - Tecnologico Nacional de Mexico, Computer Engineering, 3rd semester.
+**Proyecto Integrador III** · Tecnológico Nacional de México · Ingeniería Informática, 3.er semestre
 
-Windows Forms application written in C# on **.NET 10**. This repository contains **Phases 2, 3, 4, 5, 6 and 7**:
+| Asignatura | Clave |
+|---|---|
+| Estructura de Datos | AED-1026 |
+| Fundamentos de Ingeniería de Software | IFE-1015 |
 
-| Phase | Content | Main files |
-|-------|---------|-----------|
-| 2 | Architecture, abstract interfaces, TDAs of nodes/edges/fleet, packages/customers/orders, static and dynamic reception buffers | `Abstractions/`, `Models/`, `DataStructures/CircularBuffer.cs`, `StaticBuffer.cs`, `DynamicBuffer.cs`, `DistributionNetwork.cs` |
-| 3 | Priority queue (binary heap), audit stack with undo, integration with vehicle load assignment | `BinaryHeapPriorityQueue.cs`, `LinkedStack.cs`, `AuditLog.cs`, `DispatchService.cs` |
-| 4 | Package index (BST and hash table with chaining), sequential baseline and benchmark | `BinarySearchTree.cs`, `ChainedHashTable.cs`, `SequentialIndex.cs`, `PackageCatalog.cs`, `SearchBenchmark.cs` |
-| 5 | Weighted graph routing: Dijkstra with our own binary heap, recursive reconstruction of the minimum path, driver's route sheet, step-by-step trace and network map | `IRouteFinder.cs`, `DijkstraRouter.cs`, `PathReconstructor.cs`, `RouteSheetBuilder.cs`, `RouteResult.cs`, `DijkstraStep.cs`, `RouteLeg.cs`, `NetworkMapPanel.cs`, `MainForm.Routes.cs` |
-| 6 | Mass sorting: QuickSort (median of three, recursion on the smaller part, insertion sort for small partitions), MergeSort and InsertionSort as references, package comparers by weight / ZIP code / urgency, automated benchmark with 10,000, 50,000 and 100,000 packages and log-log chart | `ISortAlgorithm.cs`, `QuickSorter.cs`, `MergeSorter.cs`, `InsertionSorter.cs`, `PackageComparers.cs`, `CountingComparer.cs`, `SortSupport.cs`, `SortBenchmark.cs`, `SortBenchmarkChart.cs`, `MainForm.Sorting.cs` |
+## Autores
 
-| 7 | Tests, refactoring and closing: xUnit project with unit and integration tests (edge cases: empty stack/queue, full buffer, disconnected graph, invalid weights, cyclic predecessors), SOLID refactoring (dependency injection of the priority queue, `Revert` split by responsibility), input hardening (NaN / infinity), iterative fallback for very long routes, CI workflow | `LogisticsSystem.Tests/`, `.github/workflows/ci.yml`, `DispatchService.cs`, `PathReconstructor.cs`, `DistributionNode.cs`, `PackageDraft.cs`, `Vehicle.cs` |
+| Integrante | Rol |
+|---|---|
+| **Celeste Anyelique Garza Mauricio** | Integrante B |
+| **Rosembert Jared Ortiz Reyes** | Integrante A |
 
-## Requirements
-- Windows 10/11
-- Visual Studio 2026 with the ".NET desktop development" workload and the .NET 10 SDK
+> Rol A: Arquitectura, algoritmos de ruteo y gestión. Rol B: Gestión de datos, despacho y aseguramiento de calidad. Indiquen aquí quién tomó cada rol.
 
-## Run the tests (Phase 7)
+---
+
+## Descripción
+
+Aplicación de escritorio (Windows Forms, C# sobre **.NET 10**) para administrar envíos de paquetería: recepción de pedidos, despacho priorizado (express antes que estándar), auditoría con reversión de operaciones, catálogo indexado de paquetes, cálculo de rutas óptimas sobre una red de distribución y ordenamiento masivo con pruebas de rendimiento.
+
+**Todas las estructuras de datos y algoritmos están implementados desde cero.** No se usan `List`, `Stack`, `Queue`, `Dictionary` ni `PriorityQueue` en las estructuras ni en los servicios; sólo arreglos y clases propias. Los controles de WinForms se usan únicamente para mostrar datos. El proyecto no tiene paquetes de terceros (xUnit se usa sólo en el proyecto de pruebas).
+
+## Contenido por fase
+
+| Fase | Contenido | Archivos principales |
+|---|---|---|
+| 2 | Arquitectura, interfaces abstractas, TDAs de nodos, aristas y flota, paquetes/clientes/pedidos, buffers de recepción estático y dinámico | `Abstractions/`, `Models/`, `CircularBuffer.cs`, `StaticBuffer.cs`, `DynamicBuffer.cs` |
+| 3 | Cola de prioridad (montículo binario), pila de auditoría con deshacer, asignación de carga a vehículos | `BinaryHeapPriorityQueue.cs`, `LinkedStack.cs`, `AuditLog.cs`, `DispatchService.cs` |
+| 4 | Índice de paquetes por número de guía (ABB y tabla hash con encadenamiento), búsqueda secuencial de referencia y benchmark | `BinarySearchTree.cs`, `ChainedHashTable.cs`, `SequentialIndex.cs`, `PackageCatalog.cs`, `SearchBenchmark.cs` |
+| 5 | Grafo ponderado, Dijkstra con heap propio, reconstrucción recursiva del camino mínimo, hoja de ruta, traza paso a paso y mapa de red | `DistributionNetwork.cs`, `DijkstraRouter.cs`, `PathReconstructor.cs`, `RouteSheetBuilder.cs`, `NetworkMapPanel.cs` |
+| 6 | QuickSort (mediana de tres, recursión sobre la partición menor, inserción en particiones pequeñas), MergeSort e InsertionSort de referencia, comparadores por peso / C.P. / urgencia, benchmark con 10,000, 50,000 y 100,000 paquetes | `QuickSorter.cs`, `MergeSorter.cs`, `InsertionSorter.cs`, `PackageComparers.cs`, `SortBenchmark.cs`, `SortBenchmarkChart.cs` |
+| 7 | Pruebas unitarias y de integración (xUnit), refactorización SOLID, validación de entradas, CI en GitHub Actions | `LogisticsSystem.Tests/`, `.github/workflows/ci.yml` |
+
+## Estructuras de datos y complejidad
+
+| Estructura / algoritmo | Uso en el sistema | Complejidad |
+|---|---|---|
+| Buffer circular estático / dinámico | Recepción de pedidos (FIFO) | Insertar y extraer O(1); el dinámico crece de forma amortizada |
+| Montículo binario (cola de prioridad) | Despacho: express primero, luego FIFO | Enqueue / Dequeue O(log n), Peek O(1) |
+| Pila enlazada | Auditoría y deshacer (LIFO), carga de vehículos | Push / Pop O(1) |
+| Árbol binario de búsqueda | Índice de guías | Promedio O(log n); peor caso O(n) si se inserta ordenado |
+| Tabla hash con encadenamiento | Índice de guías y de clientes; hash propio tipo djb2, factor de carga máx. 0.75 con rehash | Promedio O(1) |
+| Búsqueda secuencial | Línea base para comparar | O(n) |
+| Grafo ponderado | Red: almacén central, centros de acopio y domicilios | Almacenamiento O(V + E) |
+| Dijkstra con heap propio | Ruta óptima de entrega | O((V + E) log V) |
+| QuickSort | Ordenamiento masivo de paquetes | Promedio O(n log n); peor caso O(n²) mitigado con mediana de tres |
+| MergeSort | Referencia estable | O(n log n), espacio extra O(n) |
+| InsertionSort | Referencia | O(n²) |
+
+## Arquitectura
+
+Capas, de arriba hacia abajo:
+
 ```
-dotnet test LogisticsSystem.sln
+Forms (interfaz)  ->  Services (casos de uso)  ->  Models (dominio)  ->  DataStructures / Abstractions (TDAs propios)
 ```
-or *Test > Run All Tests* in Visual Studio. The `LogisticsSystem.Tests` project uses xUnit (a development-only dependency; the application itself still has no third-party packages). Code coverage: `dotnet test --collect:"XPlat Code Coverage"`. The same command runs on every push through GitHub Actions (`.github/workflows/ci.yml`).
 
-## Build and run
-1. Open `LogisticsSystem.sln`.
-2. Press **F5** (or `dotnet run --project LogisticsSystem` from a terminal).
+Las interfaces (`IIndex`, `IPriorityQueue`, `IStack`, `IReceivingBuffer`, `IRouteFinder`, `ISortAlgorithm`) permiten intercambiar implementaciones, por ejemplo ABB por tabla hash, o inyectar la cola de prioridad en `DispatchService`.
 
-## Architecture (layers)
-`Forms` (UI) -> `Services` (use cases) -> `Models` (domain) -> `DataStructures` / `Abstractions` (TDAs written from scratch).
+## Estructura del repositorio
 
-No native collections (`List`, `Stack`, `Queue`, `Dictionary`, `PriorityQueue`) are used in the data structures or services; only arrays and our own classes. The UI uses WinForms controls only to display data.
-
-## Repository layout
 ```
 LogisticsSystem.sln
-LogisticsSystem/            application (Forms, Services, Models, DataStructures, Abstractions)
-LogisticsSystem.Tests/      xUnit tests (DataStructures, Models, Services, Integration, Support)
-.github/workflows/ci.yml    build + tests on every push
+LogisticsSystem/            Aplicación
+  Abstractions/             Interfaces de los TDAs
+  DataStructures/           Estructuras implementadas desde cero
+  Models/                   Entidades del dominio (Package, Order, Customer, Vehicle, ...)
+  Services/                 Lógica de negocio (despacho, ruteo, ordenamiento, benchmarks)
+  Forms/                    Interfaz Windows Forms
+LogisticsSystem.Tests/      Pruebas xUnit (DataStructures, Models, Services, Integration)
+.github/workflows/ci.yml    Compilación y pruebas en cada push
 ```
 
-## The simulation: a generic parcel company
-The application simulates a generic parcel company (packages have no specific content: only weight, size, destination and service level). Every phase works on the same data and the **ZIP code (C.P.) is the key that links them**:
+## Uso de la aplicación
 
-| Piece | How it is related |
-|-------|-------------------|
-| Network (phase 2/5) | Every node has a C.P. The *delivery* nodes are the **service zones** the company covers; the central warehouse is where every route starts. |
-| Customers | A customer lives in one zone (chosen from the covered zones). |
-| Packages / orders | The destination C.P. of a package must belong to a delivery node: the warehouse rejects orders to zones without service. Choosing a customer proposes its C.P. |
-| Package location (phase 4) | Follows the state of the order automatically: *Recepción* -> *Andén de despacho* -> *En tránsito (placa)* -> *Entregado* / *Cancelado* (and back when an operation is undone). |
-| Dispatch (phase 3) | Express first, then FIFO; the order goes to the best-fit vehicle. Tables show the destination zone(s) of each order. |
-| Routes (phase 5) | **Ruta de reparto del vehículo**: from the central warehouse the vehicle visits the zones of the orders it really carries (nearest zone first, every leg is a Dijkstra shortest path) and returns. The driver's sheet lists, per stop, the orders and tracking numbers to hand over. |
-| Catalog and sorting (phase 4/6) | Demo packages are warehouse stock destined to the real zones with realistic size/weight and an aisle per zone, so sorting by C.P. groups the packages by delivery zone. |
-
-On start-up the program loads 3 customers, 3 vehicles, the 6-node network and **6 sample orders waiting in the priority queue**. Suggested tour: tab 2 *Despachar siguiente* a few times -> tab 5 choose a vehicle and press *Ruta de reparto del vehículo* -> tab 3 search a guide and see its location -> tab 2 *Marcar como entregado*.
-
-## Using the application
-1. **Reception tab**: register customers (with their zone), add packages to a draft (C.P. must be a covered zone), create the order. Choose a static or dynamic buffer (it must be empty to change it).
-2. **Dispatch tab**: release the buffer, dispatch the next order (express first, then FIFO), cancel, mark as delivered and undo the last operation.
-3. **Catalog tab**: search / delete / update packages by guide, switch between BST and hash table, generate warehouse stock and run the benchmark (10,000, 50,000 and 100,000 elements).
-4. **Network tab**: add nodes (a delivery node needs its C.P. and becomes a new service zone), roads and vehicles.
-5. **Routes tab**: *Ruta punto a punto*: pick an origin and a destination (and optionally a vehicle) to get the network map with the optimal route in red, the driver's route sheet (can be saved as `.txt`), the step-by-step Dijkstra trace and the table of minimum distances. *Ruta de reparto del vehículo*: pick a vehicle that has dispatched orders on board to get its whole delivery route. If a destination is unreachable (disconnected network) the application says so instead of failing. Tip: add a delivery node without roads in the Network tab to see that case.
-6. **Sorting tab**: choose a criterion (weight, ZIP code or urgency) and an algorithm and press *Ordenar catálogo* to sort the packages of the catalog; the time and the number of comparisons are shown. *Ejecutar prueba* runs QuickSort, MergeSort and InsertionSort with 10,000, 50,000 and 100,000 packages (median of several repetitions), draws the log-log chart against the theoretical curves and can export the results to CSV. Run it in **Release** mode for reliable times.
-
-All data is fictitious (Ley Federal de Proteccion de Datos Personales).
-
-## Licenses
-.NET and Visual Studio Community: free for academic use. No third-party packages.
+1. **Recepción:** registre clientes, agregue paquetes a un borrador y cree el pedido. Elija buffer estático o dinámico (debe estar vacío para cambiarlo).
+2. **Despacho:** libere el buffer, despache el siguiente pedido (express primero, luego FIFO), cancele, marque como entregado o deshaga la última operación.
+3. **Catálogo:** busque, elimine o actualice paquetes por guía; alterne entre ABB y tabla hash; genere datos de demostración y ejecute el benchmark de búsqueda (10,000, 50,000 y 100,000 elementos).
+4. **Red:** agregue nodos, caminos y vehículos.
+5. **Rutas:** elija origen y destino (y opcionalmente un vehículo) y pulse *Calcular ruta óptima*. Se muestra el mapa con la ruta en rojo, la hoja de ruta (exportable a `.txt`), la traza paso a paso de Dijkstra y la tabla de distancias mínimas. Si el destino es inalcanzable, la aplicación lo indica sin fallar.
+6. **Ordenamiento:** elija criterio (peso, C.P. o urgencia) y algoritmo, y pulse *Ordenar catálogo* (genere antes paquetes de demostración en el Catálogo). *Ejecutar prueba* compara QuickSort, MergeSort e InsertionSort con 10,000, 50,000 y 100,000 paquetes, grafica contra las curvas teóricas (escala log-log) y exporta a CSV.
