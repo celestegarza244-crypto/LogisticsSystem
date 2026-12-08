@@ -34,7 +34,7 @@ public partial class MainForm
         _lblSearchResult.Text =
             $"Encontrada con {comparisons} comparación(es) usando {_catalog.IndexName}.{Environment.NewLine}" +
             $"Guía {package.TrackingNumber} | pedido {package.OrderId ?? "-"} | {package.WeightKg:0.##} kg | " +
-            $"C.P. {package.DestinationZip} | {ServiceText(package.Service)}{Environment.NewLine}" +
+            $"C.P. {_network.DescribeZip(package.DestinationZip)} | {ServiceText(package.Service)}{Environment.NewLine}" +
             $"Estado {package.Status} | ubicación {package.Location}";
         SetStatus($"Guía {package.TrackingNumber} encontrada.");
     }
@@ -81,6 +81,8 @@ public partial class MainForm
 
         ServiceType service = _cmbManualService.SelectedIndex == 1 ? ServiceType.Express : ServiceType.Standard;
         PackageDraft draft = new(weight, 10, 10, 10, _txtManualZip.Text.Trim(), service);
+        draft.Validate();
+        _warehouse.EnsureCovered(draft.DestinationZip);
         string guide = string.IsNullOrWhiteSpace(_txtManualGuide.Text)
             ? _warehouse.GenerateTrackingNumber()
             : _txtManualGuide.Text.Trim();
@@ -98,16 +100,22 @@ public partial class MainForm
             throw new ArgumentException("La cantidad debe ser un entero entre 1 y 100,000.");
         }
 
+        // The stock only goes to zones that the network delivers to; each zone has its own aisle in the warehouse.
+        DistributionNode[] zones = _network.GetDeliveryZones();
+        if (zones.Length == 0)
+        {
+            throw new InvalidOperationException("La red no tiene zonas de entrega con C.P. Agrega nodos de entrega en la pestaña 4.");
+        }
+
         Cursor = Cursors.WaitCursor;
         try
         {
             for (int i = 0; i < count; i++)
             {
-                double weight = Math.Round(0.5 + _demoRandom.NextDouble() * 29.5, 1);
-                string zip = _demoRandom.Next(0, 100_000).ToString("00000");
-                ServiceType service = _demoRandom.Next(4) == 0 ? ServiceType.Express : ServiceType.Standard;
-                PackageDraft draft = new(weight, 20, 20, 20, zip, service);
-                _catalog.Register(new Package(_warehouse.GenerateTrackingNumber(), draft, null));
+                PackageDraft draft = DemoData.RandomDraft(_demoRandom, zones);
+                Package package = new(_warehouse.GenerateTrackingNumber(), draft, null);
+                package.Location = DemoData.ShelfFor(_demoRandom, zones, draft.DestinationZip);
+                _catalog.Register(package);
             }
         }
         finally
@@ -116,7 +124,7 @@ public partial class MainForm
         }
 
         RefreshCatalog();
-        SetStatus($"{count:N0} paquete(s) de prueba insertado(s) en {_catalog.IndexName}.");
+        SetStatus($"{count:N0} paquete(s) de bodega insertado(s) en {_catalog.IndexName} (destinos: zonas de la red; ubicación: pasillo por zona).");
     }
 
     private async Task RunBenchmarkAsync()
@@ -176,7 +184,7 @@ public partial class MainForm
         for (int i = 0; i < shown; i++)
         {
             Package p = all[i];
-            rows[i] = Ui.Row(p, p.TrackingNumber, p.WeightKg.ToString("0.##"), p.DestinationZip, ServiceText(p.Service),
+            rows[i] = Ui.Row(p, p.TrackingNumber, p.WeightKg.ToString("0.##"), _network.DescribeZip(p.DestinationZip), ServiceText(p.Service),
                 p.Status.ToString(), p.OrderId ?? "-", p.Location);
         }
 

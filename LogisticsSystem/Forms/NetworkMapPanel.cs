@@ -22,7 +22,7 @@ public class NetworkMapPanel : Panel
 
     private readonly ToolTip _tip = new();
     private DistributionNode[] _nodes = Array.Empty<DistributionNode>();
-    private RouteResult? _route;
+    private RouteResult[] _routes = Array.Empty<RouteResult>();
     private int _hoverIndex = -1;
 
     /// <summary>Creates the panel with a white, double-buffered surface.</summary>
@@ -37,7 +37,16 @@ public class NetworkMapPanel : Panel
     public void SetData(DistributionNode[] nodes, RouteResult? route)
     {
         _nodes = nodes;
-        _route = route;
+        _routes = route is null ? Array.Empty<RouteResult>() : new[] { route };
+        _hoverIndex = -1;
+        Invalidate();
+    }
+
+    /// <summary>Asigna la red a dibujar y todos los tramos de una ruta de reparto (almacén, paradas y regreso) para resaltarlos.</summary>
+    public void SetPlan(DistributionNode[] nodes, RouteResult[] segments)
+    {
+        _nodes = nodes;
+        _routes = (RouteResult[])segments.Clone();
         _hoverIndex = -1;
         Invalidate();
     }
@@ -69,7 +78,8 @@ public class NetworkMapPanel : Panel
         }
 
         DistributionNode node = _nodes[hit];
-        _tip.Show($"{node.Code} - {node.Name}\n{TypeText(node.Type)}", this, e.X + 14, e.Y + 14);
+        string zone = node.ZipCode.Length == 0 ? string.Empty : $"\nC.P. {node.ZipCode}";
+        _tip.Show($"{node.Code} - {node.Name}\n{TypeText(node.Type)}{zone}", this, e.X + 14, e.Y + 14);
     }
 
     protected override void OnMouseLeave(EventArgs e)
@@ -152,17 +162,33 @@ public class NetworkMapPanel : Panel
 
     private bool IsRouteEdge(int a, int b)
     {
-        if (_route is null || !_route.Found)
+        foreach (RouteResult route in _routes)
         {
-            return false;
+            if (!route.Found)
+            {
+                continue;
+            }
+
+            DistributionNode[] path = route.Path;
+            for (int i = 0; i < path.Length - 1; i++)
+            {
+                int from = path[i].Index;
+                int to = path[i + 1].Index;
+                if ((from == a && to == b) || (from == b && to == a))
+                {
+                    return true;
+                }
+            }
         }
 
-        DistributionNode[] path = _route.Path;
-        for (int i = 0; i < path.Length - 1; i++)
+        return false;
+    }
+
+    private bool OnRoute(int nodeIndex)
+    {
+        foreach (RouteResult route in _routes)
         {
-            int from = path[i].Index;
-            int to = path[i + 1].Index;
-            if ((from == a && to == b) || (from == b && to == a))
+            if (route.Found && route.PathContains(nodeIndex))
             {
                 return true;
             }
@@ -249,11 +275,11 @@ public class NetworkMapPanel : Panel
 
             Color outline = Color.FromArgb(60, 60, 60);
             float width = 1.5f;
-            if (_route is not null && _route.Found && _route.PathContains(node.Index))
+            if (OnRoute(node.Index))
             {
                 outline = RouteColor;
                 width = 3f;
-                if (node.Index == _route.Origin.Index)
+                if (node.Index == _routes[0].Origin.Index)
                 {
                     outline = Color.FromArgb(0, 110, 40);
                 }
@@ -274,7 +300,7 @@ public class NetworkMapPanel : Panel
         x = DrawLegendDot(g, font, AddressColor, "Domicilio", x, y);
         using Pen routePen = new(RouteColor, 3f);
         g.DrawLine(routePen, x, y + 7, x + 22, y + 7);
-        g.DrawString("Ruta óptima", font, Brushes.Black, x + 26, y);
+        g.DrawString("Ruta", font, Brushes.Black, x + 26, y);
     }
 
     private static float DrawLegendDot(Graphics g, Font font, Color color, string text, float x, float y)

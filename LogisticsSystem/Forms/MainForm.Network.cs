@@ -13,10 +13,18 @@ public partial class MainForm
             _ => NodeType.DeliveryAddress
         };
 
-        DistributionNode node = _network.AddNode(_txtNodeName.Text, type);
+        if (type == NodeType.DeliveryAddress && string.IsNullOrWhiteSpace(_txtNodeZip.Text))
+        {
+            throw new ArgumentException("Un nodo de entrega es una zona de servicio: escribe su C.P. de 5 dígitos.");
+        }
+
+        DistributionNode node = _network.AddNode(_txtNodeName.Text, type, _txtNodeZip.Text);
         _txtNodeName.Clear();
+        _txtNodeZip.Clear();
         RefreshNetwork();
-        SetStatus($"Nodo {node.Code} agregado.");
+        SetStatus(node.Type == NodeType.DeliveryAddress
+            ? $"Nodo {node.Code} agregado: ahora se aceptan clientes y paquetes con C.P. {node.ZipCode}. Conéctalo con un camino."
+            : $"Nodo {node.Code} agregado.");
     }
 
     private void AddRoad()
@@ -51,6 +59,55 @@ public partial class MainForm
         SetStatus($"Vehículo {vehicle.Plate} agregado a la flota.");
     }
 
+    /// <summary>Opción del combo de zonas: el C.P. y el texto que se muestra.</summary>
+    private sealed class ZoneItem
+    {
+        public ZoneItem(string zip, string text)
+        {
+            Zip = zip;
+            Text = text;
+        }
+
+        public string Zip { get; }
+
+        public string Text { get; }
+
+        public override string ToString() => Text;
+    }
+
+    private static string NodeTypeText(NodeType type) => type switch
+    {
+        NodeType.CentralWarehouse => "Almacén central",
+        NodeType.CollectionCenter => "Centro de acopio",
+        _ => "Domicilio de entrega"
+    };
+
+    /// <summary>Llena el combo de zona del cliente con las zonas de entrega de la red (solo ahí hay servicio).</summary>
+    private void RefreshCustomerZones()
+    {
+        string? previousZip = (_cmbCustomerZip.SelectedItem as ZoneItem)?.Zip;
+        _cmbCustomerZip.Items.Clear();
+        foreach (DistributionNode zone in _network.GetDeliveryZones())
+        {
+            _cmbCustomerZip.Items.Add(new ZoneItem(zone.ZipCode, _network.DescribeZip(zone.ZipCode)));
+        }
+
+        int selected = 0;
+        for (int i = 0; i < _cmbCustomerZip.Items.Count; i++)
+        {
+            if (previousZip is not null && ((ZoneItem)_cmbCustomerZip.Items[i]!).Zip == previousZip)
+            {
+                selected = i;
+                break;
+            }
+        }
+
+        if (_cmbCustomerZip.Items.Count > 0)
+        {
+            _cmbCustomerZip.SelectedIndex = selected;
+        }
+    }
+
     private void RefreshNetwork()
     {
         DistributionNode[] nodes = _network.GetNodes();
@@ -65,12 +122,14 @@ public partial class MainForm
                 parts[k] = $"{edges[k].Target.Code} ({edges[k].DistanceKm:0.##} km)";
             }
 
-            rows[i] = Ui.Row(n, n.Code, n.Name, n.Type.ToString(), n.EdgeCount.ToString(), string.Join("  ->  ", parts));
+            rows[i] = Ui.Row(n, n.Code, n.Name, NodeTypeText(n.Type), n.ZipCode.Length == 0 ? "-" : n.ZipCode,
+                n.EdgeCount.ToString(), string.Join("  ->  ", parts));
         }
 
         Ui.Fill(_lvNodes, rows);
         _lblNetworkInfo.Text = $"{_network.NodeCount} nodo(s), {_network.EdgeCount} arista(s) dirigida(s). " +
-                               "Calcula rutas óptimas en la pestaña 5.";
+                               $"Zonas con servicio (nodos de entrega): {_warehouse.DescribeCoverage()}.";
+        RefreshCustomerZones();
 
         object? previousOrigin = _cmbRoadFrom.SelectedItem;
         object? previousDestination = _cmbRoadTo.SelectedItem;

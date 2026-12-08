@@ -88,6 +88,104 @@ public static class RouteSheetBuilder
         return sb.ToString();
     }
 
+    /// <summary>
+    /// Formats the driver's sheet of a whole delivery route: stops in visiting order with the orders and packages
+    /// to hand over at each one, the road path of every leg and the totals.
+    /// </summary>
+    public static string BuildDeliverySheet(DeliveryPlan plan, DateTime generatedAt)
+    {
+        ArgumentNullException.ThrowIfNull(plan);
+        Vehicle vehicle = plan.Vehicle;
+        StringBuilder sb = new();
+        sb.AppendLine("HOJA DE RUTA DE REPARTO");
+        sb.AppendLine(new string('=', 62));
+        sb.AppendLine($"Fecha:     {generatedAt:yyyy-MM-dd HH:mm}");
+        sb.AppendLine($"Vehículo:  {vehicle.Plate} - {vehicle.Description} ({vehicle.CapacityKg:0.##} kg)");
+        sb.AppendLine($"Carga:     {vehicle.CurrentLoadKg:0.##} kg a bordo de {vehicle.CapacityKg:0.##} kg");
+        sb.AppendLine($"Salida:    {plan.Depot}");
+        sb.AppendLine();
+
+        if (!plan.HasRoute && plan.UnreachableStops.Length == 0 && plan.PackagesWithoutZone.Length == 0)
+        {
+            sb.AppendLine("El vehículo no tiene pedidos a bordo: despacha pedidos en la pestaña 2.");
+            return sb.ToString();
+        }
+
+        for (int i = 0; i < plan.Stops.Length; i++)
+        {
+            DeliveryStop stop = plan.Stops[i];
+            RouteResult segment = plan.Segments[i];
+            sb.AppendLine($"PARADA {i + 1}: {stop.Node} (C.P. {stop.Node.ZipCode})");
+            sb.AppendLine($"  Camino:  {PathText(segment)}  ({segment.TotalKm:0.##} km)");
+            foreach (Order order in stop.Orders)
+            {
+                sb.AppendLine($"  Pedido {order.Id} - {order.Customer.Name} - {order.Customer.Phone}");
+                foreach (Package package in stop.Packages)
+                {
+                    if (package.OrderId == order.Id)
+                    {
+                        string service = package.Service == ServiceType.Express ? "Express" : "Estándar";
+                        sb.AppendLine($"    Guía {package.TrackingNumber}  {package.WeightKg,7:0.##} kg  {service}");
+                    }
+                }
+            }
+
+            sb.AppendLine($"  Entrega en esta parada: {stop.Packages.Length} paquete(s), {stop.WeightKg:0.##} kg");
+            sb.AppendLine();
+        }
+
+        if (plan.HasRoute && plan.Segments.Length > plan.Stops.Length)
+        {
+            RouteResult back = plan.Segments[plan.Segments.Length - 1];
+            sb.AppendLine($"REGRESO:  {PathText(back)}  ({back.TotalKm:0.##} km)");
+            sb.AppendLine();
+        }
+
+        if (plan.UnreachableStops.Length > 0)
+        {
+            sb.AppendLine("SIN CAMINO (no se pueden entregar con la red actual):");
+            foreach (DeliveryStop stop in plan.UnreachableStops)
+            {
+                sb.AppendLine($"  {stop.Node}: {stop.Packages.Length} paquete(s)");
+            }
+
+            sb.AppendLine();
+        }
+
+        if (plan.PackagesWithoutZone.Length > 0)
+        {
+            sb.AppendLine("SIN ZONA (el C.P. de destino no pertenece a ningún nodo de la red):");
+            foreach (Package package in plan.PackagesWithoutZone)
+            {
+                sb.AppendLine($"  Guía {package.TrackingNumber}  C.P. {package.DestinationZip}");
+            }
+
+            sb.AppendLine();
+        }
+
+        sb.AppendLine(new string('-', 62));
+        sb.AppendLine($"Paradas:          {plan.Stops.Length}");
+        sb.AppendLine($"Distancia total:  {plan.TotalKm:0.##} km (ida y regreso al almacén)");
+        sb.AppendLine($"Tiempo estimado:  {EstimateMinutes(plan.TotalKm):0} min de conducción (a {AverageSpeedKmh:0} km/h promedio)");
+        return sb.ToString();
+    }
+
+    private static string PathText(RouteResult route)
+    {
+        if (!route.Found)
+        {
+            return "(sin camino)";
+        }
+
+        string[] codes = new string[route.Path.Length];
+        for (int i = 0; i < codes.Length; i++)
+        {
+            codes[i] = route.Path[i].Code;
+        }
+
+        return string.Join(" -> ", codes);
+    }
+
     private static string Describe(DistributionNode node)
     {
         string text = $"{node.Code} {node.Name}";

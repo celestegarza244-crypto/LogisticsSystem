@@ -14,16 +14,20 @@ namespace LogisticsSystem.Forms
         private readonly WarehouseService _warehouse;
         private readonly DispatchService _dispatch;
         private readonly DijkstraRouter _router;
+        private readonly DeliveryPlanner _planner;
 
         /// <summary>Construye la ventana (diseño en MainForm.Designer.cs), los servicios y los datos de demostración.</summary>
         public MainForm()
         {
             InitializeComponent();
 
-            _warehouse = new WarehouseService(_catalog);
+            // The warehouse receives the network so that customers and packages must belong to a covered zone (C.P.).
+            _warehouse = new WarehouseService(_catalog, 10, _network);
             _dispatch = new DispatchService(_warehouse, _fleet);
             _router = new DijkstraRouter(_network);
+            _planner = new DeliveryPlanner(_network, _router);
             DemoData.Seed(_warehouse, _fleet, _network);
+            DemoData.SeedOrders(_dispatch, _warehouse);
 
             RefreshAll();
         }
@@ -54,5 +58,39 @@ namespace LogisticsSystem.Forms
         }
 
         private static string ServiceText(ServiceType service) => service == ServiceType.Express ? "Express" : "Estándar";
+
+        /// <summary>Zonas de destino distintas de los paquetes de un pedido, por nombre ("Col. Centro, Col. Hidalgo").</summary>
+        private string DestinationText(Order order)
+        {
+            Package[] packages = order.GetPackages();
+            string[] zips = new string[packages.Length];
+            int count = 0;
+            foreach (Package package in packages)
+            {
+                bool seen = false;
+                for (int i = 0; i < count; i++)
+                {
+                    if (zips[i] == package.DestinationZip)
+                    {
+                        seen = true;
+                        break;
+                    }
+                }
+
+                if (!seen)
+                {
+                    zips[count] = package.DestinationZip;
+                    count++;
+                }
+            }
+
+            string[] names = new string[count];
+            for (int i = 0; i < count; i++)
+            {
+                names[i] = _network.ZoneName(zips[i]);
+            }
+
+            return string.Join(", ", names);
+        }
     }
 }

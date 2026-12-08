@@ -31,13 +31,16 @@ namespace LogisticsSystem.Forms
             this.lblCustomerPhone = new System.Windows.Forms.Label();
             this._txtCustomerPhone = new System.Windows.Forms.TextBox();
             this.lblCustomerAddress = new System.Windows.Forms.Label();
+            this.lblCustomerZip = new System.Windows.Forms.Label();
             this._txtCustomerAddress = new System.Windows.Forms.TextBox();
+            this._cmbCustomerZip = new System.Windows.Forms.ComboBox();
             this.btnRegisterCustomer = new System.Windows.Forms.Button();
             this.gbCustomers = new System.Windows.Forms.GroupBox();
             this.colCustomers1 = new System.Windows.Forms.ColumnHeader();
             this.colCustomers2 = new System.Windows.Forms.ColumnHeader();
             this.colCustomers3 = new System.Windows.Forms.ColumnHeader();
             this.colCustomers4 = new System.Windows.Forms.ColumnHeader();
+            this.colCustomers5 = new System.Windows.Forms.ColumnHeader();
             this._lvCustomers = new System.Windows.Forms.ListView();
             this.gbOrder = new System.Windows.Forms.GroupBox();
             this.lblOrderCustomer = new System.Windows.Forms.Label();
@@ -81,6 +84,7 @@ namespace LogisticsSystem.Forms
             this.colBuffer5 = new System.Windows.Forms.ColumnHeader();
             this.colBuffer6 = new System.Windows.Forms.ColumnHeader();
             this.colBuffer7 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer8 = new System.Windows.Forms.ColumnHeader();
             this._lvBuffer = new System.Windows.Forms.ListView();
             this.tabDispatch = new System.Windows.Forms.TabPage();
             this.gbQueue = new System.Windows.Forms.GroupBox();
@@ -91,6 +95,7 @@ namespace LogisticsSystem.Forms
             this.colQueue5 = new System.Windows.Forms.ColumnHeader();
             this.colQueue6 = new System.Windows.Forms.ColumnHeader();
             this.colQueue7 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue8 = new System.Windows.Forms.ColumnHeader();
             this._lvQueue = new System.Windows.Forms.ListView();
             this.btnDispatchNext = new System.Windows.Forms.Button();
             this.btnCancelSelected = new System.Windows.Forms.Button();
@@ -112,6 +117,7 @@ namespace LogisticsSystem.Forms
             this.colDispatched4 = new System.Windows.Forms.ColumnHeader();
             this.colDispatched5 = new System.Windows.Forms.ColumnHeader();
             this.colDispatched6 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched7 = new System.Windows.Forms.ColumnHeader();
             this._lvDispatched = new System.Windows.Forms.ListView();
             this.btnMarkDelivered = new System.Windows.Forms.Button();
             this.gbAudit = new System.Windows.Forms.GroupBox();
@@ -182,7 +188,9 @@ namespace LogisticsSystem.Forms
             this.lblNodeName = new System.Windows.Forms.Label();
             this._txtNodeName = new System.Windows.Forms.TextBox();
             this.lblNodeType = new System.Windows.Forms.Label();
+            this.lblNodeZip = new System.Windows.Forms.Label();
             this._cmbNodeType = new System.Windows.Forms.ComboBox();
+            this._txtNodeZip = new System.Windows.Forms.TextBox();
             this.btnAddNode = new System.Windows.Forms.Button();
             this.gbRoad = new System.Windows.Forms.GroupBox();
             this.lblRoadFrom = new System.Windows.Forms.Label();
@@ -199,6 +207,7 @@ namespace LogisticsSystem.Forms
             this.colNodes3 = new System.Windows.Forms.ColumnHeader();
             this.colNodes4 = new System.Windows.Forms.ColumnHeader();
             this.colNodes5 = new System.Windows.Forms.ColumnHeader();
+            this.colNodes6 = new System.Windows.Forms.ColumnHeader();
             this._lvNodes = new System.Windows.Forms.ListView();
             this._lblNetworkInfo = new System.Windows.Forms.Label();
             this.gbFleetEditor = new System.Windows.Forms.GroupBox();
@@ -224,6 +233,7 @@ namespace LogisticsSystem.Forms
             this.lblRouteVehicle = new System.Windows.Forms.Label();
             this._cmbRouteVehicle = new System.Windows.Forms.ComboBox();
             this.btnCalculateRoute = new System.Windows.Forms.Button();
+            this.btnDeliveryRoute = new System.Windows.Forms.Button();
             this.btnSaveRouteSheet = new System.Windows.Forms.Button();
             this._lblRouteSummary = new System.Windows.Forms.Label();
             this.gbMap = new System.Windows.Forms.GroupBox();
@@ -345,9 +355,11 @@ namespace LogisticsSystem.Forms
             this.gbCustomer.Controls.Add(this._txtCustomerPhone);
             this.gbCustomer.Controls.Add(this.lblCustomerAddress);
             this.gbCustomer.Controls.Add(this._txtCustomerAddress);
+            this.gbCustomer.Controls.Add(this.lblCustomerZip);
+            this.gbCustomer.Controls.Add(this._cmbCustomerZip);
             this.gbCustomer.Controls.Add(this.btnRegisterCustomer);
             this.gbCustomer.Location = new System.Drawing.Point(10, 10);
-            this.gbCustomer.Size = new System.Drawing.Size(380, 165);
+            this.gbCustomer.Size = new System.Drawing.Size(380, 197);
             this.gbCustomer.TabStop = false;
             this.gbCustomer.Text = "Registrar cliente";
             this.gbCustomer.Name = "gbCustomer";
@@ -401,22 +413,40 @@ namespace LogisticsSystem.Forms
             this._txtCustomerAddress.Name = "_txtCustomerAddress";
             this._txtCustomerAddress.TabIndex = 5;
             // 
+            // lblCustomerZip
+            // 
+            this.lblCustomerZip.AutoSize = false;
+            this.lblCustomerZip.Location = new System.Drawing.Point(15, 127);
+            this.lblCustomerZip.Size = new System.Drawing.Size(90, 20);
+            this.lblCustomerZip.Text = "Zona (C.P.)";
+            this.lblCustomerZip.Name = "lblCustomerZip";
+            this.lblCustomerZip.TabIndex = 6;
+            // 
+            // _cmbCustomerZip
+            // 
+            this._cmbCustomerZip.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbCustomerZip.FormattingEnabled = true;
+            this._cmbCustomerZip.Location = new System.Drawing.Point(100, 124);
+            this._cmbCustomerZip.Size = new System.Drawing.Size(265, 23);
+            this._cmbCustomerZip.Name = "_cmbCustomerZip";
+            this._cmbCustomerZip.TabIndex = 7;
+            // 
             // btnRegisterCustomer
             // 
-            this.btnRegisterCustomer.Location = new System.Drawing.Point(100, 125);
+            this.btnRegisterCustomer.Location = new System.Drawing.Point(100, 157);
             this.btnRegisterCustomer.Size = new System.Drawing.Size(150, 28);
             this.btnRegisterCustomer.Text = "Registrar cliente";
             this.btnRegisterCustomer.UseVisualStyleBackColor = true;
             this.btnRegisterCustomer.Name = "btnRegisterCustomer";
-            this.btnRegisterCustomer.TabIndex = 6;
+            this.btnRegisterCustomer.TabIndex = 8;
             this.btnRegisterCustomer.Click += new System.EventHandler(this.btnRegisterCustomer_Click);
             // 
             // gbCustomers
             // 
             this.gbCustomers.Controls.Add(this._lvCustomers);
             this.gbCustomers.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom;
-            this.gbCustomers.Location = new System.Drawing.Point(10, 185);
-            this.gbCustomers.Size = new System.Drawing.Size(380, 490);
+            this.gbCustomers.Location = new System.Drawing.Point(10, 217);
+            this.gbCustomers.Size = new System.Drawing.Size(380, 458);
             this.gbCustomers.TabStop = false;
             this.gbCustomers.Text = "Clientes (índice hash por id)";
             this.gbCustomers.Name = "gbCustomers";
@@ -425,37 +455,43 @@ namespace LogisticsSystem.Forms
             // colCustomers1
             // 
             this.colCustomers1.Text = "Id";
-            this.colCustomers1.Width = 55;
+            this.colCustomers1.Width = 45;
             this.colCustomers1.Name = "colCustomers1";
             // 
             // colCustomers2
             // 
             this.colCustomers2.Text = "Nombre";
-            this.colCustomers2.Width = 110;
+            this.colCustomers2.Width = 85;
             this.colCustomers2.Name = "colCustomers2";
             // 
             // colCustomers3
             // 
             this.colCustomers3.Text = "Teléfono";
-            this.colCustomers3.Width = 90;
+            this.colCustomers3.Width = 75;
             this.colCustomers3.Name = "colCustomers3";
             // 
             // colCustomers4
             // 
             this.colCustomers4.Text = "Dirección";
-            this.colCustomers4.Width = 160;
+            this.colCustomers4.Width = 90;
             this.colCustomers4.Name = "colCustomers4";
+            // 
+            // colCustomers5
+            // 
+            this.colCustomers5.Text = "C.P.";
+            this.colCustomers5.Width = 55;
+            this.colCustomers5.Name = "colCustomers5";
             // 
             // _lvCustomers
             // 
-            this._lvCustomers.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colCustomers1, this.colCustomers2, this.colCustomers3, this.colCustomers4 });
+            this._lvCustomers.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colCustomers1, this.colCustomers2, this.colCustomers3, this.colCustomers4, this.colCustomers5 });
             this._lvCustomers.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom;
             this._lvCustomers.FullRowSelect = true;
             this._lvCustomers.GridLines = true;
             this._lvCustomers.HideSelection = false;
             this._lvCustomers.Location = new System.Drawing.Point(10, 22);
             this._lvCustomers.MultiSelect = false;
-            this._lvCustomers.Size = new System.Drawing.Size(360, 455);
+            this._lvCustomers.Size = new System.Drawing.Size(360, 423);
             this._lvCustomers.View = System.Windows.Forms.View.Details;
             this._lvCustomers.Name = "_lvCustomers";
             this._lvCustomers.TabIndex = 0;
@@ -504,6 +540,7 @@ namespace LogisticsSystem.Forms
             this._cmbOrderCustomer.Location = new System.Drawing.Point(100, 28);
             this._cmbOrderCustomer.Size = new System.Drawing.Size(300, 23);
             this._cmbOrderCustomer.Name = "_cmbOrderCustomer";
+            this._cmbOrderCustomer.SelectedIndexChanged += new System.EventHandler(this._cmbOrderCustomer_SelectedIndexChanged);
             this._cmbOrderCustomer.TabIndex = 1;
             // 
             // lblWeight
@@ -587,7 +624,7 @@ namespace LogisticsSystem.Forms
             // 
             this._txtZip.Location = new System.Drawing.Point(410, 62);
             this._txtZip.Size = new System.Drawing.Size(65, 23);
-            this._txtZip.Text = "25600";
+            this._txtZip.Text = "25000";
             this._txtZip.Name = "_txtZip";
             this._txtZip.TabIndex = 11;
             // 
@@ -624,31 +661,31 @@ namespace LogisticsSystem.Forms
             // colDraft1
             // 
             this.colDraft1.Text = "Peso (kg)";
-            this.colDraft1.Width = 90;
+            this.colDraft1.Width = 75;
             this.colDraft1.Name = "colDraft1";
             // 
             // colDraft2
             // 
             this.colDraft2.Text = "Largo (cm)";
-            this.colDraft2.Width = 90;
+            this.colDraft2.Width = 75;
             this.colDraft2.Name = "colDraft2";
             // 
             // colDraft3
             // 
             this.colDraft3.Text = "Ancho (cm)";
-            this.colDraft3.Width = 90;
+            this.colDraft3.Width = 75;
             this.colDraft3.Name = "colDraft3";
             // 
             // colDraft4
             // 
             this.colDraft4.Text = "Alto (cm)";
-            this.colDraft4.Width = 90;
+            this.colDraft4.Width = 75;
             this.colDraft4.Name = "colDraft4";
             // 
             // colDraft5
             // 
             this.colDraft5.Text = "C.P.";
-            this.colDraft5.Width = 80;
+            this.colDraft5.Width = 180;
             this.colDraft5.Name = "colDraft5";
             // 
             // colDraft6
@@ -833,9 +870,15 @@ namespace LogisticsSystem.Forms
             this.colBuffer7.Width = 70;
             this.colBuffer7.Name = "colBuffer7";
             // 
+            // colBuffer8
+            // 
+            this.colBuffer8.Text = "Destino";
+            this.colBuffer8.Width = 95;
+            this.colBuffer8.Name = "colBuffer8";
+            // 
             // _lvBuffer
             // 
-            this._lvBuffer.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colBuffer1, this.colBuffer2, this.colBuffer3, this.colBuffer4, this.colBuffer5, this.colBuffer6, this.colBuffer7 });
+            this._lvBuffer.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colBuffer1, this.colBuffer2, this.colBuffer3, this.colBuffer4, this.colBuffer5, this.colBuffer6, this.colBuffer7, this.colBuffer8 });
             this._lvBuffer.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
             this._lvBuffer.FullRowSelect = true;
             this._lvBuffer.GridLines = true;
@@ -875,48 +918,54 @@ namespace LogisticsSystem.Forms
             // colQueue1
             // 
             this.colQueue1.Text = "#";
-            this.colQueue1.Width = 35;
+            this.colQueue1.Width = 30;
             this.colQueue1.Name = "colQueue1";
             // 
             // colQueue2
             // 
             this.colQueue2.Text = "Pedido";
-            this.colQueue2.Width = 75;
+            this.colQueue2.Width = 70;
             this.colQueue2.Name = "colQueue2";
             // 
             // colQueue3
             // 
             this.colQueue3.Text = "Cliente";
-            this.colQueue3.Width = 130;
+            this.colQueue3.Width = 100;
             this.colQueue3.Name = "colQueue3";
             // 
             // colQueue4
             // 
             this.colQueue4.Text = "Servicio";
-            this.colQueue4.Width = 75;
+            this.colQueue4.Width = 65;
             this.colQueue4.Name = "colQueue4";
             // 
             // colQueue5
             // 
             this.colQueue5.Text = "Paquetes";
-            this.colQueue5.Width = 70;
+            this.colQueue5.Width = 60;
             this.colQueue5.Name = "colQueue5";
             // 
             // colQueue6
             // 
             this.colQueue6.Text = "Peso (kg)";
-            this.colQueue6.Width = 80;
+            this.colQueue6.Width = 70;
             this.colQueue6.Name = "colQueue6";
             // 
             // colQueue7
             // 
             this.colQueue7.Text = "Llegada #";
-            this.colQueue7.Width = 70;
+            this.colQueue7.Width = 55;
             this.colQueue7.Name = "colQueue7";
+            // 
+            // colQueue8
+            // 
+            this.colQueue8.Text = "Destino";
+            this.colQueue8.Width = 95;
+            this.colQueue8.Name = "colQueue8";
             // 
             // _lvQueue
             // 
-            this._lvQueue.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colQueue1, this.colQueue2, this.colQueue3, this.colQueue4, this.colQueue5, this.colQueue6, this.colQueue7 });
+            this._lvQueue.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colQueue1, this.colQueue2, this.colQueue3, this.colQueue4, this.colQueue5, this.colQueue6, this.colQueue7, this.colQueue8 });
             this._lvQueue.FullRowSelect = true;
             this._lvQueue.GridLines = true;
             this._lvQueue.HideSelection = false;
@@ -1048,42 +1097,48 @@ namespace LogisticsSystem.Forms
             // colDispatched1
             // 
             this.colDispatched1.Text = "Pedido";
-            this.colDispatched1.Width = 75;
+            this.colDispatched1.Width = 70;
             this.colDispatched1.Name = "colDispatched1";
             // 
             // colDispatched2
             // 
             this.colDispatched2.Text = "Vehículo";
-            this.colDispatched2.Width = 75;
+            this.colDispatched2.Width = 70;
             this.colDispatched2.Name = "colDispatched2";
             // 
             // colDispatched3
             // 
             this.colDispatched3.Text = "Cliente";
-            this.colDispatched3.Width = 140;
+            this.colDispatched3.Width = 100;
             this.colDispatched3.Name = "colDispatched3";
             // 
             // colDispatched4
             // 
             this.colDispatched4.Text = "Peso (kg)";
-            this.colDispatched4.Width = 80;
+            this.colDispatched4.Width = 65;
             this.colDispatched4.Name = "colDispatched4";
             // 
             // colDispatched5
             // 
             this.colDispatched5.Text = "Servicio";
-            this.colDispatched5.Width = 75;
+            this.colDispatched5.Width = 70;
             this.colDispatched5.Name = "colDispatched5";
             // 
             // colDispatched6
             // 
             this.colDispatched6.Text = "Estado";
-            this.colDispatched6.Width = 85;
+            this.colDispatched6.Width = 75;
             this.colDispatched6.Name = "colDispatched6";
+            // 
+            // colDispatched7
+            // 
+            this.colDispatched7.Text = "Destino";
+            this.colDispatched7.Width = 95;
+            this.colDispatched7.Name = "colDispatched7";
             // 
             // _lvDispatched
             // 
-            this._lvDispatched.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colDispatched1, this.colDispatched2, this.colDispatched3, this.colDispatched4, this.colDispatched5, this.colDispatched6 });
+            this._lvDispatched.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colDispatched1, this.colDispatched2, this.colDispatched3, this.colDispatched4, this.colDispatched5, this.colDispatched6, this.colDispatched7 });
             this._lvDispatched.FullRowSelect = true;
             this._lvDispatched.GridLines = true;
             this._lvDispatched.HideSelection = false;
@@ -1366,7 +1421,7 @@ namespace LogisticsSystem.Forms
             // 
             this._txtManualZip.Location = new System.Drawing.Point(288, 235);
             this._txtManualZip.Size = new System.Drawing.Size(60, 23);
-            this._txtManualZip.Text = "25600";
+            this._txtManualZip.Text = "25000";
             this._txtManualZip.Name = "_txtManualZip";
             this._txtManualZip.TabIndex = 17;
             // 
@@ -1452,8 +1507,8 @@ namespace LogisticsSystem.Forms
             // 
             // colInventory3
             // 
-            this.colInventory3.Text = "C.P.";
-            this.colInventory3.Width = 55;
+            this.colInventory3.Text = "C.P. (zona)";
+            this.colInventory3.Width = 150;
             this.colInventory3.Name = "colInventory3";
             // 
             // colInventory4
@@ -1664,6 +1719,8 @@ namespace LogisticsSystem.Forms
             this.gbNode.Controls.Add(this._txtNodeName);
             this.gbNode.Controls.Add(this.lblNodeType);
             this.gbNode.Controls.Add(this._cmbNodeType);
+            this.gbNode.Controls.Add(this.lblNodeZip);
+            this.gbNode.Controls.Add(this._txtNodeZip);
             this.gbNode.Controls.Add(this.btnAddNode);
             this.gbNode.Location = new System.Drawing.Point(10, 10);
             this.gbNode.Size = new System.Drawing.Size(380, 125);
@@ -1707,6 +1764,23 @@ namespace LogisticsSystem.Forms
             this._cmbNodeType.SelectedIndex = 0;
             this._cmbNodeType.Name = "_cmbNodeType";
             this._cmbNodeType.TabIndex = 3;
+            // 
+            // lblNodeZip
+            // 
+            this.lblNodeZip.AutoSize = false;
+            this.lblNodeZip.Location = new System.Drawing.Point(290, 63);
+            this.lblNodeZip.Size = new System.Drawing.Size(30, 20);
+            this.lblNodeZip.Text = "C.P.";
+            this.lblNodeZip.Name = "lblNodeZip";
+            this.lblNodeZip.TabIndex = 5;
+            // 
+            // _txtNodeZip
+            // 
+            this._txtNodeZip.Location = new System.Drawing.Point(322, 60);
+            this._txtNodeZip.MaxLength = 5;
+            this._txtNodeZip.Size = new System.Drawing.Size(48, 23);
+            this._txtNodeZip.Name = "_txtNodeZip";
+            this._txtNodeZip.TabIndex = 6;
             // 
             // btnAddNode
             // 
@@ -1846,12 +1920,18 @@ namespace LogisticsSystem.Forms
             // colNodes5
             // 
             this.colNodes5.Text = "Caminos de salida (lista enlazada)";
-            this.colNodes5.Width = 620;
+            this.colNodes5.Width = 560;
             this.colNodes5.Name = "colNodes5";
+            // 
+            // colNodes6
+            // 
+            this.colNodes6.Text = "C.P.";
+            this.colNodes6.Width = 60;
+            this.colNodes6.Name = "colNodes6";
             // 
             // _lvNodes
             // 
-            this._lvNodes.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colNodes1, this.colNodes2, this.colNodes3, this.colNodes4, this.colNodes5 });
+            this._lvNodes.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colNodes1, this.colNodes2, this.colNodes3, this.colNodes6, this.colNodes4, this.colNodes5 });
             this._lvNodes.FullRowSelect = true;
             this._lvNodes.GridLines = true;
             this._lvNodes.HideSelection = false;
@@ -2010,12 +2090,13 @@ namespace LogisticsSystem.Forms
             this.gbRoute.Controls.Add(this.lblRouteVehicle);
             this.gbRoute.Controls.Add(this._cmbRouteVehicle);
             this.gbRoute.Controls.Add(this.btnCalculateRoute);
+            this.gbRoute.Controls.Add(this.btnDeliveryRoute);
             this.gbRoute.Controls.Add(this.btnSaveRouteSheet);
             this.gbRoute.Controls.Add(this._lblRouteSummary);
             this.gbRoute.Location = new System.Drawing.Point(10, 10);
             this.gbRoute.Size = new System.Drawing.Size(1150, 88);
             this.gbRoute.TabStop = false;
-            this.gbRoute.Text = "Ruta óptima (algoritmo de Dijkstra)";
+            this.gbRoute.Text = "Rutas (Dijkstra): punto a punto, o reparto completo de un vehículo con pedidos a bordo";
             this.gbRoute.Name = "gbRoute";
             this.gbRoute.TabIndex = 0;
             // 
@@ -2033,14 +2114,14 @@ namespace LogisticsSystem.Forms
             this._cmbRouteFrom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._cmbRouteFrom.FormattingEnabled = true;
             this._cmbRouteFrom.Location = new System.Drawing.Point(65, 28);
-            this._cmbRouteFrom.Size = new System.Drawing.Size(235, 23);
+            this._cmbRouteFrom.Size = new System.Drawing.Size(185, 23);
             this._cmbRouteFrom.Name = "_cmbRouteFrom";
             this._cmbRouteFrom.TabIndex = 1;
             // 
             // lblRouteTo
             // 
             this.lblRouteTo.AutoSize = false;
-            this.lblRouteTo.Location = new System.Drawing.Point(312, 31);
+            this.lblRouteTo.Location = new System.Drawing.Point(260, 31);
             this.lblRouteTo.Size = new System.Drawing.Size(50, 20);
             this.lblRouteTo.Text = "Destino";
             this.lblRouteTo.Name = "lblRouteTo";
@@ -2050,15 +2131,15 @@ namespace LogisticsSystem.Forms
             // 
             this._cmbRouteTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._cmbRouteTo.FormattingEnabled = true;
-            this._cmbRouteTo.Location = new System.Drawing.Point(365, 28);
-            this._cmbRouteTo.Size = new System.Drawing.Size(235, 23);
+            this._cmbRouteTo.Location = new System.Drawing.Point(313, 28);
+            this._cmbRouteTo.Size = new System.Drawing.Size(185, 23);
             this._cmbRouteTo.Name = "_cmbRouteTo";
             this._cmbRouteTo.TabIndex = 3;
             // 
             // lblRouteVehicle
             // 
             this.lblRouteVehicle.AutoSize = false;
-            this.lblRouteVehicle.Location = new System.Drawing.Point(612, 31);
+            this.lblRouteVehicle.Location = new System.Drawing.Point(508, 31);
             this.lblRouteVehicle.Size = new System.Drawing.Size(55, 20);
             this.lblRouteVehicle.Text = "Vehículo";
             this.lblRouteVehicle.Name = "lblRouteVehicle";
@@ -2068,26 +2149,36 @@ namespace LogisticsSystem.Forms
             // 
             this._cmbRouteVehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this._cmbRouteVehicle.FormattingEnabled = true;
-            this._cmbRouteVehicle.Location = new System.Drawing.Point(672, 28);
-            this._cmbRouteVehicle.Size = new System.Drawing.Size(150, 23);
+            this._cmbRouteVehicle.Location = new System.Drawing.Point(568, 28);
+            this._cmbRouteVehicle.Size = new System.Drawing.Size(140, 23);
             this._cmbRouteVehicle.Name = "_cmbRouteVehicle";
             this._cmbRouteVehicle.TabIndex = 5;
             // 
             // btnCalculateRoute
             // 
-            this.btnCalculateRoute.Location = new System.Drawing.Point(835, 26);
-            this.btnCalculateRoute.Size = new System.Drawing.Size(160, 28);
-            this.btnCalculateRoute.Text = "Calcular ruta óptima";
+            this.btnCalculateRoute.Location = new System.Drawing.Point(718, 26);
+            this.btnCalculateRoute.Size = new System.Drawing.Size(135, 28);
+            this.btnCalculateRoute.Text = "Ruta punto a punto";
             this.btnCalculateRoute.UseVisualStyleBackColor = true;
             this.btnCalculateRoute.Name = "btnCalculateRoute";
             this.btnCalculateRoute.TabIndex = 6;
             this.btnCalculateRoute.Click += new System.EventHandler(this.btnCalculateRoute_Click);
             // 
+            // btnDeliveryRoute
+            // 
+            this.btnDeliveryRoute.Location = new System.Drawing.Point(861, 26);
+            this.btnDeliveryRoute.Size = new System.Drawing.Size(165, 28);
+            this.btnDeliveryRoute.Text = "Ruta de reparto del vehículo";
+            this.btnDeliveryRoute.UseVisualStyleBackColor = true;
+            this.btnDeliveryRoute.Name = "btnDeliveryRoute";
+            this.btnDeliveryRoute.TabIndex = 9;
+            this.btnDeliveryRoute.Click += new System.EventHandler(this.btnDeliveryRoute_Click);
+            // 
             // btnSaveRouteSheet
             // 
-            this.btnSaveRouteSheet.Location = new System.Drawing.Point(1005, 26);
-            this.btnSaveRouteSheet.Size = new System.Drawing.Size(130, 28);
-            this.btnSaveRouteSheet.Text = "Guardar hoja (.txt)";
+            this.btnSaveRouteSheet.Location = new System.Drawing.Point(1034, 26);
+            this.btnSaveRouteSheet.Size = new System.Drawing.Size(106, 28);
+            this.btnSaveRouteSheet.Text = "Guardar hoja";
             this.btnSaveRouteSheet.UseVisualStyleBackColor = true;
             this.btnSaveRouteSheet.Name = "btnSaveRouteSheet";
             this.btnSaveRouteSheet.TabIndex = 7;
@@ -2098,7 +2189,7 @@ namespace LogisticsSystem.Forms
             this._lblRouteSummary.AutoSize = false;
             this._lblRouteSummary.Location = new System.Drawing.Point(15, 62);
             this._lblRouteSummary.Size = new System.Drawing.Size(1120, 20);
-            this._lblRouteSummary.Text = "Elige origen y destino y presiona \"Calcular ruta óptima\".";
+            this._lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o un vehículo con pedidos a bordo (ruta de reparto).";
             this._lblRouteSummary.Name = "_lblRouteSummary";
             this._lblRouteSummary.TabIndex = 8;
             // 
@@ -2346,8 +2437,8 @@ namespace LogisticsSystem.Forms
             // 
             // colSorted4
             // 
-            this.colSorted4.Text = "C.P.";
-            this.colSorted4.Width = 70;
+            this.colSorted4.Text = "C.P. (zona)";
+            this.colSorted4.Width = 160;
             this.colSorted4.Name = "colSorted4";
             // 
             // colSorted5
@@ -2597,13 +2688,16 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.Label lblCustomerPhone;
         private System.Windows.Forms.TextBox _txtCustomerPhone;
         private System.Windows.Forms.Label lblCustomerAddress;
+        private System.Windows.Forms.Label lblCustomerZip;
         private System.Windows.Forms.TextBox _txtCustomerAddress;
+        private System.Windows.Forms.ComboBox _cmbCustomerZip;
         private System.Windows.Forms.Button btnRegisterCustomer;
         private System.Windows.Forms.GroupBox gbCustomers;
         private System.Windows.Forms.ColumnHeader colCustomers1;
         private System.Windows.Forms.ColumnHeader colCustomers2;
         private System.Windows.Forms.ColumnHeader colCustomers3;
         private System.Windows.Forms.ColumnHeader colCustomers4;
+        private System.Windows.Forms.ColumnHeader colCustomers5;
         private System.Windows.Forms.ListView _lvCustomers;
         private System.Windows.Forms.GroupBox gbOrder;
         private System.Windows.Forms.Label lblOrderCustomer;
@@ -2647,6 +2741,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colBuffer5;
         private System.Windows.Forms.ColumnHeader colBuffer6;
         private System.Windows.Forms.ColumnHeader colBuffer7;
+        private System.Windows.Forms.ColumnHeader colBuffer8;
         private System.Windows.Forms.ListView _lvBuffer;
         private System.Windows.Forms.TabPage tabDispatch;
         private System.Windows.Forms.GroupBox gbQueue;
@@ -2657,6 +2752,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colQueue5;
         private System.Windows.Forms.ColumnHeader colQueue6;
         private System.Windows.Forms.ColumnHeader colQueue7;
+        private System.Windows.Forms.ColumnHeader colQueue8;
         private System.Windows.Forms.ListView _lvQueue;
         private System.Windows.Forms.Button btnDispatchNext;
         private System.Windows.Forms.Button btnCancelSelected;
@@ -2678,6 +2774,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colDispatched4;
         private System.Windows.Forms.ColumnHeader colDispatched5;
         private System.Windows.Forms.ColumnHeader colDispatched6;
+        private System.Windows.Forms.ColumnHeader colDispatched7;
         private System.Windows.Forms.ListView _lvDispatched;
         private System.Windows.Forms.Button btnMarkDelivered;
         private System.Windows.Forms.GroupBox gbAudit;
@@ -2748,7 +2845,9 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.Label lblNodeName;
         private System.Windows.Forms.TextBox _txtNodeName;
         private System.Windows.Forms.Label lblNodeType;
+        private System.Windows.Forms.Label lblNodeZip;
         private System.Windows.Forms.ComboBox _cmbNodeType;
+        private System.Windows.Forms.TextBox _txtNodeZip;
         private System.Windows.Forms.Button btnAddNode;
         private System.Windows.Forms.GroupBox gbRoad;
         private System.Windows.Forms.Label lblRoadFrom;
@@ -2765,6 +2864,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colNodes3;
         private System.Windows.Forms.ColumnHeader colNodes4;
         private System.Windows.Forms.ColumnHeader colNodes5;
+        private System.Windows.Forms.ColumnHeader colNodes6;
         private System.Windows.Forms.ListView _lvNodes;
         private System.Windows.Forms.Label _lblNetworkInfo;
         private System.Windows.Forms.GroupBox gbFleetEditor;
@@ -2790,6 +2890,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.Label lblRouteVehicle;
         private System.Windows.Forms.ComboBox _cmbRouteVehicle;
         private System.Windows.Forms.Button btnCalculateRoute;
+        private System.Windows.Forms.Button btnDeliveryRoute;
         private System.Windows.Forms.Button btnSaveRouteSheet;
         private System.Windows.Forms.Label _lblRouteSummary;
         private System.Windows.Forms.GroupBox gbMap;

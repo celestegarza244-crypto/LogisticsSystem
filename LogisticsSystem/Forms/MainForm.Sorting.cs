@@ -33,7 +33,7 @@ public partial class MainForm
         Package[] packages = _catalog.GetAll();
         if (packages.Length == 0)
         {
-            throw new InvalidOperationException("El catálogo está vacío. Genera paquetes de prueba en la pestaña «3. Catálogo y búsqueda».");
+            throw new InvalidOperationException("El catálogo está vacío. Registra pedidos en la pestaña 1 o genera paquetes de bodega en la pestaña «3. Catálogo y búsqueda».");
         }
 
         ISortAlgorithm sorter = CreateSelectedSorter();
@@ -64,7 +64,7 @@ public partial class MainForm
         for (int i = 0; i < shown; i++)
         {
             Package p = packages[i];
-            rows[i] = Ui.Row(p, (i + 1).ToString(), p.TrackingNumber, p.WeightKg.ToString("0.##"), p.DestinationZip,
+            rows[i] = Ui.Row(p, (i + 1).ToString(), p.TrackingNumber, p.WeightKg.ToString("0.##"), _network.DescribeZip(p.DestinationZip),
                 ServiceText(p.Service), p.Status.ToString(), p.OrderId ?? "-", p.Location);
         }
 

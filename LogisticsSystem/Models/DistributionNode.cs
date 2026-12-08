@@ -6,13 +6,20 @@ public sealed class DistributionNode
     private RoadEdge? _firstEdge;
 
     /// <summary>Creates a node.</summary>
-    public DistributionNode(int index, string name, NodeType type)
+    public DistributionNode(int index, string name, NodeType type, string zipCode = "")
     {
         Index = index;
         Code = $"N{index + 1:00}";
         Name = name;
         Type = type;
+        ZipCode = zipCode ?? string.Empty;
     }
+
+    /// <summary>
+    /// ZIP code (5 digits) served by the node, or an empty text when it has none. Delivery nodes use it as the
+    /// service zone: a package whose destination ZIP equals this code is delivered at this node.
+    /// </summary>
+    public string ZipCode { get; }
 
     /// <summary>Zero-based position of the node in the network (usable as matrix or array index).</summary>
     public int Index { get; }
@@ -86,4 +93,23 @@ public sealed class DistributionNode
 
     /// <inheritdoc />
     public override string ToString() => $"{Code} {Name}";
+
+    /// <summary>True when the text is exactly 5 digits.</summary>
+    public static bool IsValidZip(string? zip)
+    {
+        if (zip is null || zip.Length != 5)
+        {
+            return false;
+        }
+
+        foreach (char c in zip)
+        {
+            if (c < '0' || c > '9')
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }
