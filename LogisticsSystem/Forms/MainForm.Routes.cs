@@ -9,6 +9,8 @@ public partial class MainForm
     private const string NoVehicleText = "(sin vehículo)";
 
     private RouteResult? _lastRoute;
+    private DeliveryPlan? _lastPlan;
+    private string? _lastSheetName;
     private int _routeNodeCount = -1;
     private int _routeEdgeCount = -1;
 
@@ -29,10 +31,63 @@ public partial class MainForm
             : $"No existe ruta entre {origin.Code} y {destination.Code}.");
     }
 
+    /// <summary>
+    /// Ruta de reparto del vehículo elegido: sale del almacén central, visita las zonas de los pedidos que lleva a
+    /// bordo (la más cercana primero, con distancias de Dijkstra) y regresa. Integra la red logística, la carga asignada al vehículo y el cálculo de ruta óptima.
+    /// </summary>
+    private void CalculateDeliveryRoute()
+    {
+        if (_cmbRouteVehicle.SelectedItem is not Vehicle vehicle)
+        {
+            throw new InvalidOperationException("Elige un vehículo con pedidos a bordo (despacha pedidos en «Despacho y Flota»).");
+        }
+
+        DeliveryPlan plan = _planner.Plan(vehicle);
+        ShowPlan(plan);
+        SetStatus(plan.HasRoute
+            ? $"Reparto de {vehicle.Plate}: {plan.Stops.Length} parada(s), {plan.TotalKm:0.##} km ida y regreso."
+            : $"{vehicle.Plate} no tiene pedidos a bordo para repartir.");
+    }
+
+    private void ShowPlan(DeliveryPlan plan)
+    {
+        _lastPlan = plan;
+        _lastRoute = null;
+        _lastSheetName = $"hoja_reparto_{plan.Vehicle.Plate}.txt";
+        _txtRouteSheet.Text = RouteSheetBuilder.BuildDeliverySheet(plan, DateTime.Now);
+        _map.SetPlan(_network.GetNodes(), plan.Segments);
+
+        if (!plan.HasRoute)
+        {
+            _lblRouteSummary.Text = plan.UnreachableStops.Length > 0
+                ? $"{plan.Vehicle.Plate}: hay pedidos a bordo cuyas zonas no tienen camino desde el almacén (revisa la red)."
+                : $"{plan.Vehicle.Plate} no tiene pedidos a bordo. Despacha pedidos en «Despacho y Flota» y vuelve a calcular.";
+            Ui.Fill(_lvTrace, Array.Empty<ListViewItem>());
+            Ui.Fill(_lvDistances, Array.Empty<ListViewItem>());
+            return;
+        }
+
+        string[] names = new string[plan.Stops.Length + 2];
+        names[0] = plan.Depot.Code;
+        for (int i = 0; i < plan.Stops.Length; i++)
+        {
+            names[i + 1] = plan.Stops[i].Node.Code;
+        }
+
+        names[names.Length - 1] = plan.Depot.Code;
+        _lblRouteSummary.Text = $"Reparto {plan.Vehicle.Plate}: {plan.Stops.Length} parada(s), {plan.TotalKm:0.##} km ida y regreso, " +
+                                $"~{RouteSheetBuilder.EstimateMinutes(plan.TotalKm):0} min.  Orden: {string.Join(" -> ", names)}  " +
+                                "(traza y distancias: primer tramo)";
+
+        RouteResult first = _router.FindShortestPath(plan.Depot.Index, plan.Stops[0].Node.Index);
+        FillTrace(first);
+        FillDistances(first);
+    }
+
     /// <summary>Guarda la hoja de ruta mostrada en un archivo de texto.</summary>
     private void SaveRouteSheet()
     {
-        if (_lastRoute is null)
+        if (_lastSheetName is null)
         {
             throw new InvalidOperationException("Primero calcula una ruta para generar la hoja de ruta.");
         }
@@ -41,7 +96,7 @@ public partial class MainForm
         {
             Title = "Guardar hoja de ruta",
             Filter = "Texto (*.txt)|*.txt",
-            FileName = $"hoja_ruta_{_lastRoute.Origin.Code}_{_lastRoute.Destination.Code}.txt"
+            FileName = _lastSheetName
         };
 
         if (dialog.ShowDialog(this) != DialogResult.OK)
@@ -63,6 +118,8 @@ public partial class MainForm
 
     private void ShowRoute(RouteResult route)
     {
+        _lastPlan = null;
+        _lastSheetName = $"hoja_ruta_{route.Origin.Code}_{route.Destination.Code}.txt";
         Vehicle? vehicle = _cmbRouteVehicle.SelectedItem as Vehicle;
         _txtRouteSheet.Text = RouteSheetBuilder.Build(route, vehicle, DateTime.Now);
         _map.SetData(_network.GetNodes(), route);
@@ -187,6 +244,10 @@ public partial class MainForm
         {
             ClearRoute(nodes);
         }
+        else if (_lastPlan is not null)
+        {
+            ShowPlan(_planner.Plan(_lastPlan.Vehicle));   // the load may have changed (dispatch, delivery, undo)
+        }
         else
         {
             _map.SetData(nodes, _lastRoute);
@@ -196,8 +257,10 @@ public partial class MainForm
     private void ClearRoute(DistributionNode[] nodes)
     {
         _lastRoute = null;
+        _lastPlan = null;
+        _lastSheetName = null;
         _txtRouteSheet.Clear();
-        _lblRouteSummary.Text = "Elige origen y destino y presiona \"Calcular ruta óptima\".";
+        _lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o un vehículo con pedidos a bordo (ruta de reparto).";
         Ui.Fill(_lvTrace, Array.Empty<ListViewItem>());
         Ui.Fill(_lvDistances, Array.Empty<ListViewItem>());
         _map.SetData(nodes, null);

@@ -9,11 +9,15 @@ public partial class MainForm
     {
         DispatchResult result = _dispatch.DispatchNext();
         RefreshAll();
-        SetStatus(result.Message);
         if (result.Outcome != DispatchOutcome.Dispatched)
         {
+            SetStatus(result.Message);
             MessageBox.Show(this, result.Message, "Despacho", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
         }
+
+        SetStatus($"{result.Message} Destino: {DestinationText(result.Order!)}. " +
+                  $"Ve a «Rutas y Mapa» y elige {result.Vehicle!.Plate} para ver su ruta de reparto.");
     }
 
     private void CancelSelected()
@@ -55,7 +59,7 @@ public partial class MainForm
         {
             Order o = queue[i];
             ListViewItem row = Ui.Row(o, (i + 1).ToString(), o.Id, o.Customer.Name, ServiceText(o.Service),
-                o.PackageCount.ToString(), o.TotalWeightKg.ToString("0.##"), o.ArrivalSequence.ToString());
+                o.PackageCount.ToString(), o.TotalWeightKg.ToString("0.##"), o.ArrivalSequence.ToString(), DestinationText(o));
             if (o.Service == ServiceType.Express)
             {
                 row.BackColor = Color.FromArgb(255, 241, 204);
@@ -88,7 +92,7 @@ public partial class MainForm
             foreach (Order o in vehicle.GetAssignedOrders())
             {
                 assignedRows[index] = Ui.Row(o, o.Id, vehicle.Plate, o.Customer.Name, o.TotalWeightKg.ToString("0.##"),
-                    ServiceText(o.Service), o.Status.ToString());
+                    ServiceText(o.Service), o.Status.ToString(), DestinationText(o));
                 index++;
             }
         }

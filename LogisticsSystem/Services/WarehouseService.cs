@@ -17,10 +17,59 @@ public sealed class WarehouseService
     private long _arrivalSequence;
 
     /// <summary>Creates the service with a static buffer of the given capacity.</summary>
-    public WarehouseService(PackageCatalog catalog, int staticBufferCapacity = 10)
+    /// <param name="catalog">Index of packages.</param>
+    /// <param name="staticBufferCapacity">Capacity of the initial reception buffer.</param>
+    /// <param name="network">
+    /// Logistics network. When it is given, customers and packages must belong to a delivery zone of the network
+    /// (a ZIP code that the company covers). When it is null no coverage check is made.
+    /// </param>
+    public WarehouseService(PackageCatalog catalog, int staticBufferCapacity = 10, DistributionNetwork? network = null)
     {
         Catalog = catalog;
+        Network = network;
         Buffer = new StaticBuffer<Order>(staticBufferCapacity);
+    }
+
+    /// <summary>Network used to validate the coverage of destination ZIP codes (null: no validation).</summary>
+    public DistributionNetwork? Network { get; }
+
+    /// <summary>Location text of a package that has just arrived at the warehouse.</summary>
+    public const string ReceptionLocation = "Recepción";
+
+    /// <summary>
+    /// Throws <see cref="ArgumentException"/> when the network does not cover the ZIP code
+    /// (no delivery node owns it). Does nothing when the service has no network.
+    /// </summary>
+    public void EnsureCovered(string zipCode)
+    {
+        if (Network is not null && !Network.HasCoverage(zipCode))
+        {
+            throw new ArgumentException(
+                $"El C.P. {zipCode} no está en la zona de cobertura. Zonas con servicio: {DescribeCoverage()}.");
+        }
+    }
+
+    /// <summary>Lists the covered ZIP codes with their zone name, for error and help messages.</summary>
+    public string DescribeCoverage()
+    {
+        if (Network is null)
+        {
+            return "sin restricción";
+        }
+
+        DistributionNode[] zones = Network.GetDeliveryZones();
+        if (zones.Length == 0)
+        {
+            return "ninguna (agrega nodos de entrega con C.P. en la pestaña 4)";
+        }
+
+        string[] parts = new string[zones.Length];
+        for (int i = 0; i < zones.Length; i++)
+        {
+            parts[i] = Network.DescribeZip(zones[i].ZipCode);
+        }
+
+        return string.Join(", ", parts);
     }
 
     /// <summary>Catalog where every package of every order is indexed.</summary>
@@ -30,7 +79,7 @@ public sealed class WarehouseService
     public IReceivingBuffer<Order> Buffer { get; private set; }
 
     /// <summary>Registers a customer and assigns it an identifier.</summary>
-    public Customer RegisterCustomer(string name, string phone, string address)
+    public Customer RegisterCustomer(string name, string phone, string address, string zipCode = "")
     {
         if (string.IsNullOrWhiteSpace(name))
         {
@@ -47,8 +96,20 @@ public sealed class WarehouseService
             throw new ArgumentException("La dirección del cliente es obligatoria.");
         }
 
+        string zip = zipCode?.Trim() ?? string.Empty;
+        if (Network is not null)
+        {
+            // With a network the customer must live in a covered zone, otherwise its orders could never be delivered.
+            if (zip.Length == 0)
+            {
+                throw new ArgumentException("Elige la zona (C.P.) del cliente.");
+            }
+
+            EnsureCovered(zip);
+        }
+
         _customerSequence++;
-        Customer customer = new($"C-{_customerSequence:000}", name.Trim(), phone.Trim(), address.Trim());
+        Customer customer = new($"C-{_customerSequence:000}", name.Trim(), phone.Trim(), address.Trim(), zip);
         _customerIndex.Insert(customer.Id, customer);
         _customerList.Add(customer);
         return customer;
@@ -77,6 +138,7 @@ public sealed class WarehouseService
         foreach (PackageDraft draft in drafts)
         {
             draft.Validate();
+            EnsureCovered(draft.DestinationZip);
         }
 
         if (Buffer.IsFull)
@@ -102,6 +164,7 @@ public sealed class WarehouseService
 
         foreach (Package package in packages)
         {
+            package.Location = ReceptionLocation;
             Catalog.Register(package);
         }
 

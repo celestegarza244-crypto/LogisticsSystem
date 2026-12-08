@@ -95,6 +95,7 @@ public sealed class DispatchService
         _queue.Dequeue();
         vehicle.Load(next);
         next.SetStatus(ShipmentStatus.Dispatched);
+        ApplyLocations(next);
         Audit.Record(OperationType.Dispatch, next, ShipmentStatus.Queued, vehicle,
             $"Pedido {next.Id} ({next.Service}) asignado al vehículo {vehicle.Plate}.");
 
@@ -121,6 +122,7 @@ public sealed class DispatchService
         }
 
         order.SetStatus(ShipmentStatus.Cancelled);
+        ApplyLocations(order);
         Audit.Record(OperationType.Cancellation, order, previous, null, $"Pedido {order.Id} cancelado.");
     }
 
@@ -134,6 +136,7 @@ public sealed class DispatchService
         }
 
         order.SetStatus(ShipmentStatus.Delivered);
+        ApplyLocations(order);
         Audit.Record(OperationType.StatusChange, order, ShipmentStatus.Dispatched, null,
             $"Pedido {order.Id} entregado.");
     }
@@ -160,6 +163,7 @@ public sealed class DispatchService
         }
 
         order.SetStatus(ShipmentStatus.Queued);
+        ApplyLocations(order);
         _queue.Enqueue(order);
         if (recordAudit)
         {
@@ -215,6 +219,7 @@ public sealed class DispatchService
         }
 
         order.SetStatus(ShipmentStatus.Cancelled);
+        ApplyLocations(order);
     }
 
     /// <summary>Undo of a state change: queue -> buffer (release) or delivered -> dispatched.</summary>
@@ -230,10 +235,12 @@ public sealed class DispatchService
 
             _queue.Remove(order);
             order.SetStatus(ShipmentStatus.Received);
+            ApplyLocations(order);
         }
         else if (order.Status == ShipmentStatus.Delivered && entry.PreviousStatus == ShipmentStatus.Dispatched)
         {
             order.SetStatus(ShipmentStatus.Dispatched);
+            ApplyLocations(order);
         }
         else
         {
@@ -251,6 +258,7 @@ public sealed class DispatchService
 
         entry.Vehicle.Unload(entry.Order);
         entry.Order.SetStatus(ShipmentStatus.Queued);
+        ApplyLocations(entry.Order);
         _queue.Enqueue(entry.Order);
     }
 
@@ -271,5 +279,45 @@ public sealed class DispatchService
         }
 
         order.SetStatus(entry.PreviousStatus);
+        ApplyLocations(order);
+    }
+
+    /// <summary>
+    /// Keeps the warehouse location of every package of the order consistent with its state, so the catalog
+    /// always says where the package physically is (reception, dispatch dock, inside a vehicle...).
+    /// </summary>
+    private void ApplyLocations(Order order)
+    {
+        string location = order.Status switch
+        {
+            ShipmentStatus.Received => WarehouseService.ReceptionLocation,
+            ShipmentStatus.Queued => "Andén de despacho",
+            ShipmentStatus.Dispatched => $"En tránsito ({FindVehicleOf(order)?.Plate ?? "vehículo"})",
+            ShipmentStatus.Delivered => "Entregado",
+            ShipmentStatus.Cancelled => "Cancelado",
+            _ => "Sin asignar"
+        };
+
+        foreach (Package package in order.GetPackages())
+        {
+            package.Location = location;
+        }
+    }
+
+    /// <summary>Vehicle that carries the order (it is in the order stack of exactly one vehicle), or null.</summary>
+    private Vehicle? FindVehicleOf(Order order)
+    {
+        foreach (Vehicle vehicle in Fleet.ToArray())
+        {
+            foreach (Order assigned in vehicle.GetAssignedOrders())
+            {
+                if (ReferenceEquals(assigned, order))
+                {
+                    return vehicle;
+                }
+            }
+        }
+
+        return null;
     }
 }

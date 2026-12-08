@@ -48,6 +48,10 @@ public partial class MainForm
 
     private void btnCalculateRoute_Click(object? sender, EventArgs e) => Guard(CalculateRoute);
 
+    private void btnDeliveryRoute_Click(object? sender, EventArgs e) => Guard(CalculateDeliveryRoute);
+
+    private void _cmbOrderCustomer_SelectedIndexChanged(object? sender, EventArgs e) => FillZipFromCustomer();
+
     private void btnSaveRouteSheet_Click(object? sender, EventArgs e) => Guard(SaveRouteSheet);
 
     private void btnSortCatalog_Click(object? sender, EventArgs e) => Guard(SortCatalog);

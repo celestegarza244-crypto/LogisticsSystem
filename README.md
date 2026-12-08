@@ -41,13 +41,28 @@ LogisticsSystem.Tests/      xUnit tests (DataStructures, Models, Services, Integ
 .github/workflows/ci.yml    build + tests on every push
 ```
 
+## The simulation: a generic parcel company
+The application simulates a generic parcel company (packages have no specific content: only weight, size, destination and service level). Every phase works on the same data and the **ZIP code (C.P.) is the key that links them**:
+
+| Piece | How it is related |
+|-------|-------------------|
+| Network (phase 2/5) | Every node has a C.P. The *delivery* nodes are the **service zones** the company covers; the central warehouse is where every route starts. |
+| Customers | A customer lives in one zone (chosen from the covered zones). |
+| Packages / orders | The destination C.P. of a package must belong to a delivery node: the warehouse rejects orders to zones without service. Choosing a customer proposes its C.P. |
+| Package location (phase 4) | Follows the state of the order automatically: *Recepción* -> *Andén de despacho* -> *En tránsito (placa)* -> *Entregado* / *Cancelado* (and back when an operation is undone). |
+| Dispatch (phase 3) | Express first, then FIFO; the order goes to the best-fit vehicle. Tables show the destination zone(s) of each order. |
+| Routes (phase 5) | **Ruta de reparto del vehículo**: from the central warehouse the vehicle visits the zones of the orders it really carries (nearest zone first, every leg is a Dijkstra shortest path) and returns. The driver's sheet lists, per stop, the orders and tracking numbers to hand over. |
+| Catalog and sorting (phase 4/6) | Demo packages are warehouse stock destined to the real zones with realistic size/weight and an aisle per zone, so sorting by C.P. groups the packages by delivery zone. |
+
+On start-up the program loads 3 customers, 3 vehicles, the 6-node network and **6 sample orders waiting in the priority queue**. Suggested tour: tab 2 *Despachar siguiente* a few times -> tab 5 choose a vehicle and press *Ruta de reparto del vehículo* -> tab 3 search a guide and see its location -> tab 2 *Marcar como entregado*.
+
 ## Using the application
-1. **Reception tab**: register customers, add packages to a draft, create the order. Choose a static or dynamic buffer (it must be empty to change it).
+1. **Reception tab**: register customers (with their zone), add packages to a draft (C.P. must be a covered zone), create the order. Choose a static or dynamic buffer (it must be empty to change it).
 2. **Dispatch tab**: release the buffer, dispatch the next order (express first, then FIFO), cancel, mark as delivered and undo the last operation.
-3. **Catalog tab**: search / delete / update packages by guide, switch between BST and hash table, generate demo data and run the benchmark (10,000, 50,000 and 100,000 elements).
-4. **Network tab**: add nodes, roads and vehicles.
-5. **Routes tab**: pick an origin and a destination (and optionally a vehicle) and press *Calcular ruta óptima*. You get the network map with the optimal route in red, the driver's route sheet (can be saved as `.txt`), the step-by-step Dijkstra trace and the table of minimum distances from the origin. If the destination is unreachable (disconnected network) the application says so instead of failing. Tip: add a node without roads in the Network tab to see that case.
-6. **Sorting tab**: choose a criterion (weight, ZIP code or urgency) and an algorithm and press *Ordenar catálogo* to sort the packages of the catalog (generate demo packages in the Catalog tab first); the time and the number of comparisons are shown. *Ejecutar prueba* runs QuickSort, MergeSort and InsertionSort with 10,000, 50,000 and 100,000 packages (median of several repetitions), draws the log-log chart against the theoretical curves and can export the results to CSV. Run it in **Release** mode for reliable times.
+3. **Catalog tab**: search / delete / update packages by guide, switch between BST and hash table, generate warehouse stock and run the benchmark (10,000, 50,000 and 100,000 elements).
+4. **Network tab**: add nodes (a delivery node needs its C.P. and becomes a new service zone), roads and vehicles.
+5. **Routes tab**: *Ruta punto a punto*: pick an origin and a destination (and optionally a vehicle) to get the network map with the optimal route in red, the driver's route sheet (can be saved as `.txt`), the step-by-step Dijkstra trace and the table of minimum distances. *Ruta de reparto del vehículo*: pick a vehicle that has dispatched orders on board to get its whole delivery route. If a destination is unreachable (disconnected network) the application says so instead of failing. Tip: add a delivery node without roads in the Network tab to see that case.
+6. **Sorting tab**: choose a criterion (weight, ZIP code or urgency) and an algorithm and press *Ordenar catálogo* to sort the packages of the catalog; the time and the number of comparisons are shown. *Ejecutar prueba* runs QuickSort, MergeSort and InsertionSort with 10,000, 50,000 and 100,000 packages (median of several repetitions), draws the log-log chart against the theoretical curves and can export the results to CSV. Run it in **Release** mode for reliable times.
 
 All data is fictitious (Ley Federal de Proteccion de Datos Personales).
 

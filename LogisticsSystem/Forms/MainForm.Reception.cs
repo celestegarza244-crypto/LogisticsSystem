@@ -7,9 +7,16 @@ public partial class MainForm
 {
     private readonly DynamicArray<PackageDraft> _drafts = new();
 
+    private bool _refreshingCustomers;
+
     private void RegisterCustomer()
     {
-        Customer customer = _warehouse.RegisterCustomer(_txtCustomerName.Text, _txtCustomerPhone.Text, _txtCustomerAddress.Text);
+        if (_cmbCustomerZip.SelectedItem is not ZoneItem zone)
+        {
+            throw new InvalidOperationException("Elige la zona (C.P.) del cliente. Si la lista está vacía, agrega un nodo de entrega con C.P. en la sección «Red y Unidades».");
+        }
+
+        Customer customer = _warehouse.RegisterCustomer(_txtCustomerName.Text, _txtCustomerPhone.Text, _txtCustomerAddress.Text, zone.Zip);
         _txtCustomerName.Clear();
         _txtCustomerPhone.Clear();
         _txtCustomerAddress.Clear();
@@ -30,9 +37,10 @@ public partial class MainForm
         ServiceType service = _cmbService.SelectedIndex == 1 ? ServiceType.Express : ServiceType.Standard;
         PackageDraft draft = new(weight, length, width, height, _txtZip.Text.Trim(), service);
         draft.Validate();
+        _warehouse.EnsureCovered(draft.DestinationZip);   // only zones that the network delivers to
         _drafts.Add(draft);
         RefreshDraft();
-        SetStatus($"Paquete agregado al borrador ({_drafts.Count} en total).");
+        SetStatus($"Paquete para {_network.DescribeZip(draft.DestinationZip)} agregado al borrador ({_drafts.Count} en total).");
     }
 
     private void RemoveDraftPackage()
@@ -58,7 +66,7 @@ public partial class MainForm
         _drafts.Clear();
         RefreshDraft();
         RefreshAll();
-        SetStatus($"Pedido {order.Id} creado: {order.PackageCount} paquete(s), {order.Service}, {order.TotalWeightKg:0.##} kg.");
+        SetStatus($"Pedido {order.Id} creado: {order.PackageCount} paquete(s), {order.Service}, {order.TotalWeightKg:0.##} kg, destino {DestinationText(order)}.");
     }
 
     private void ApplyBuffer()
@@ -94,7 +102,7 @@ public partial class MainForm
         {
             PackageDraft d = drafts[i];
             rows[i] = Ui.Row(d, d.WeightKg.ToString("0.##"), d.LengthCm.ToString("0.##"), d.WidthCm.ToString("0.##"),
-                d.HeightCm.ToString("0.##"), d.DestinationZip, ServiceText(d.Service));
+                d.HeightCm.ToString("0.##"), _network.DescribeZip(d.DestinationZip), ServiceText(d.Service));
         }
 
         Ui.Fill(_lvDraft, rows);
@@ -107,25 +115,52 @@ public partial class MainForm
         for (int i = 0; i < customers.Length; i++)
         {
             Customer c = customers[i];
-            rows[i] = Ui.Row(c, c.Id, c.Name, c.Phone, c.Address);
+            rows[i] = Ui.Row(c, c.Id, c.Name, c.Phone, c.Address, c.ZipCode);
         }
 
         Ui.Fill(_lvCustomers, rows);
 
-        object? selected = _cmbOrderCustomer.SelectedItem;
-        _cmbOrderCustomer.Items.Clear();
-        foreach (Customer customer in customers)
+        // Rebuilding the combo must not overwrite the C.P. that the operator is typing in the draft.
+        _refreshingCustomers = true;
+        try
         {
-            _cmbOrderCustomer.Items.Add(customer);
+            object? selected = _cmbOrderCustomer.SelectedItem;
+            _cmbOrderCustomer.Items.Clear();
+            foreach (Customer customer in customers)
+            {
+                _cmbOrderCustomer.Items.Add(customer);
+            }
+
+            if (selected is not null && _cmbOrderCustomer.Items.Contains(selected))
+            {
+                _cmbOrderCustomer.SelectedItem = selected;
+            }
+            else if (_cmbOrderCustomer.Items.Count > 0)
+            {
+                _cmbOrderCustomer.SelectedIndex = 0;
+                if (selected is null)
+                {
+                    FillZipFromCustomer(force: true);   // first load: start with the zone of the first customer
+                }
+            }
+        }
+        finally
+        {
+            _refreshingCustomers = false;
+        }
+    }
+
+    /// <summary>Al elegir un cliente, el C.P. de destino del paquete se propone con el C.P. del cliente (se puede cambiar).</summary>
+    private void FillZipFromCustomer(bool force = false)
+    {
+        if ((_refreshingCustomers && !force) || _cmbOrderCustomer.SelectedItem is not Customer customer)
+        {
+            return;
         }
 
-        if (selected is not null && _cmbOrderCustomer.Items.Contains(selected))
+        if (customer.ZipCode.Length > 0)
         {
-            _cmbOrderCustomer.SelectedItem = selected;
-        }
-        else if (_cmbOrderCustomer.Items.Count > 0)
-        {
-            _cmbOrderCustomer.SelectedIndex = 0;
+            _txtZip.Text = customer.ZipCode;
         }
     }
 
@@ -142,7 +177,7 @@ public partial class MainForm
         {
             Order o = waiting[i];
             rows[i] = Ui.Row(o, o.Id, o.Customer.Name, ServiceText(o.Service), o.PackageCount.ToString(),
-                o.TotalWeightKg.ToString("0.##"), o.Status.ToString(), o.ArrivalSequence.ToString());
+                o.TotalWeightKg.ToString("0.##"), o.Status.ToString(), o.ArrivalSequence.ToString(), DestinationText(o));
         }
 
         Ui.Fill(_lvBuffer, rows);
