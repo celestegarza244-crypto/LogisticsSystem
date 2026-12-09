@@ -55,7 +55,10 @@ public enum OperationType
     Dispatch,
 
     /// <summary>An order was cancelled.</summary>
-    Cancellation
+    Cancellation,
+
+    /// <summary>All reachable orders on a vehicle route were delivered and the vehicle was unloaded.</summary>
+    RouteCompleted
 }
 
 public enum DispatchPriorityMode

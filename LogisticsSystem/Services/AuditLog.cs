@@ -18,9 +18,9 @@ public sealed class AuditLog
 
     /// <summary>Pushes a new transaction.</summary>
     public AuditEntry Record(OperationType type, Order order, ShipmentStatus previousStatus,
-        Vehicle? vehicle, string description)
+        Vehicle? vehicle, string description, Order[]? affectedOrders = null)
     {
-        AuditEntry entry = new(_nextId, type, order, previousStatus, vehicle, description);
+        AuditEntry entry = new(_nextId, type, order, previousStatus, vehicle, description, affectedOrders);
         _nextId++;
         _stack.Push(entry);
         return entry;

@@ -175,6 +175,7 @@ namespace LogisticsSystem.Forms
             lblRouteVehicle = new Label();
             _cmbRouteVehicle = new ComboBox();
             btnDeliveryRoute = new Button();
+            btnCompleteDelivery = new Button();
             btnSaveRouteSheet = new Button();
             _lblRouteSummary = new Label();
             tabCatalog = new TabPage();
@@ -1887,6 +1888,7 @@ namespace LogisticsSystem.Forms
             gbRoute.Controls.Add(lblRouteVehicle);
             gbRoute.Controls.Add(_cmbRouteVehicle);
             gbRoute.Controls.Add(btnDeliveryRoute);
+            gbRoute.Controls.Add(btnCompleteDelivery);
             gbRoute.Controls.Add(btnSaveRouteSheet);
             gbRoute.Controls.Add(_lblRouteSummary);
             gbRoute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
@@ -1913,13 +1915,13 @@ namespace LogisticsSystem.Forms
             _cmbRouteFrom.Font = new Font("Segoe UI", 9F);
             _cmbRouteFrom.Location = new Point(62, 25);
             _cmbRouteFrom.Name = "_cmbRouteFrom";
-            _cmbRouteFrom.Size = new Size(145, 23);
+            _cmbRouteFrom.Size = new Size(128, 23);
             _cmbRouteFrom.TabIndex = 1;
             // 
             // lblRouteTo
             // 
             lblRouteTo.Font = new Font("Segoe UI", 9F);
-            lblRouteTo.Location = new Point(216, 28);
+            lblRouteTo.Location = new Point(196, 28);
             lblRouteTo.Name = "lblRouteTo";
             lblRouteTo.Size = new Size(50, 22);
             lblRouteTo.TabIndex = 2;
@@ -1929,9 +1931,9 @@ namespace LogisticsSystem.Forms
             // 
             _cmbRouteTo.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbRouteTo.Font = new Font("Segoe UI", 9F);
-            _cmbRouteTo.Location = new Point(268, 25);
+            _cmbRouteTo.Location = new Point(246, 25);
             _cmbRouteTo.Name = "_cmbRouteTo";
-            _cmbRouteTo.Size = new Size(145, 23);
+            _cmbRouteTo.Size = new Size(128, 23);
             _cmbRouteTo.TabIndex = 3;
             // 
             // btnCalculateRoute
@@ -1942,9 +1944,9 @@ namespace LogisticsSystem.Forms
             btnCalculateRoute.FlatStyle = FlatStyle.Flat;
             btnCalculateRoute.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnCalculateRoute.ForeColor = Color.White;
-            btnCalculateRoute.Location = new Point(422, 23);
+            btnCalculateRoute.Location = new Point(380, 23);
             btnCalculateRoute.Name = "btnCalculateRoute";
-            btnCalculateRoute.Size = new Size(148, 28);
+            btnCalculateRoute.Size = new Size(134, 28);
             btnCalculateRoute.TabIndex = 4;
             btnCalculateRoute.Text = "Ruta punto a punto";
             btnCalculateRoute.UseVisualStyleBackColor = false;
@@ -1953,7 +1955,7 @@ namespace LogisticsSystem.Forms
             // lblRouteVehicle
             // 
             lblRouteVehicle.Font = new Font("Segoe UI", 9F);
-            lblRouteVehicle.Location = new Point(588, 28);
+            lblRouteVehicle.Location = new Point(522, 28);
             lblRouteVehicle.Name = "lblRouteVehicle";
             lblRouteVehicle.Size = new Size(52, 22);
             lblRouteVehicle.TabIndex = 5;
@@ -1963,9 +1965,10 @@ namespace LogisticsSystem.Forms
             // 
             _cmbRouteVehicle.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbRouteVehicle.Font = new Font("Segoe UI", 9F);
-            _cmbRouteVehicle.Location = new Point(642, 25);
+            _cmbRouteVehicle.Location = new Point(572, 25);
             _cmbRouteVehicle.Name = "_cmbRouteVehicle";
-            _cmbRouteVehicle.Size = new Size(155, 23);
+            _cmbRouteVehicle.Size = new Size(144, 23);
+            _cmbRouteVehicle.SelectedIndexChanged += _cmbRouteVehicle_SelectedIndexChanged;
             _cmbRouteVehicle.TabIndex = 6;
             // 
             // btnDeliveryRoute
@@ -1976,13 +1979,30 @@ namespace LogisticsSystem.Forms
             btnDeliveryRoute.FlatStyle = FlatStyle.Flat;
             btnDeliveryRoute.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnDeliveryRoute.ForeColor = Color.White;
-            btnDeliveryRoute.Location = new Point(805, 23);
+            btnDeliveryRoute.Location = new Point(722, 23);
             btnDeliveryRoute.Name = "btnDeliveryRoute";
-            btnDeliveryRoute.Size = new Size(172, 28);
+            btnDeliveryRoute.Size = new Size(134, 28);
             btnDeliveryRoute.TabIndex = 7;
-            btnDeliveryRoute.Text = "Ruta de reparto unidad";
+            btnDeliveryRoute.Text = "Ruta de reparto";
             btnDeliveryRoute.UseVisualStyleBackColor = false;
             btnDeliveryRoute.Click += btnDeliveryRoute_Click;
+            // 
+            // btnCompleteDelivery
+            // 
+            btnCompleteDelivery.BackColor = Color.FromArgb(13, 148, 136);
+            btnCompleteDelivery.Cursor = Cursors.Hand;
+            btnCompleteDelivery.Enabled = false;
+            btnCompleteDelivery.FlatAppearance.BorderSize = 0;
+            btnCompleteDelivery.FlatStyle = FlatStyle.Flat;
+            btnCompleteDelivery.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnCompleteDelivery.ForeColor = Color.White;
+            btnCompleteDelivery.Location = new Point(862, 23);
+            btnCompleteDelivery.Name = "btnCompleteDelivery";
+            btnCompleteDelivery.Size = new Size(140, 28);
+            btnCompleteDelivery.TabIndex = 8;
+            btnCompleteDelivery.Text = "Completar entrega";
+            btnCompleteDelivery.UseVisualStyleBackColor = false;
+            btnCompleteDelivery.Click += btnCompleteDelivery_Click;
             // 
             // btnSaveRouteSheet
             // 
@@ -1993,9 +2013,9 @@ namespace LogisticsSystem.Forms
             btnSaveRouteSheet.FlatStyle = FlatStyle.Flat;
             btnSaveRouteSheet.Font = new Font("Segoe UI", 9F);
             btnSaveRouteSheet.ForeColor = Color.FromArgb(30, 41, 59);
-            btnSaveRouteSheet.Location = new Point(985, 23);
+            btnSaveRouteSheet.Location = new Point(1008, 23);
             btnSaveRouteSheet.Name = "btnSaveRouteSheet";
-            btnSaveRouteSheet.Size = new Size(120, 28);
+            btnSaveRouteSheet.Size = new Size(98, 28);
             btnSaveRouteSheet.TabIndex = 8;
             btnSaveRouteSheet.Text = "Guardar hoja";
             btnSaveRouteSheet.UseVisualStyleBackColor = false;
@@ -3720,6 +3740,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ComboBox _cmbRouteVehicle;
         private System.Windows.Forms.Button btnCalculateRoute;
         private System.Windows.Forms.Button btnDeliveryRoute;
+        private System.Windows.Forms.Button btnCompleteDelivery;
         private System.Windows.Forms.Button btnSaveRouteSheet;
         private System.Windows.Forms.Label _lblRouteSummary;
         private System.Windows.Forms.GroupBox gbMap;

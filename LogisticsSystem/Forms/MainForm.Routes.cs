@@ -1,4 +1,5 @@
 using System.Text;
+using LogisticsSystem.DataStructures;
 using LogisticsSystem.Models;
 using LogisticsSystem.Services;
 
@@ -33,7 +34,7 @@ public partial class MainForm
 
     /// <summary>
     /// Ruta de reparto del vehículo elegido: sale del almacén central, visita las zonas de los pedidos que lleva a
-    /// bordo (la más cercana primero, con distancias de Dijkstra) y regresa. Integra la red logística, la carga asignada al vehículo y el cálculo de ruta óptima.
+    /// bordo (la más cercana primero, con distancias de Dijkstra) y regresa.
     /// </summary>
     private void CalculateDeliveryRoute()
     {
@@ -49,13 +50,81 @@ public partial class MainForm
             : $"{vehicle.Plate} no tiene pedidos a bordo para repartir.");
     }
 
+    /// <summary>
+    /// Marca como entregados todos los pedidos incluidos en la ruta del vehículo seleccionado y vacía la unidad
+    /// para dejarla disponible en el almacén central.
+    /// </summary>
+    private void CompleteVehicleDelivery()
+    {
+        if (_cmbRouteVehicle.SelectedItem is not Vehicle vehicle)
+        {
+            throw new InvalidOperationException("Selecciona una unidad en el desplegable «Unidad» para completar su entrega.");
+        }
+
+        DeliveryPlan plan = _planner.Plan(vehicle);
+        if (!plan.HasRoute)
+        {
+            throw new InvalidOperationException(plan.UnreachableStops.Length > 0
+                ? $"Los pedidos a bordo de {vehicle.Plate} tienen destinos sin conexión en la red; revisa los caminos antes de completar la entrega."
+                : $"La unidad {vehicle.Plate} no tiene pedidos a bordo para entregar.");
+        }
+
+        DynamicArray<Order> reachableOrders = new();
+        for (int i = 0; i < plan.Stops.Length; i++)
+        {
+            Order[] stopOrders = plan.Stops[i].Orders;
+            for (int j = 0; j < stopOrders.Length; j++)
+            {
+                reachableOrders.Add(stopOrders[j]);
+            }
+        }
+
+        int deliveredCount = _dispatch.CompleteVehicleDelivery(vehicle, reachableOrders.ToArray());
+        _lastPlan = null;
+        RefreshAll();
+
+        string pendingNote = vehicle.AssignedOrderCount > 0
+            ? $" ({vehicle.AssignedOrderCount} pedido(s) sin ruta conectada permanecen a bordo)."
+            : " La unidad quedó vacía y disponible.";
+
+        SetStatus($"Entrega completada para {vehicle.Plate}: {deliveredCount} pedido(s) entregado(s).{pendingNote}");
+    }
+
+    private void UpdateCompleteDeliveryButton()
+    {
+        if (btnCompleteDelivery is null)
+        {
+            return;
+        }
+
+        if (_cmbRouteVehicle.SelectedItem is Vehicle vehicle)
+        {
+            bool hasDispatched = false;
+            foreach (Order order in vehicle.GetAssignedOrders())
+            {
+                if (order.Status == ShipmentStatus.Dispatched)
+                {
+                    hasDispatched = true;
+                    break;
+                }
+            }
+
+            btnCompleteDelivery.Enabled = hasDispatched;
+        }
+        else
+        {
+            btnCompleteDelivery.Enabled = false;
+        }
+    }
+
     private void ShowPlan(DeliveryPlan plan)
     {
         _lastPlan = plan;
         _lastRoute = null;
         _lastSheetName = $"hoja_reparto_{plan.Vehicle.Plate}.txt";
         _txtRouteSheet.Text = RouteSheetBuilder.BuildDeliverySheet(plan, DateTime.Now);
-        _map.SetPlan(_network.GetNodes(), plan.Segments);
+        _map.SetPlan(_network.GetNodes(), plan);
+        UpdateCompleteDeliveryButton();
 
         if (!plan.HasRoute)
         {
@@ -123,6 +192,7 @@ public partial class MainForm
         Vehicle? vehicle = _cmbRouteVehicle.SelectedItem as Vehicle;
         _txtRouteSheet.Text = RouteSheetBuilder.Build(route, vehicle, DateTime.Now);
         _map.SetData(_network.GetNodes(), route);
+        UpdateCompleteDeliveryButton();
 
         if (route.Found)
         {
@@ -173,7 +243,7 @@ public partial class MainForm
                 step.DistanceKm.ToString("0.##"), relaxations, step.QueueSnapshot);
             if (route.Found && route.PathContains(step.Settled.Index))
             {
-                row.BackColor = Color.FromArgb(255, 236, 232); // the node belongs to the optimal route
+                row.BackColor = Color.FromArgb(255, 236, 232);
             }
 
             rows[i] = row;
@@ -236,6 +306,7 @@ public partial class MainForm
 
         int vehicleIndex = previousVehicle is null ? -1 : _cmbRouteVehicle.Items.IndexOf(previousVehicle);
         _cmbRouteVehicle.SelectedIndex = vehicleIndex >= 0 ? vehicleIndex : 0;
+        UpdateCompleteDeliveryButton();
 
         bool networkChanged = _routeNodeCount != _network.NodeCount || _routeEdgeCount != _network.EdgeCount;
         _routeNodeCount = _network.NodeCount;
@@ -246,7 +317,7 @@ public partial class MainForm
         }
         else if (_lastPlan is not null)
         {
-            ShowPlan(_planner.Plan(_lastPlan.Vehicle));   // the load may have changed (dispatch, delivery, undo)
+            ShowPlan(_planner.Plan(_lastPlan.Vehicle));
         }
         else
         {
@@ -260,9 +331,10 @@ public partial class MainForm
         _lastPlan = null;
         _lastSheetName = null;
         _txtRouteSheet.Clear();
-        _lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o un vehículo con pedidos a bordo (ruta de reparto).";
+        _lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o una unidad con pedidos a bordo (ruta de reparto).";
         Ui.Fill(_lvTrace, Array.Empty<ListViewItem>());
         Ui.Fill(_lvDistances, Array.Empty<ListViewItem>());
         _map.SetData(nodes, null);
+        UpdateCompleteDeliveryButton();
     }
 }

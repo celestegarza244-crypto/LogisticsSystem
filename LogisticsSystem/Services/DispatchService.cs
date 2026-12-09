@@ -156,6 +156,74 @@ public sealed class DispatchService
         Audit.Record(OperationType.StatusChange, order, ShipmentStatus.Dispatched, null,
             $"Pedido {order.Id} entregado.");
     }
+    /// <summary>
+    /// Marks the dispatched orders of a vehicle as delivered and unloads them from the vehicle so the unit becomes
+    /// empty and ready for a new route. Returns how many orders were delivered.
+    /// </summary>
+    public int CompleteVehicleDelivery(Vehicle vehicle, Order[]? ordersToDeliver = null)
+    {
+        ArgumentNullException.ThrowIfNull(vehicle);
+
+        Order[] assigned = vehicle.GetAssignedOrders();
+        DynamicArray<Order> batch = new();
+        for (int i = 0; i < assigned.Length; i++)
+        {
+            Order candidate = assigned[i];
+            if (candidate.Status != ShipmentStatus.Dispatched)
+            {
+                continue;
+            }
+
+            if (ordersToDeliver is not null)
+            {
+                bool included = false;
+                for (int j = 0; j < ordersToDeliver.Length; j++)
+                {
+                    if (ReferenceEquals(candidate, ordersToDeliver[j]))
+                    {
+                        included = true;
+                        break;
+                    }
+                }
+
+                if (!included)
+                {
+                    continue;
+                }
+            }
+
+            batch.Add(candidate);
+        }
+
+        if (batch.Count == 0)
+        {
+            throw new InvalidOperationException($"El vehículo {vehicle.Plate} no tiene pedidos entregables a bordo.");
+        }
+
+        Order[] delivered = batch.ToArray();
+        double deliveredKg = 0;
+        double deliveredM3 = 0;
+        for (int i = 0; i < delivered.Length; i++)
+        {
+            deliveredKg += delivered[i].TotalWeightKg;
+            deliveredM3 += delivered[i].TotalVolumeM3;
+            delivered[i].SetStatus(ShipmentStatus.Delivered);
+            ApplyLocations(delivered[i]);
+        }
+
+        vehicle.RemoveDeliveredOrders(delivered);
+
+        Audit.Record(
+            OperationType.RouteCompleted,
+            delivered[0],
+            ShipmentStatus.Dispatched,
+            vehicle,
+            $"Ruta de {vehicle.Plate} completada: {delivered.Length} pedido(s) entregado(s) ({deliveredKg:0.##} kg, {deliveredM3:0.###} m³); unidad vacía.",
+            delivered);
+
+        return delivered.Length;
+    }
+
 
     /// <summary>Reverts the last recorded operation (pop of the audit stack) and returns it.</summary>
     public AuditEntry Undo()
@@ -206,6 +274,10 @@ public sealed class DispatchService
 
             case OperationType.Cancellation:
                 RevertCancellation(entry);
+                break;
+
+            case OperationType.RouteCompleted:
+                RevertRouteCompleted(entry);
                 break;
 
             default:
@@ -276,6 +348,23 @@ public sealed class DispatchService
         entry.Order.SetStatus(ShipmentStatus.Queued);
         ApplyLocations(entry.Order);
         _queue.Enqueue(entry.Order);
+    }
+
+    /// <summary>Undo of a completed vehicle route: restores all delivered orders back to Dispatched and reloads the vehicle.</summary>
+    private void RevertRouteCompleted(AuditEntry entry)
+    {
+        if (entry.Vehicle is null)
+        {
+            throw new InvalidOperationException("La entrada de auditoría no tiene vehículo.");
+        }
+
+        Order[] orders = entry.AffectedOrders;
+        entry.Vehicle.RestoreOrders(orders);
+        for (int i = 0; i < orders.Length; i++)
+        {
+            orders[i].SetStatus(ShipmentStatus.Dispatched);
+            ApplyLocations(orders[i]);
+        }
     }
 
     /// <summary>Undo of a cancellation: the order returns to the structure where it was waiting.</summary>

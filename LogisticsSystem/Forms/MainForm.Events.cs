@@ -50,6 +50,10 @@ public partial class MainForm
 
     private void btnDeliveryRoute_Click(object? sender, EventArgs e) => Guard(CalculateDeliveryRoute);
 
+    private void btnCompleteDelivery_Click(object? sender, EventArgs e) => Guard(CompleteVehicleDelivery);
+
+    private void _cmbRouteVehicle_SelectedIndexChanged(object? sender, EventArgs e) => UpdateCompleteDeliveryButton();
+
     private void _cmbOrderCustomer_SelectedIndexChanged(object? sender, EventArgs e) => FillZipFromCustomer();
 
     private void btnSaveRouteSheet_Click(object? sender, EventArgs e) => Guard(SaveRouteSheet);

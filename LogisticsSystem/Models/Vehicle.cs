@@ -103,6 +103,46 @@ public sealed class Vehicle
         _orders.Pop();
     }
 
+    /// <summary>Removes the specified delivered orders from the vehicle load stack so the vehicle becomes free.</summary>
+    public void RemoveDeliveredOrders(Order[] deliveredOrders)
+    {
+        ArgumentNullException.ThrowIfNull(deliveredOrders);
+        Order[] current = _orders.ToArray(); // top to bottom
+        while (!_orders.IsEmpty)
+        {
+            _orders.Pop();
+        }
+
+        // Re-push in reverse (bottom to top) any orders that were not part of the delivered batch
+        for (int i = current.Length - 1; i >= 0; i--)
+        {
+            bool wasDelivered = false;
+            for (int j = 0; j < deliveredOrders.Length; j++)
+            {
+                if (ReferenceEquals(current[i], deliveredOrders[j]))
+                {
+                    wasDelivered = true;
+                    break;
+                }
+            }
+
+            if (!wasDelivered)
+            {
+                _orders.Push(current[i]);
+            }
+        }
+    }
+
+    /// <summary>Restores a batch of orders back onto the vehicle load stack (used when undoing a completed route).</summary>
+    public void RestoreOrders(Order[] ordersTopToBottom)
+    {
+        ArgumentNullException.ThrowIfNull(ordersTopToBottom);
+        for (int i = ordersTopToBottom.Length - 1; i >= 0; i--)
+        {
+            _orders.Push(ordersTopToBottom[i]);
+        }
+    }
+
     public Order[] GetAssignedOrders() => _orders.ToArray();
 
     public override string ToString() => $"{Plate} ({CapacityKg:0.##} kg / {CapacityM3:0.##} m³)";
