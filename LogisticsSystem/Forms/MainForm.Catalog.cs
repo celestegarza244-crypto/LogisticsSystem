@@ -72,27 +72,6 @@ public partial class MainForm
         SetStatus("Ubicación actualizada.");
     }
 
-    private void InsertManual()
-    {
-        if (!Ui.TryParseDouble(_txtManualWeight.Text, out double weight))
-        {
-            throw new ArgumentException("El peso debe ser un número válido.");
-        }
-
-        ServiceType service = _cmbManualService.SelectedIndex == 1 ? ServiceType.Express : ServiceType.Standard;
-        PackageDraft draft = new(weight, 10, 10, 10, _txtManualZip.Text.Trim(), service);
-        draft.Validate();
-        _warehouse.EnsureCovered(draft.DestinationZip);
-        string guide = string.IsNullOrWhiteSpace(_txtManualGuide.Text)
-            ? _warehouse.GenerateTrackingNumber()
-            : _txtManualGuide.Text.Trim();
-
-        _catalog.Register(new Package(guide, draft, null));
-        _txtManualGuide.Clear();
-        RefreshCatalog();
-        SetStatus($"Paquete {guide} insertado.");
-    }
-
     private void GenerateDemoPackages()
     {
         if (!int.TryParse(_txtDemoCount.Text, out int count) || count < 1 || count > 100_000)

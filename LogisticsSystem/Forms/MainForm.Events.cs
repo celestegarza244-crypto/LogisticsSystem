@@ -4,6 +4,8 @@ public partial class MainForm
 {
     // Manejadores de eventos conectados desde MainForm.Designer.cs. Cada uno llama al mismo método
     // que antes se invocaba desde la lambda del botón (la lógica no cambia).
+    private void btnLoadJson_Click(object? sender, EventArgs e) => Guard(LoadDataFromJson);
+
     private void btnRegisterCustomer_Click(object? sender, EventArgs e) => Guard(RegisterCustomer);
 
     private void btnAddPackage_Click(object? sender, EventArgs e) => Guard(AddDraftPackage);
@@ -22,8 +24,6 @@ public partial class MainForm
 
     private void btnUndoLast_Click(object? sender, EventArgs e) => Guard(UndoLast);
 
-    private void btnMarkDelivered_Click(object? sender, EventArgs e) => Guard(MarkDelivered);
-
     private void btnApplyIndex_Click(object? sender, EventArgs e) => Guard(SwitchIndex);
 
     private void btnSearch_Click(object? sender, EventArgs e) => Guard(SearchGuide);
@@ -31,8 +31,6 @@ public partial class MainForm
     private void btnDelete_Click(object? sender, EventArgs e) => Guard(DeleteGuide);
 
     private void btnUpdateLocation_Click(object? sender, EventArgs e) => Guard(UpdateLocation);
-
-    private void btnInsertManual_Click(object? sender, EventArgs e) => Guard(InsertManual);
 
     private void btnGenerateDemo_Click(object? sender, EventArgs e) => Guard(GenerateDemoPackages);
 

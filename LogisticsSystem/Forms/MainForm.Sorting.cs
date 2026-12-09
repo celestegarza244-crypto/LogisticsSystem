@@ -78,8 +78,7 @@ public partial class MainForm
             return;
         }
 
-        bool includeHeapSort = _chkSortQuadratic.Checked;
-        SortCriterion criterion = SelectedSortCriterion;
+                SortCriterion criterion = SelectedSortCriterion;
         int[] sizes = SortBenchmark.OfficialSizes;
         SortBenchmarkResult[] results = new SortBenchmarkResult[sizes.Length];
 
@@ -97,7 +96,7 @@ public partial class MainForm
                 int size = sizes[i];
                 _lblSortBenchmark.Text = $"Ejecutando n = {size:N0} ...";
                 SetStatus($"Prueba de ordenamiento en ejecución para n = {size:N0}.");
-                results[i] = await Task.Run(() => SortBenchmark.Run(size, repetitions, includeHeapSort, criterion));
+                results[i] = await Task.Run(() => SortBenchmark.Run(size, repetitions, true, criterion));
                 if (IsDisposed)
                 {
                     return;

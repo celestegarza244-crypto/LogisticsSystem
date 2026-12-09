@@ -13,6 +13,12 @@
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="Data\demo_data.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
   <!-- Phase 7: lets the test project exercise the internal helpers (SortSupport) directly. -->
   <ItemGroup>
     <InternalsVisibleTo Include="LogisticsSystem.Tests" />

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Drawing.Drawing2D;
+using LogisticsSystem.DataStructures;
 using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Forms;
@@ -196,7 +197,7 @@ public class NetworkMapPanel : Panel
             DrawRadialGuides(g);
         }
 
-        List<RectangleF> occupied = BuildNodeObstacles(points);
+        DynamicArray<RectangleF> occupied = BuildNodeObstacles(points);
         DrawEdges(g, points, smallFont, highlighted: false, occupied);
         DrawEdges(g, points, smallFont, highlighted: true, occupied);
         DrawNodes(g, points);
@@ -355,9 +356,9 @@ public class NetworkMapPanel : Panel
         return angle < 0 ? angle + twoPi : angle;
     }
 
-    private static List<RectangleF> BuildNodeObstacles(PointF[] points)
+    private static DynamicArray<RectangleF> BuildNodeObstacles(PointF[] points)
     {
-        List<RectangleF> list = new(points.Length);
+        DynamicArray<RectangleF> list = new(Math.Max(points.Length, 4));
         float pad = NodeRadius + 5f;
         for (int i = 0; i < points.Length; i++)
         {
@@ -380,7 +381,7 @@ public class NetworkMapPanel : Panel
 
     private int[] CollectByType(NodeType type)
     {
-        List<int> list = new();
+        DynamicArray<int> list = new();
         for (int i = 0; i < _nodes.Length; i++)
         {
             if (_nodes[i].Type == type)
@@ -501,7 +502,7 @@ public class NetworkMapPanel : Panel
         return false;
     }
 
-    private void DrawEdges(Graphics g, PointF[] points, Font labelFont, bool highlighted, List<RectangleF> occupied)
+    private void DrawEdges(Graphics g, PointF[] points, Font labelFont, bool highlighted, DynamicArray<RectangleF> occupied)
     {
         using Pen pen = highlighted
             ? new Pen(RouteColor, 3.2f)
@@ -595,7 +596,7 @@ public class NetworkMapPanel : Panel
         return new PointF(to.X - dx / length * amount, to.Y - dy / length * amount);
     }
 
-    private void DrawDistanceLabel(Graphics g, Font font, PointF from, PointF to, double km, bool highlighted, int idxA, int idxB, List<RectangleF> occupied)
+    private void DrawDistanceLabel(Graphics g, Font font, PointF from, PointF to, double km, bool highlighted, int idxA, int idxB, DynamicArray<RectangleF> occupied)
     {
         string text = km.ToString("0.##");
         SizeF size = g.MeasureString(text, font);
@@ -654,7 +655,7 @@ public class NetworkMapPanel : Panel
         g.DrawString(text, font, textBrush, chosen.X + padX, chosen.Y + padY);
     }
 
-    private static bool OverlapsAny(RectangleF rect, List<RectangleF> occupied)
+    private static bool OverlapsAny(RectangleF rect, DynamicArray<RectangleF> occupied)
     {
         for (int i = 0; i < occupied.Count; i++)
         {
@@ -732,7 +733,7 @@ public class NetworkMapPanel : Panel
             return string.Empty;
         }
 
-        List<string> nums = new();
+        DynamicArray<string> nums = new();
         for (int i = 0; i < _stops.Length; i++)
         {
             if (_stops[i].Node.Index == nodeIndex)
@@ -741,7 +742,7 @@ public class NetworkMapPanel : Panel
             }
         }
 
-        return nums.Count == 0 ? string.Empty : string.Join(",", nums);
+        return nums.Count == 0 ? string.Empty : string.Join(",", nums.ToArray());
     }
 
     private string GetStopOrderText(int nodeIndex)

@@ -1,3 +1,4 @@
+using System.Text.Json;
 using LogisticsSystem.DataStructures;
 using LogisticsSystem.Models;
 using LogisticsSystem.Services;
@@ -6,22 +7,22 @@ namespace LogisticsSystem.Forms
 {
     public partial class MainForm : Form
     {
-        private readonly PackageCatalog _catalog = new(IndexKind.HashTable);
-        private readonly VehicleFleet _fleet = new();
-        private readonly DistributionNetwork _network = new();
-        private readonly WarehouseService _warehouse;
-        private readonly DispatchService _dispatch;
-        private readonly DijkstraRouter _router;
-        private readonly DeliveryPlanner _planner;
+        private PackageCatalog _catalog = new(IndexKind.HashTable);
+        private VehicleFleet _fleet = new();
+        private DistributionNetwork _network = new();
+        private WarehouseService _warehouse;
+        private DispatchService _dispatch;
+        private DijkstraRouter _router;
+        private DeliveryPlanner _planner;
 
         private Button[] _navButtons = Array.Empty<Button>();
 
         private static readonly (string Title, string Subtitle)[] SectionHeaders =
         {
             ("Recepción y Pedidos", "Registro de clientes, armado de pedidos y control del buffer de entrada al almacén"),
-            ("Despacho y Flota", "Priorización de envíos Express/FIFO, asignación óptima a unidades, entregas y auditoría"),
+            ("Despacho y Flota", "Priorización de envíos Express/FIFO, asignación óptima a unidades y auditoría"),
             ("Rutas y Mapa", "Cálculo de rutas óptimas punto a punto, planificación de reparto vehicular y hoja de ruta"),
-            ("Inventario y Catálogo", "Consulta por guía, gestión de ubicaciones, alta de paquetes y clasificación del inventario"),
+            ("Inventario y Catálogo", "Consulta por guía, gestión de ubicaciones y clasificación del inventario"),
             ("Red y Unidades", "Administración de nodos de cobertura, conexiones viales y flota de transporte"),
             ("Análisis de Rendimiento", "Comparativa de eficiencia en algoritmos de búsqueda y ordenamiento sobre grandes volúmenes")
         };
@@ -36,11 +37,71 @@ namespace LogisticsSystem.Forms
             _dispatch = new DispatchService(_warehouse, _fleet);
             _router = new DijkstraRouter(_network);
             _planner = new DeliveryPlanner(_network, _router);
-            DemoData.Seed(_warehouse, _fleet, _network);
-            DemoData.SeedOrders(_dispatch, _warehouse);
 
             RefreshAll();
             SelectSection(0);
+            SetStatus("Sistema iniciado vacío. Pulsa «Cargar datos JSON» para importar un archivo de datos.");
+        }
+
+        private void LoadDataFromJson()
+        {
+            string defaultDir = Path.Combine(AppContext.BaseDirectory, "Data");
+            using OpenFileDialog dialog = new()
+            {
+                Title = "Seleccionar archivo JSON de datos",
+                Filter = "Archivos JSON (*.json)|*.json|Todos los archivos (*.*)|*.*",
+                InitialDirectory = Directory.Exists(defaultDir) ? defaultDir : AppContext.BaseDirectory,
+                FileName = "demo_data.json"
+            };
+
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                IndexKind indexKind = _cmbIndexKind.SelectedIndex == 1
+                    ? IndexKind.BinarySearchTree
+                    : IndexKind.HashTable;
+
+                PackageCatalog newCatalog = new(indexKind);
+                VehicleFleet newFleet = new();
+                DistributionNetwork newNetwork = new();
+                WarehouseService newWarehouse = new(newCatalog, 10, newNetwork);
+                DispatchService newDispatch = new(newWarehouse, newFleet);
+                DijkstraRouter newRouter = new(newNetwork);
+                DeliveryPlanner newPlanner = new(newNetwork, newRouter);
+
+                DemoData.Seed(newWarehouse, newFleet, newNetwork, dialog.FileName);
+                DemoData.SeedOrders(newDispatch, newWarehouse, dialog.FileName);
+
+                _catalog = newCatalog;
+                _fleet = newFleet;
+                _network = newNetwork;
+                _warehouse = newWarehouse;
+                _dispatch = newDispatch;
+                _router = newRouter;
+                _planner = newPlanner;
+
+                _drafts.Clear();
+                _lastRoute = null;
+                _lastPlan = null;
+                _lastSheetName = null;
+                _routeNodeCount = -1;
+                _routeEdgeCount = -1;
+
+                RefreshDraft();
+                RefreshAll();
+                SetStatus(
+                    $"Datos cargados desde {Path.GetFileName(dialog.FileName)}: " +
+                    $"{_fleet.Count} unidad(es), {_network.NodeCount} nodo(s), " +
+                    $"{_warehouse.GetCustomers().Length} cliente(s), {_dispatch.QueuedCount} pedido(s).");
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
+            {
+                throw new InvalidOperationException("No se pudo leer el archivo JSON: " + ex.Message);
+            }
         }
 
         private void SetupNavigation()

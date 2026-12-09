@@ -18,6 +18,7 @@ namespace LogisticsSystem.Forms
             pnlSidebar = new Panel();
             lblSidebarFooter = new Label();
             navAnalytics = new Button();
+            btnLoadJson = new Button();
             navNetwork = new Button();
             navCatalog = new Button();
             navRoutes = new Button();
@@ -122,7 +123,6 @@ namespace LogisticsSystem.Forms
             colDispatched5 = new ColumnHeader();
             colDispatched6 = new ColumnHeader();
             colDispatched7 = new ColumnHeader();
-            btnMarkDelivered = new Button();
             gbFleetLoad = new GroupBox();
             lblFleetNote = new Label();
             _lvFleet = new ListView();
@@ -222,15 +222,6 @@ namespace LogisticsSystem.Forms
             _txtLocation = new TextBox();
             btnUpdateLocation = new Button();
             _lblSearchResult = new Label();
-            lblManualHint = new Label();
-            lblManualGuide = new Label();
-            _txtManualGuide = new TextBox();
-            lblManualKg = new Label();
-            _txtManualWeight = new TextBox();
-            lblManualZip = new Label();
-            _txtManualZip = new TextBox();
-            _cmbManualService = new ComboBox();
-            btnInsertManual = new Button();
             lblDemo = new Label();
             _txtDemoCount = new TextBox();
             btnGenerateDemo = new Button();
@@ -305,7 +296,6 @@ namespace LogisticsSystem.Forms
             gbSortBench = new GroupBox();
             lblSortReps = new Label();
             _txtSortReps = new TextBox();
-            _chkSortQuadratic = new CheckBox();
             btnSortBenchmark = new Button();
             btnSortExport = new Button();
             _lblSortBenchmark = new Label();
@@ -372,6 +362,7 @@ namespace LogisticsSystem.Forms
             // pnlSidebar
             // 
             pnlSidebar.BackColor = Color.FromArgb(17, 24, 39);
+            pnlSidebar.Controls.Add(btnLoadJson);
             pnlSidebar.Controls.Add(lblSidebarFooter);
             pnlSidebar.Controls.Add(navAnalytics);
             pnlSidebar.Controls.Add(navNetwork);
@@ -385,6 +376,24 @@ namespace LogisticsSystem.Forms
             pnlSidebar.Name = "pnlSidebar";
             pnlSidebar.Size = new Size(224, 749);
             pnlSidebar.TabIndex = 0;
+            // 
+            // btnLoadJson
+            // 
+            btnLoadJson.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            btnLoadJson.BackColor = Color.FromArgb(5, 150, 105);
+            btnLoadJson.Cursor = Cursors.Hand;
+            btnLoadJson.FlatAppearance.BorderSize = 0;
+            btnLoadJson.FlatAppearance.MouseOverBackColor = Color.FromArgb(4, 120, 87);
+            btnLoadJson.FlatStyle = FlatStyle.Flat;
+            btnLoadJson.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnLoadJson.ForeColor = Color.White;
+            btnLoadJson.Location = new Point(12, 636);
+            btnLoadJson.Name = "btnLoadJson";
+            btnLoadJson.Size = new Size(200, 40);
+            btnLoadJson.TabIndex = 8;
+            btnLoadJson.Text = "Cargar datos JSON";
+            btnLoadJson.UseVisualStyleBackColor = false;
+            btnLoadJson.Click += btnLoadJson_Click;
             // 
             // lblSidebarFooter
             // 
@@ -1411,7 +1420,6 @@ namespace LogisticsSystem.Forms
             gbDispatched.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             gbDispatched.BackColor = Color.White;
             gbDispatched.Controls.Add(_lvDispatched);
-            gbDispatched.Controls.Add(btnMarkDelivered);
             gbDispatched.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbDispatched.ForeColor = Color.FromArgb(30, 41, 59);
             gbDispatched.Location = new Point(574, 302);
@@ -1432,7 +1440,7 @@ namespace LogisticsSystem.Forms
             _lvDispatched.Location = new Point(14, 26);
             _lvDispatched.MultiSelect = false;
             _lvDispatched.Name = "_lvDispatched";
-            _lvDispatched.Size = new Size(522, 298);
+            _lvDispatched.Size = new Size(522, 338);
             _lvDispatched.TabIndex = 0;
             _lvDispatched.UseCompatibleStateImageBehavior = false;
             _lvDispatched.View = View.Details;
@@ -1471,23 +1479,6 @@ namespace LogisticsSystem.Forms
             // 
             colDispatched7.Text = "Destino";
             colDispatched7.Width = 110;
-            // 
-            // btnMarkDelivered
-            // 
-            btnMarkDelivered.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnMarkDelivered.BackColor = Color.FromArgb(5, 150, 105);
-            btnMarkDelivered.Cursor = Cursors.Hand;
-            btnMarkDelivered.FlatAppearance.BorderSize = 0;
-            btnMarkDelivered.FlatStyle = FlatStyle.Flat;
-            btnMarkDelivered.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnMarkDelivered.ForeColor = Color.White;
-            btnMarkDelivered.Location = new Point(296, 332);
-            btnMarkDelivered.Name = "btnMarkDelivered";
-            btnMarkDelivered.Size = new Size(240, 32);
-            btnMarkDelivered.TabIndex = 1;
-            btnMarkDelivered.Text = "Marcar seleccionado como entregado";
-            btnMarkDelivered.UseVisualStyleBackColor = false;
-            btnMarkDelivered.Click += btnMarkDelivered_Click;
             // 
             // gbFleetLoad
             // 
@@ -2244,9 +2235,9 @@ namespace LogisticsSystem.Forms
             gbSortBatch.Controls.Add(_lblSortResult);
             gbSortBatch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbSortBatch.ForeColor = Color.FromArgb(30, 41, 59);
-            gbSortBatch.Location = new Point(4, 452);
+            gbSortBatch.Location = new Point(4, 278);
             gbSortBatch.Name = "gbSortBatch";
-            gbSortBatch.Size = new Size(410, 226);
+            gbSortBatch.Size = new Size(410, 400);
             gbSortBatch.TabIndex = 1;
             gbSortBatch.TabStop = false;
             gbSortBatch.Text = "Clasificación y ordenamiento del inventario";
@@ -2332,15 +2323,6 @@ namespace LogisticsSystem.Forms
             gbIndex.Controls.Add(_txtLocation);
             gbIndex.Controls.Add(btnUpdateLocation);
             gbIndex.Controls.Add(_lblSearchResult);
-            gbIndex.Controls.Add(lblManualHint);
-            gbIndex.Controls.Add(lblManualGuide);
-            gbIndex.Controls.Add(_txtManualGuide);
-            gbIndex.Controls.Add(lblManualKg);
-            gbIndex.Controls.Add(_txtManualWeight);
-            gbIndex.Controls.Add(lblManualZip);
-            gbIndex.Controls.Add(_txtManualZip);
-            gbIndex.Controls.Add(_cmbManualService);
-            gbIndex.Controls.Add(btnInsertManual);
             gbIndex.Controls.Add(lblDemo);
             gbIndex.Controls.Add(_txtDemoCount);
             gbIndex.Controls.Add(btnGenerateDemo);
@@ -2348,10 +2330,10 @@ namespace LogisticsSystem.Forms
             gbIndex.ForeColor = Color.FromArgb(30, 41, 59);
             gbIndex.Location = new Point(4, 4);
             gbIndex.Name = "gbIndex";
-            gbIndex.Size = new Size(410, 440);
+            gbIndex.Size = new Size(410, 266);
             gbIndex.TabIndex = 2;
             gbIndex.TabStop = false;
-            gbIndex.Text = "Consulta, ubicación y alta de paquetes";
+            gbIndex.Text = "Consulta, ubicación y lote de prueba";
             // 
             // lblIndexKind
             // 
@@ -2483,99 +2465,10 @@ namespace LogisticsSystem.Forms
             _lblSearchResult.TabIndex = 10;
             _lblSearchResult.Text = "Busca un número de guía para inspeccionar su estado, ubicación y comparaciones realizadas.";
             // 
-            // lblManualHint
-            // 
-            lblManualHint.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            lblManualHint.ForeColor = Color.FromArgb(100, 116, 139);
-            lblManualHint.Location = new Point(14, 214);
-            lblManualHint.Name = "lblManualHint";
-            lblManualHint.Size = new Size(382, 20);
-            lblManualHint.TabIndex = 11;
-            lblManualHint.Text = "Alta rápida de paquete individual (10 × 10 × 10 cm):";
-            // 
-            // lblManualGuide
-            // 
-            lblManualGuide.Font = new Font("Segoe UI", 9F);
-            lblManualGuide.Location = new Point(14, 242);
-            lblManualGuide.Name = "lblManualGuide";
-            lblManualGuide.Size = new Size(42, 22);
-            lblManualGuide.TabIndex = 12;
-            lblManualGuide.Text = "Guía";
-            // 
-            // _txtManualGuide
-            // 
-            _txtManualGuide.Font = new Font("Segoe UI", 9F);
-            _txtManualGuide.Location = new Point(58, 239);
-            _txtManualGuide.Name = "_txtManualGuide";
-            _txtManualGuide.Size = new Size(130, 23);
-            _txtManualGuide.TabIndex = 13;
-            // 
-            // lblManualKg
-            // 
-            lblManualKg.Font = new Font("Segoe UI", 9F);
-            lblManualKg.Location = new Point(198, 242);
-            lblManualKg.Name = "lblManualKg";
-            lblManualKg.Size = new Size(38, 22);
-            lblManualKg.TabIndex = 14;
-            lblManualKg.Text = "Peso";
-            // 
-            // _txtManualWeight
-            // 
-            _txtManualWeight.Font = new Font("Segoe UI", 9F);
-            _txtManualWeight.Location = new Point(240, 239);
-            _txtManualWeight.Name = "_txtManualWeight";
-            _txtManualWeight.Size = new Size(55, 23);
-            _txtManualWeight.TabIndex = 15;
-            _txtManualWeight.Text = "2";
-            // 
-            // lblManualZip
-            // 
-            lblManualZip.Font = new Font("Segoe UI", 9F);
-            lblManualZip.Location = new Point(14, 276);
-            lblManualZip.Name = "lblManualZip";
-            lblManualZip.Size = new Size(42, 22);
-            lblManualZip.TabIndex = 16;
-            lblManualZip.Text = "C.P.";
-            // 
-            // _txtManualZip
-            // 
-            _txtManualZip.Font = new Font("Segoe UI", 9F);
-            _txtManualZip.Location = new Point(58, 273);
-            _txtManualZip.Name = "_txtManualZip";
-            _txtManualZip.Size = new Size(75, 23);
-            _txtManualZip.TabIndex = 17;
-            _txtManualZip.Text = "25000";
-            // 
-            // _cmbManualService
-            // 
-            _cmbManualService.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbManualService.Font = new Font("Segoe UI", 9F);
-            _cmbManualService.Items.AddRange(new object[] { "Estándar", "Express" });
-            _cmbManualService.Location = new Point(142, 273);
-            _cmbManualService.Name = "_cmbManualService";
-            _cmbManualService.Size = new Size(110, 23);
-            _cmbManualService.TabIndex = 18;
-            // 
-            // btnInsertManual
-            // 
-            btnInsertManual.BackColor = Color.FromArgb(5, 150, 105);
-            btnInsertManual.Cursor = Cursors.Hand;
-            btnInsertManual.FlatAppearance.BorderSize = 0;
-            btnInsertManual.FlatStyle = FlatStyle.Flat;
-            btnInsertManual.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnInsertManual.ForeColor = Color.White;
-            btnInsertManual.Location = new Point(262, 271);
-            btnInsertManual.Name = "btnInsertManual";
-            btnInsertManual.Size = new Size(134, 28);
-            btnInsertManual.TabIndex = 19;
-            btnInsertManual.Text = "Insertar paquete";
-            btnInsertManual.UseVisualStyleBackColor = false;
-            btnInsertManual.Click += btnInsertManual_Click;
-            // 
             // lblDemo
             // 
             lblDemo.Font = new Font("Segoe UI", 9F);
-            lblDemo.Location = new Point(14, 332);
+            lblDemo.Location = new Point(14, 222);
             lblDemo.Name = "lblDemo";
             lblDemo.Size = new Size(145, 22);
             lblDemo.TabIndex = 20;
@@ -2584,7 +2477,7 @@ namespace LogisticsSystem.Forms
             // _txtDemoCount
             // 
             _txtDemoCount.Font = new Font("Segoe UI", 9F);
-            _txtDemoCount.Location = new Point(165, 329);
+            _txtDemoCount.Location = new Point(165, 219);
             _txtDemoCount.Name = "_txtDemoCount";
             _txtDemoCount.Size = new Size(90, 23);
             _txtDemoCount.TabIndex = 21;
@@ -2598,7 +2491,7 @@ namespace LogisticsSystem.Forms
             btnGenerateDemo.FlatStyle = FlatStyle.Flat;
             btnGenerateDemo.Font = new Font("Segoe UI", 9F);
             btnGenerateDemo.ForeColor = Color.FromArgb(30, 41, 59);
-            btnGenerateDemo.Location = new Point(262, 327);
+            btnGenerateDemo.Location = new Point(262, 217);
             btnGenerateDemo.Name = "btnGenerateDemo";
             btnGenerateDemo.Size = new Size(134, 28);
             btnGenerateDemo.TabIndex = 22;
@@ -3246,7 +3139,6 @@ namespace LogisticsSystem.Forms
             gbSortBench.BackColor = Color.White;
             gbSortBench.Controls.Add(lblSortReps);
             gbSortBench.Controls.Add(_txtSortReps);
-            gbSortBench.Controls.Add(_chkSortQuadratic);
             gbSortBench.Controls.Add(btnSortBenchmark);
             gbSortBench.Controls.Add(btnSortExport);
             gbSortBench.Controls.Add(_lblSortBenchmark);
@@ -3280,18 +3172,6 @@ namespace LogisticsSystem.Forms
             _txtSortReps.TabIndex = 1;
             _txtSortReps.Text = "5";
             // 
-            // _chkSortQuadratic
-            // 
-            _chkSortQuadratic.AutoSize = true;
-            _chkSortQuadratic.Font = new Font("Segoe UI", 9F);
-            _chkSortQuadratic.Location = new Point(168, 31);
-            _chkSortQuadratic.Name = "_chkSortQuadratic";
-            _chkSortQuadratic.Size = new Size(198, 19);
-            _chkSortQuadratic.TabIndex = 2;
-            _chkSortQuadratic.Checked = true;
-            _chkSortQuadratic.CheckState = CheckState.Checked;
-            _chkSortQuadratic.Text = "Incluir HeapSort O(n log n)";
-            // 
             // btnSortBenchmark
             // 
             btnSortBenchmark.BackColor = Color.FromArgb(37, 99, 235);
@@ -3300,7 +3180,7 @@ namespace LogisticsSystem.Forms
             btnSortBenchmark.FlatStyle = FlatStyle.Flat;
             btnSortBenchmark.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnSortBenchmark.ForeColor = Color.White;
-            btnSortBenchmark.Location = new Point(390, 27);
+            btnSortBenchmark.Location = new Point(170, 27);
             btnSortBenchmark.Name = "btnSortBenchmark";
             btnSortBenchmark.Size = new Size(295, 28);
             btnSortBenchmark.TabIndex = 3;
@@ -3316,7 +3196,7 @@ namespace LogisticsSystem.Forms
             btnSortExport.FlatStyle = FlatStyle.Flat;
             btnSortExport.Font = new Font("Segoe UI", 9F);
             btnSortExport.ForeColor = Color.FromArgb(30, 41, 59);
-            btnSortExport.Location = new Point(695, 27);
+            btnSortExport.Location = new Point(475, 27);
             btnSortExport.Name = "btnSortExport";
             btnSortExport.Size = new Size(120, 28);
             btnSortExport.TabIndex = 4;
@@ -3502,6 +3382,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.Button navCatalog;
         private System.Windows.Forms.Button navNetwork;
         private System.Windows.Forms.Button navAnalytics;
+        private System.Windows.Forms.Button btnLoadJson;
         private System.Windows.Forms.Label lblSidebarFooter;
 
         private System.Windows.Forms.Panel pnlHeader;
@@ -3619,7 +3500,6 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colDispatched6;
         private System.Windows.Forms.ColumnHeader colDispatched7;
         private System.Windows.Forms.ListView _lvDispatched;
-        private System.Windows.Forms.Button btnMarkDelivered;
         private System.Windows.Forms.GroupBox gbAudit;
         private System.Windows.Forms.ColumnHeader colAudit1;
         private System.Windows.Forms.ColumnHeader colAudit2;
@@ -3641,15 +3521,6 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.TextBox _txtLocation;
         private System.Windows.Forms.Button btnUpdateLocation;
         private System.Windows.Forms.Label _lblSearchResult;
-        private System.Windows.Forms.Label lblManualHint;
-        private System.Windows.Forms.Label lblManualGuide;
-        private System.Windows.Forms.TextBox _txtManualGuide;
-        private System.Windows.Forms.Label lblManualKg;
-        private System.Windows.Forms.TextBox _txtManualWeight;
-        private System.Windows.Forms.Label lblManualZip;
-        private System.Windows.Forms.TextBox _txtManualZip;
-        private System.Windows.Forms.ComboBox _cmbManualService;
-        private System.Windows.Forms.Button btnInsertManual;
         private System.Windows.Forms.Label lblDemo;
         private System.Windows.Forms.TextBox _txtDemoCount;
         private System.Windows.Forms.Button btnGenerateDemo;
@@ -3785,7 +3656,6 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.GroupBox gbSortBench;
         private System.Windows.Forms.Label lblSortReps;
         private System.Windows.Forms.TextBox _txtSortReps;
-        private System.Windows.Forms.CheckBox _chkSortQuadratic;
         private System.Windows.Forms.Button btnSortBenchmark;
         private System.Windows.Forms.Button btnSortExport;
         private System.Windows.Forms.Label _lblSortBenchmark;

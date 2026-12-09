@@ -1,0 +1,220 @@
+{
+  "vehicles": [
+    {
+      "plate": "TRK-001",
+      "description": "Camioneta pickup",
+      "capacityKg": 400,
+      "capacityM3": 1.8
+    },
+    {
+      "plate": "TRK-002",
+      "description": "Camioneta de carga",
+      "capacityKg": 900,
+      "capacityM3": 4.5
+    },
+    {
+      "plate": "TRK-003",
+      "description": "Camión de caja",
+      "capacityKg": 3000,
+      "capacityM3": 14.0
+    }
+  ],
+  "nodes": [
+    {
+      "name": "Almacén Central Frontera",
+      "type": "CentralWarehouse",
+      "zipCode": "25600"
+    },
+    {
+      "name": "Centro de Acopio Monclova",
+      "type": "CollectionCenter",
+      "zipCode": "25700"
+    },
+    {
+      "name": "Centro de Acopio Castaños",
+      "type": "CollectionCenter",
+      "zipCode": "25870"
+    },
+    {
+      "name": "Entrega - Col. Centro",
+      "type": "DeliveryAddress",
+      "zipCode": "25000"
+    },
+    {
+      "name": "Entrega - Col. Guadalupe",
+      "type": "DeliveryAddress",
+      "zipCode": "25750"
+    },
+    {
+      "name": "Entrega - Col. Hidalgo",
+      "type": "DeliveryAddress",
+      "zipCode": "25871"
+    }
+  ],
+  "roads": [
+    {
+      "fromIndex": 0,
+      "toIndex": 1,
+      "distanceKm": 8.5,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 0,
+      "toIndex": 2,
+      "distanceKm": 21.0,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 1,
+      "toIndex": 3,
+      "distanceKm": 4.2,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 1,
+      "toIndex": 4,
+      "distanceKm": 6.8,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 2,
+      "toIndex": 5,
+      "distanceKm": 5.5,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 3,
+      "toIndex": 4,
+      "distanceKm": 3.1,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 0,
+      "toIndex": 3,
+      "distanceKm": 14.0,
+      "twoWay": true
+    },
+    {
+      "fromIndex": 2,
+      "toIndex": 4,
+      "distanceKm": 12.0,
+      "twoWay": true
+    }
+  ],
+  "customers": [
+    {
+      "name": "Ana Lopez",
+      "phone": "8661000001",
+      "address": "Calle Hidalgo 101, Col. Centro",
+      "zipCode": "25000"
+    },
+    {
+      "name": "Carlos Ruiz",
+      "phone": "8661000002",
+      "address": "Av. Juarez 450, Col. Guadalupe",
+      "zipCode": "25750"
+    },
+    {
+      "name": "Maria Torres",
+      "phone": "8661000003",
+      "address": "Calle Morelos 12, Col. Hidalgo",
+      "zipCode": "25871"
+    }
+  ],
+  "orders": [
+    {
+      "customerIndex": 0,
+      "packages": [
+        {
+          "weightKg": 3.5,
+          "lengthCm": 30,
+          "widthCm": 20,
+          "heightCm": 15,
+          "destinationZip": "25000",
+          "service": "Standard"
+        },
+        {
+          "weightKg": 1.2,
+          "lengthCm": 25,
+          "widthCm": 18,
+          "heightCm": 5,
+          "destinationZip": "25000",
+          "service": "Express"
+        }
+      ]
+    },
+    {
+      "customerIndex": 1,
+      "packages": [
+        {
+          "weightKg": 12.0,
+          "lengthCm": 50,
+          "widthCm": 40,
+          "heightCm": 30,
+          "destinationZip": "25750",
+          "service": "Standard"
+        }
+      ]
+    },
+    {
+      "customerIndex": 2,
+      "packages": [
+        {
+          "weightKg": 8.0,
+          "lengthCm": 40,
+          "widthCm": 30,
+          "heightCm": 25,
+          "destinationZip": "25871",
+          "service": "Standard"
+        },
+        {
+          "weightKg": 2.0,
+          "lengthCm": 25,
+          "widthCm": 20,
+          "heightCm": 10,
+          "destinationZip": "25000",
+          "service": "Standard"
+        }
+      ]
+    },
+    {
+      "customerIndex": 0,
+      "packages": [
+        {
+          "weightKg": 25.0,
+          "lengthCm": 60,
+          "widthCm": 45,
+          "heightCm": 40,
+          "destinationZip": "25750",
+          "service": "Express"
+        }
+      ]
+    },
+    {
+      "customerIndex": 1,
+      "packages": [
+        {
+          "weightKg": 40.0,
+          "lengthCm": 70,
+          "widthCm": 50,
+          "heightCm": 50,
+          "destinationZip": "25871",
+          "service": "Standard"
+        }
+      ]
+    },
+    {
+      "customerIndex": 2,
+      "packages": [
+        {
+          "weightKg": 0.8,
+          "lengthCm": 20,
+          "widthCm": 15,
+          "heightCm": 5,
+          "destinationZip": "25000",
+          "service": "Express"
+        }
+      ]
+    }
+  ]
+}

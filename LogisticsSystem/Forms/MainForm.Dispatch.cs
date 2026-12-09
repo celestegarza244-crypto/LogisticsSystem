@@ -57,18 +57,6 @@ public partial class MainForm
         SetStatus($"Operación #{entry.Id} revertida: {entry.Description}");
     }
 
-    private void MarkDelivered()
-    {
-        if (_lvDispatched.SelectedItems.Count == 0 || _lvDispatched.SelectedItems[0].Tag is not Order order)
-        {
-            throw new InvalidOperationException("Primero selecciona un pedido asignado.");
-        }
-
-        _dispatch.MarkDelivered(order);
-        RefreshAll();
-        SetStatus($"Pedido {order.Id} marcado como entregado.");
-    }
-
     private void RefreshDispatch()
     {
         Order[] queue = _dispatch.GetQueueSnapshot();
