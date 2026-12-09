@@ -1,14 +1,11 @@
-﻿namespace LogisticsSystem.Models;
+namespace LogisticsSystem.Models;
 
-/// <summary>
-/// An order groups one or more packages of a customer. Orders are compared by dispatch priority:
-/// express before standard and, with equal service, by arrival order (FIFO).
-/// </summary>
 public sealed class Order : IComparable<Order>
 {
+    public static DispatchPriorityMode DispatchMode { get; set; } = DispatchPriorityMode.ExpressThenFifo;
+
     private readonly Package[] _packages;
 
-    /// <summary>Creates an order.</summary>
     public Order(string id, Customer customer, Package[] packages, long arrivalSequence)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
@@ -25,50 +22,47 @@ public sealed class Order : IComparable<Order>
         CreatedAt = DateTime.Now;
         _packages = (Package[])packages.Clone();
 
-        double total = 0;
+        double totalWeight = 0;
+        double totalVolumeCm3 = 0;
         ServiceType service = ServiceType.Standard;
         foreach (Package package in _packages)
         {
-            total += package.WeightKg;
+            totalWeight += package.WeightKg;
+            totalVolumeCm3 += package.VolumeCm3;
             if (package.Service == ServiceType.Express)
             {
                 service = ServiceType.Express;
             }
         }
 
-        TotalWeightKg = total;
+        TotalWeightKg = totalWeight;
+        TotalVolumeCm3 = totalVolumeCm3;
         Service = service;
         SetStatus(ShipmentStatus.Received);
     }
 
-    /// <summary>Order identifier (for example ORD-0001).</summary>
     public string Id { get; }
 
-    /// <summary>Customer that placed the order.</summary>
     public Customer Customer { get; }
 
-    /// <summary>Monotonic arrival number used as FIFO tie-breaker.</summary>
     public long ArrivalSequence { get; }
 
-    /// <summary>Creation timestamp.</summary>
     public DateTime CreatedAt { get; }
 
-    /// <summary>Sum of the weights of its packages.</summary>
     public double TotalWeightKg { get; }
 
-    /// <summary>Express when at least one package is express; otherwise standard.</summary>
+    public double TotalVolumeCm3 { get; }
+
+    public double TotalVolumeM3 => TotalVolumeCm3 / 1_000_000.0;
+
     public ServiceType Service { get; }
 
-    /// <summary>Current state of the order.</summary>
     public ShipmentStatus Status { get; private set; }
 
-    /// <summary>Number of packages.</summary>
     public int PackageCount => _packages.Length;
 
-    /// <summary>Returns a copy of the package array.</summary>
     public Package[] GetPackages() => (Package[])_packages.Clone();
 
-    /// <summary>Changes the state of the order and of all of its packages.</summary>
     public void SetStatus(ShipmentStatus status)
     {
         Status = status;
@@ -78,12 +72,11 @@ public sealed class Order : IComparable<Order>
         }
     }
 
-    /// <summary>Negative when this order must be dispatched before <paramref name="other"/>.</summary>
     public int CompareTo(Order? other)
     {
         if (other is null)
         {
-            return 1;   // IComparable contract: any instance is greater than null
+            return 1;
         }
 
         if (Service != other.Service)
@@ -91,9 +84,23 @@ public sealed class Order : IComparable<Order>
             return Service == ServiceType.Express ? -1 : 1;
         }
 
+        if (DispatchMode == DispatchPriorityMode.ExpressThenLargestFirst)
+        {
+            int byVolume = other.TotalVolumeCm3.CompareTo(TotalVolumeCm3);
+            if (byVolume != 0)
+            {
+                return byVolume;
+            }
+
+            int byWeight = other.TotalWeightKg.CompareTo(TotalWeightKg);
+            if (byWeight != 0)
+            {
+                return byWeight;
+            }
+        }
+
         return ArrivalSequence.CompareTo(other.ArrivalSequence);
     }
 
-    /// <inheritdoc />
-    public override string ToString() => $"{Id} ({Service}, {TotalWeightKg:0.##} kg)";
+    public override string ToString() => $"{Id} ({Service}, {TotalWeightKg:0.##} kg, {TotalVolumeM3:0.###} m³)";
 }

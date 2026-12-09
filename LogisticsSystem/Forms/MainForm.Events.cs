@@ -59,4 +59,6 @@ public partial class MainForm
     private async void btnSortBenchmark_Click(object? sender, EventArgs e) => await RunSortBenchmarkAsync();
 
     private void btnSortExport_Click(object? sender, EventArgs e) => Guard(SaveSortBenchmark);
+
+    private void _cmbDispatchPolicy_SelectedIndexChanged(object? sender, EventArgs e) => SwitchDispatchPolicy();
 }

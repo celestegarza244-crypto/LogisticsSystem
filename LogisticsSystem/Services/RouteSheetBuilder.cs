@@ -101,7 +101,7 @@ public static class RouteSheetBuilder
         sb.AppendLine(new string('=', 62));
         sb.AppendLine($"Fecha:     {generatedAt:yyyy-MM-dd HH:mm}");
         sb.AppendLine($"Vehículo:  {vehicle.Plate} - {vehicle.Description} ({vehicle.CapacityKg:0.##} kg)");
-        sb.AppendLine($"Carga:     {vehicle.CurrentLoadKg:0.##} kg a bordo de {vehicle.CapacityKg:0.##} kg");
+        sb.AppendLine($"Carga:     {vehicle.CurrentLoadKg:0.##} / {vehicle.CapacityKg:0.##} kg  |  Volumen: {vehicle.CurrentVolumeM3:0.###} / {vehicle.CapacityM3:0.##} m³");
         sb.AppendLine($"Salida:    {plan.Depot}");
         sb.AppendLine();
 

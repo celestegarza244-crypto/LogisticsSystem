@@ -30,9 +30,9 @@ public static class DemoData
     /// <summary>Loads demo customers, vehicles and a small logistics network.</summary>
     public static void Seed(WarehouseService warehouse, VehicleFleet fleet, DistributionNetwork network)
     {
-        fleet.Add(new Vehicle("TRK-001", "Camioneta pickup", 400));
-        fleet.Add(new Vehicle("TRK-002", "Camioneta de carga", 900));
-        fleet.Add(new Vehicle("TRK-003", "Camión de caja", 3000));
+        fleet.Add(new Vehicle("TRK-001", "Camioneta pickup", 400, 1.8));
+        fleet.Add(new Vehicle("TRK-002", "Camioneta de carga", 900, 4.5));
+        fleet.Add(new Vehicle("TRK-003", "Camión de caja", 3000, 14.0));
 
         DistributionNode warehouseNode = network.AddNode("Almacén Central Frontera", NodeType.CentralWarehouse, WarehouseZip);
         DistributionNode monclova = network.AddNode("Centro de Acopio Monclova", NodeType.CollectionCenter, MonclovaCenterZip);

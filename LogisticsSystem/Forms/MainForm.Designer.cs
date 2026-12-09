@@ -15,3410 +15,2408 @@ namespace LogisticsSystem.Forms
 
         private void InitializeComponent()
         {
-            pnlSidebar = new Panel();
-            lblSidebarFooter = new Label();
-            navAnalytics = new Button();
-            navNetwork = new Button();
-            navCatalog = new Button();
-            navRoutes = new Button();
-            navDispatch = new Button();
-            navReception = new Button();
-            pnlBrand = new Panel();
-            lblBrandSubtitle = new Label();
-            lblBrandTitle = new Label();
-            pnlHeader = new Panel();
-            pnlKpiCatalog = new Panel();
-            lblKpiCatalogTitle = new Label();
-            _lblKpiCatalogValue = new Label();
-            pnlKpiFleet = new Panel();
-            lblKpiFleetTitle = new Label();
-            _lblKpiFleetValue = new Label();
-            pnlKpiQueue = new Panel();
-            lblKpiQueueTitle = new Label();
-            _lblKpiQueueValue = new Label();
-            pnlKpiBuffer = new Panel();
-            lblKpiBufferTitle = new Label();
-            _lblKpiBufferValue = new Label();
-            _lblViewSubtitle = new Label();
-            _lblViewTitle = new Label();
-            pnlMainHost = new Panel();
-            tabs = new TabControl();
-            tabReception = new TabPage();
-            gbBuffer = new GroupBox();
-            lblBufferKind = new Label();
-            _cmbBufferKind = new ComboBox();
-            lblBufferCapacity = new Label();
-            _txtBufferCapacity = new TextBox();
-            btnApplyBuffer = new Button();
-            btnReleaseAll = new Button();
-            _lblBufferInfo = new Label();
-            _barBuffer = new ProgressBar();
-            _lvBuffer = new ListView();
-            colBuffer1 = new ColumnHeader();
-            colBuffer2 = new ColumnHeader();
-            colBuffer3 = new ColumnHeader();
-            colBuffer4 = new ColumnHeader();
-            colBuffer5 = new ColumnHeader();
-            colBuffer6 = new ColumnHeader();
-            colBuffer7 = new ColumnHeader();
-            colBuffer8 = new ColumnHeader();
-            gbOrder = new GroupBox();
-            lblOrderCustomer = new Label();
-            _cmbOrderCustomer = new ComboBox();
-            lblWeight = new Label();
-            _txtWeight = new TextBox();
-            lblLength = new Label();
-            _txtLength = new TextBox();
-            lblWidth = new Label();
-            _txtWidth = new TextBox();
-            lblHeight = new Label();
-            _txtHeight = new TextBox();
-            lblZip = new Label();
-            _txtZip = new TextBox();
-            lblService = new Label();
-            _cmbService = new ComboBox();
-            btnAddPackage = new Button();
-            _lvDraft = new ListView();
-            colDraft1 = new ColumnHeader();
-            colDraft2 = new ColumnHeader();
-            colDraft3 = new ColumnHeader();
-            colDraft4 = new ColumnHeader();
-            colDraft5 = new ColumnHeader();
-            colDraft6 = new ColumnHeader();
-            btnRemovePackage = new Button();
-            btnCreateOrder = new Button();
-            _chkAutoRelease = new CheckBox();
-            gbCustomers = new GroupBox();
-            _lvCustomers = new ListView();
-            colCustomers1 = new ColumnHeader();
-            colCustomers2 = new ColumnHeader();
-            colCustomers3 = new ColumnHeader();
-            colCustomers4 = new ColumnHeader();
-            colCustomers5 = new ColumnHeader();
-            gbCustomer = new GroupBox();
-            lblCustomerName = new Label();
-            _txtCustomerName = new TextBox();
-            lblCustomerPhone = new Label();
-            _txtCustomerPhone = new TextBox();
-            lblCustomerAddress = new Label();
-            _txtCustomerAddress = new TextBox();
-            lblCustomerZip = new Label();
-            _cmbCustomerZip = new ComboBox();
-            btnRegisterCustomer = new Button();
-            tabDispatch = new TabPage();
-            gbAudit = new GroupBox();
-            _lblAuditInfo = new Label();
-            _lvAudit = new ListView();
-            colAudit1 = new ColumnHeader();
-            colAudit2 = new ColumnHeader();
-            colAudit3 = new ColumnHeader();
-            colAudit4 = new ColumnHeader();
-            colAudit5 = new ColumnHeader();
-            gbDispatched = new GroupBox();
-            _lvDispatched = new ListView();
-            colDispatched1 = new ColumnHeader();
-            colDispatched2 = new ColumnHeader();
-            colDispatched3 = new ColumnHeader();
-            colDispatched4 = new ColumnHeader();
-            colDispatched5 = new ColumnHeader();
-            colDispatched6 = new ColumnHeader();
-            colDispatched7 = new ColumnHeader();
-            btnMarkDelivered = new Button();
-            gbFleetLoad = new GroupBox();
-            lblFleetNote = new Label();
-            _lvFleet = new ListView();
-            colFleet1 = new ColumnHeader();
-            colFleet2 = new ColumnHeader();
-            colFleet3 = new ColumnHeader();
-            colFleet4 = new ColumnHeader();
-            colFleet5 = new ColumnHeader();
-            colFleet6 = new ColumnHeader();
-            gbQueue = new GroupBox();
-            _lblQueueInfo = new Label();
-            _lvQueue = new ListView();
-            colQueue1 = new ColumnHeader();
-            colQueue2 = new ColumnHeader();
-            colQueue3 = new ColumnHeader();
-            colQueue4 = new ColumnHeader();
-            colQueue5 = new ColumnHeader();
-            colQueue6 = new ColumnHeader();
-            colQueue7 = new ColumnHeader();
-            colQueue8 = new ColumnHeader();
-            btnDispatchNext = new Button();
-            btnCancelSelected = new Button();
-            btnUndoLast = new Button();
-            tabRoutes = new TabPage();
-            gbTrace = new GroupBox();
-            _lvTrace = new ListView();
-            colTrace1 = new ColumnHeader();
-            colTrace2 = new ColumnHeader();
-            colTrace3 = new ColumnHeader();
-            colTrace4 = new ColumnHeader();
-            colTrace5 = new ColumnHeader();
-            gbDistances = new GroupBox();
-            _lvDistances = new ListView();
-            colDist1 = new ColumnHeader();
-            colDist2 = new ColumnHeader();
-            colDist3 = new ColumnHeader();
-            colDist4 = new ColumnHeader();
-            gbSheet = new GroupBox();
-            _txtRouteSheet = new TextBox();
-            gbMap = new GroupBox();
-            _map = new NetworkMapPanel();
-            gbRoute = new GroupBox();
-            lblRouteFrom = new Label();
-            _cmbRouteFrom = new ComboBox();
-            lblRouteTo = new Label();
-            _cmbRouteTo = new ComboBox();
-            btnCalculateRoute = new Button();
-            lblRouteVehicle = new Label();
-            _cmbRouteVehicle = new ComboBox();
-            btnDeliveryRoute = new Button();
-            btnSaveRouteSheet = new Button();
-            _lblRouteSummary = new Label();
-            tabCatalog = new TabPage();
-            subTabsCatalog = new TabControl();
-            subTabInventory = new TabPage();
-            gbInventory = new GroupBox();
-            _lblStructure = new Label();
-            _lblInventory = new Label();
-            btnRefreshCatalog = new Button();
-            _lvInventory = new ListView();
-            colInventory1 = new ColumnHeader();
-            colInventory2 = new ColumnHeader();
-            colInventory3 = new ColumnHeader();
-            colInventory4 = new ColumnHeader();
-            colInventory5 = new ColumnHeader();
-            colInventory6 = new ColumnHeader();
-            colInventory7 = new ColumnHeader();
-            subTabSorted = new TabPage();
-            _lvSortedCatalog = new ListView();
-            colSorted1 = new ColumnHeader();
-            colSorted2 = new ColumnHeader();
-            colSorted3 = new ColumnHeader();
-            colSorted4 = new ColumnHeader();
-            colSorted5 = new ColumnHeader();
-            colSorted6 = new ColumnHeader();
-            colSorted7 = new ColumnHeader();
-            colSorted8 = new ColumnHeader();
-            gbSortBatch = new GroupBox();
-            lblSortCriterion = new Label();
-            _cmbSortCriterion = new ComboBox();
-            lblSortAlgorithm = new Label();
-            _cmbSortAlgorithm = new ComboBox();
-            btnSortCatalog = new Button();
-            _lblSortResult = new Label();
-            gbIndex = new GroupBox();
-            lblIndexKind = new Label();
-            _cmbIndexKind = new ComboBox();
-            btnApplyIndex = new Button();
-            lblSearchGuide = new Label();
-            _txtSearchGuide = new TextBox();
-            btnSearch = new Button();
-            btnDelete = new Button();
-            lblLocation = new Label();
-            _txtLocation = new TextBox();
-            btnUpdateLocation = new Button();
-            _lblSearchResult = new Label();
-            lblManualHint = new Label();
-            lblManualGuide = new Label();
-            _txtManualGuide = new TextBox();
-            lblManualKg = new Label();
-            _txtManualWeight = new TextBox();
-            lblManualZip = new Label();
-            _txtManualZip = new TextBox();
-            _cmbManualService = new ComboBox();
-            btnInsertManual = new Button();
-            lblDemo = new Label();
-            _txtDemoCount = new TextBox();
-            btnGenerateDemo = new Button();
-            tabNetwork = new TabPage();
-            gbFleetList = new GroupBox();
-            _lvFleetEditor = new ListView();
-            colFleetEditor1 = new ColumnHeader();
-            colFleetEditor2 = new ColumnHeader();
-            colFleetEditor3 = new ColumnHeader();
-            colFleetEditor4 = new ColumnHeader();
-            colFleetEditor5 = new ColumnHeader();
-            gbNodes = new GroupBox();
-            _lblNetworkInfo = new Label();
-            _lvNodes = new ListView();
-            colNodes1 = new ColumnHeader();
-            colNodes2 = new ColumnHeader();
-            colNodes3 = new ColumnHeader();
-            colNodes6 = new ColumnHeader();
-            colNodes4 = new ColumnHeader();
-            colNodes5 = new ColumnHeader();
-            gbFleetEditor = new GroupBox();
-            lblPlate = new Label();
-            _txtPlate = new TextBox();
-            lblVehicleDescription = new Label();
-            _txtVehicleDescription = new TextBox();
-            lblVehicleCapacity = new Label();
-            _txtVehicleCapacity = new TextBox();
-            btnAddVehicle = new Button();
-            gbRoad = new GroupBox();
-            lblRoadFrom = new Label();
-            _cmbRoadFrom = new ComboBox();
-            lblRoadTo = new Label();
-            _cmbRoadTo = new ComboBox();
-            lblRoadKm = new Label();
-            _txtRoadKm = new TextBox();
-            _chkBidirectional = new CheckBox();
-            btnAddRoad = new Button();
-            gbNode = new GroupBox();
-            lblNodeName = new Label();
-            _txtNodeName = new TextBox();
-            lblNodeType = new Label();
-            _cmbNodeType = new ComboBox();
-            lblNodeZip = new Label();
-            _txtNodeZip = new TextBox();
-            btnAddNode = new Button();
-            tabSorting = new TabPage();
-            subTabsAnalytics = new TabControl();
-            subTabSearchBench = new TabPage();
-            gbBench = new GroupBox();
-            lblSearches = new Label();
-            _txtSearches = new TextBox();
-            _btnBenchmark = new Button();
-            _lblBenchmark = new Label();
-            _lvBenchmark = new ListView();
-            colBenchmark1 = new ColumnHeader();
-            colBenchmark2 = new ColumnHeader();
-            colBenchmark3 = new ColumnHeader();
-            colBenchmark4 = new ColumnHeader();
-            colBenchmark5 = new ColumnHeader();
-            colBenchmark6 = new ColumnHeader();
-            colBenchmark7 = new ColumnHeader();
-            colBenchmark8 = new ColumnHeader();
-            colBenchmark9 = new ColumnHeader();
-            colBenchmark10 = new ColumnHeader();
-            colBenchmark11 = new ColumnHeader();
-            _chart = new BenchmarkChart();
-            subTabSortBench = new TabPage();
-            gbSortBench = new GroupBox();
-            lblSortReps = new Label();
-            _txtSortReps = new TextBox();
-            _chkSortQuadratic = new CheckBox();
-            btnSortBenchmark = new Button();
-            btnSortExport = new Button();
-            _lblSortBenchmark = new Label();
-            _lvSortBench = new ListView();
-            colSortBench1 = new ColumnHeader();
-            colSortBench2 = new ColumnHeader();
-            colSortBench3 = new ColumnHeader();
-            colSortBench4 = new ColumnHeader();
-            colSortBench5 = new ColumnHeader();
-            colSortBench6 = new ColumnHeader();
-            colSortBench7 = new ColumnHeader();
-            colSortBench8 = new ColumnHeader();
-            _sortChart = new SortBenchmarkChart();
-            statusStrip = new StatusStrip();
-            _statusLabel = new ToolStripStatusLabel();
-            pnlSidebar.SuspendLayout();
-            pnlBrand.SuspendLayout();
-            pnlHeader.SuspendLayout();
-            pnlKpiCatalog.SuspendLayout();
-            pnlKpiFleet.SuspendLayout();
-            pnlKpiQueue.SuspendLayout();
-            pnlKpiBuffer.SuspendLayout();
-            pnlMainHost.SuspendLayout();
-            tabs.SuspendLayout();
-            tabReception.SuspendLayout();
-            gbBuffer.SuspendLayout();
-            gbOrder.SuspendLayout();
-            gbCustomers.SuspendLayout();
-            gbCustomer.SuspendLayout();
-            tabDispatch.SuspendLayout();
-            gbAudit.SuspendLayout();
-            gbDispatched.SuspendLayout();
-            gbFleetLoad.SuspendLayout();
-            gbQueue.SuspendLayout();
-            tabRoutes.SuspendLayout();
-            gbTrace.SuspendLayout();
-            gbDistances.SuspendLayout();
-            gbSheet.SuspendLayout();
-            gbMap.SuspendLayout();
-            gbRoute.SuspendLayout();
-            tabCatalog.SuspendLayout();
-            subTabsCatalog.SuspendLayout();
-            subTabInventory.SuspendLayout();
-            gbInventory.SuspendLayout();
-            subTabSorted.SuspendLayout();
-            gbSortBatch.SuspendLayout();
-            gbIndex.SuspendLayout();
-            tabNetwork.SuspendLayout();
-            gbFleetList.SuspendLayout();
-            gbNodes.SuspendLayout();
-            gbFleetEditor.SuspendLayout();
-            gbRoad.SuspendLayout();
-            gbNode.SuspendLayout();
-            tabSorting.SuspendLayout();
-            subTabsAnalytics.SuspendLayout();
-            subTabSearchBench.SuspendLayout();
-            gbBench.SuspendLayout();
-            subTabSortBench.SuspendLayout();
-            gbSortBench.SuspendLayout();
-            statusStrip.SuspendLayout();
-            SuspendLayout();
-            // 
+            this.pnlSidebar = new System.Windows.Forms.Panel();
+            this.pnlBrand = new System.Windows.Forms.Panel();
+            this.lblBrandTitle = new System.Windows.Forms.Label();
+            this.lblBrandSubtitle = new System.Windows.Forms.Label();
+            this.navReception = new System.Windows.Forms.Button();
+            this.navDispatch = new System.Windows.Forms.Button();
+            this.navRoutes = new System.Windows.Forms.Button();
+            this.navCatalog = new System.Windows.Forms.Button();
+            this.navNetwork = new System.Windows.Forms.Button();
+            this.navAnalytics = new System.Windows.Forms.Button();
+            this.lblSidebarFooter = new System.Windows.Forms.Label();
+
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this._lblViewTitle = new System.Windows.Forms.Label();
+            this._lblViewSubtitle = new System.Windows.Forms.Label();
+            this.pnlKpiBuffer = new System.Windows.Forms.Panel();
+            this.lblKpiBufferTitle = new System.Windows.Forms.Label();
+            this._lblKpiBufferValue = new System.Windows.Forms.Label();
+            this.pnlKpiQueue = new System.Windows.Forms.Panel();
+            this.lblKpiQueueTitle = new System.Windows.Forms.Label();
+            this._lblKpiQueueValue = new System.Windows.Forms.Label();
+            this.pnlKpiFleet = new System.Windows.Forms.Panel();
+            this.lblKpiFleetTitle = new System.Windows.Forms.Label();
+            this._lblKpiFleetValue = new System.Windows.Forms.Label();
+            this.pnlKpiCatalog = new System.Windows.Forms.Panel();
+            this.lblKpiCatalogTitle = new System.Windows.Forms.Label();
+            this._lblKpiCatalogValue = new System.Windows.Forms.Label();
+
+            this.pnlMainHost = new System.Windows.Forms.Panel();
+            this.tabs = new System.Windows.Forms.TabControl();
+
+            this.tabReception = new System.Windows.Forms.TabPage();
+            this.gbCustomer = new System.Windows.Forms.GroupBox();
+            this.lblCustomerName = new System.Windows.Forms.Label();
+            this._txtCustomerName = new System.Windows.Forms.TextBox();
+            this.lblCustomerPhone = new System.Windows.Forms.Label();
+            this._txtCustomerPhone = new System.Windows.Forms.TextBox();
+            this.lblCustomerAddress = new System.Windows.Forms.Label();
+            this._txtCustomerAddress = new System.Windows.Forms.TextBox();
+            this.lblCustomerZip = new System.Windows.Forms.Label();
+            this._cmbCustomerZip = new System.Windows.Forms.ComboBox();
+            this.btnRegisterCustomer = new System.Windows.Forms.Button();
+
+            this.gbCustomers = new System.Windows.Forms.GroupBox();
+            this._lvCustomers = new System.Windows.Forms.ListView();
+            this.colCustomers1 = new System.Windows.Forms.ColumnHeader();
+            this.colCustomers2 = new System.Windows.Forms.ColumnHeader();
+            this.colCustomers3 = new System.Windows.Forms.ColumnHeader();
+            this.colCustomers4 = new System.Windows.Forms.ColumnHeader();
+            this.colCustomers5 = new System.Windows.Forms.ColumnHeader();
+
+            this.gbOrder = new System.Windows.Forms.GroupBox();
+            this.lblOrderCustomer = new System.Windows.Forms.Label();
+            this._cmbOrderCustomer = new System.Windows.Forms.ComboBox();
+            this.lblWeight = new System.Windows.Forms.Label();
+            this._txtWeight = new System.Windows.Forms.TextBox();
+            this.lblLength = new System.Windows.Forms.Label();
+            this._txtLength = new System.Windows.Forms.TextBox();
+            this.lblWidth = new System.Windows.Forms.Label();
+            this._txtWidth = new System.Windows.Forms.TextBox();
+            this.lblHeight = new System.Windows.Forms.Label();
+            this._txtHeight = new System.Windows.Forms.TextBox();
+            this.lblZip = new System.Windows.Forms.Label();
+            this._txtZip = new System.Windows.Forms.TextBox();
+            this.lblService = new System.Windows.Forms.Label();
+            this._cmbService = new System.Windows.Forms.ComboBox();
+            this._cmbDispatchPolicy = new System.Windows.Forms.ComboBox();
+            this.btnAddPackage = new System.Windows.Forms.Button();
+            this._lvDraft = new System.Windows.Forms.ListView();
+            this.colDraft1 = new System.Windows.Forms.ColumnHeader();
+            this.colDraft2 = new System.Windows.Forms.ColumnHeader();
+            this.colDraft3 = new System.Windows.Forms.ColumnHeader();
+            this.colDraft4 = new System.Windows.Forms.ColumnHeader();
+            this.colDraft5 = new System.Windows.Forms.ColumnHeader();
+            this.colDraft6 = new System.Windows.Forms.ColumnHeader();
+            this.btnRemovePackage = new System.Windows.Forms.Button();
+            this.btnCreateOrder = new System.Windows.Forms.Button();
+            this._chkAutoRelease = new System.Windows.Forms.CheckBox();
+
+            this.gbBuffer = new System.Windows.Forms.GroupBox();
+            this.lblBufferKind = new System.Windows.Forms.Label();
+            this._cmbBufferKind = new System.Windows.Forms.ComboBox();
+            this.lblBufferCapacity = new System.Windows.Forms.Label();
+            this._txtBufferCapacity = new System.Windows.Forms.TextBox();
+            this.btnApplyBuffer = new System.Windows.Forms.Button();
+            this.btnReleaseAll = new System.Windows.Forms.Button();
+            this._lblBufferInfo = new System.Windows.Forms.Label();
+            this._barBuffer = new System.Windows.Forms.ProgressBar();
+            this._lvBuffer = new System.Windows.Forms.ListView();
+            this.colBuffer1 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer2 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer3 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer4 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer5 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer6 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer7 = new System.Windows.Forms.ColumnHeader();
+            this.colBuffer8 = new System.Windows.Forms.ColumnHeader();
+
+            this.tabDispatch = new System.Windows.Forms.TabPage();
+            this.gbQueue = new System.Windows.Forms.GroupBox();
+            this._lblQueueInfo = new System.Windows.Forms.Label();
+            this._lvQueue = new System.Windows.Forms.ListView();
+            this.colQueue1 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue2 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue3 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue4 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue5 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue6 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue7 = new System.Windows.Forms.ColumnHeader();
+            this.colQueue8 = new System.Windows.Forms.ColumnHeader();
+            this.btnDispatchNext = new System.Windows.Forms.Button();
+            this.btnCancelSelected = new System.Windows.Forms.Button();
+            this.btnUndoLast = new System.Windows.Forms.Button();
+
+            this.gbFleetLoad = new System.Windows.Forms.GroupBox();
+            this.lblFleetNote = new System.Windows.Forms.Label();
+            this._lvFleet = new System.Windows.Forms.ListView();
+            this.colFleet1 = new System.Windows.Forms.ColumnHeader();
+            this.colFleet2 = new System.Windows.Forms.ColumnHeader();
+            this.colFleet3 = new System.Windows.Forms.ColumnHeader();
+            this.colFleet4 = new System.Windows.Forms.ColumnHeader();
+            this.colFleet5 = new System.Windows.Forms.ColumnHeader();
+            this.colFleet6 = new System.Windows.Forms.ColumnHeader();
+            this.colFleet7 = new System.Windows.Forms.ColumnHeader();
+
+            this.gbDispatched = new System.Windows.Forms.GroupBox();
+            this._lvDispatched = new System.Windows.Forms.ListView();
+            this.colDispatched1 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched2 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched3 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched4 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched5 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched6 = new System.Windows.Forms.ColumnHeader();
+            this.colDispatched7 = new System.Windows.Forms.ColumnHeader();
+            this.btnMarkDelivered = new System.Windows.Forms.Button();
+
+            this.gbAudit = new System.Windows.Forms.GroupBox();
+            this._lblAuditInfo = new System.Windows.Forms.Label();
+            this._lvAudit = new System.Windows.Forms.ListView();
+            this.colAudit1 = new System.Windows.Forms.ColumnHeader();
+            this.colAudit2 = new System.Windows.Forms.ColumnHeader();
+            this.colAudit3 = new System.Windows.Forms.ColumnHeader();
+            this.colAudit4 = new System.Windows.Forms.ColumnHeader();
+            this.colAudit5 = new System.Windows.Forms.ColumnHeader();
+
+            this.tabRoutes = new System.Windows.Forms.TabPage();
+            this.gbRoute = new System.Windows.Forms.GroupBox();
+            this.lblRouteFrom = new System.Windows.Forms.Label();
+            this._cmbRouteFrom = new System.Windows.Forms.ComboBox();
+            this.lblRouteTo = new System.Windows.Forms.Label();
+            this._cmbRouteTo = new System.Windows.Forms.ComboBox();
+            this.btnCalculateRoute = new System.Windows.Forms.Button();
+            this.lblRouteVehicle = new System.Windows.Forms.Label();
+            this._cmbRouteVehicle = new System.Windows.Forms.ComboBox();
+            this.btnDeliveryRoute = new System.Windows.Forms.Button();
+            this.btnSaveRouteSheet = new System.Windows.Forms.Button();
+            this._lblRouteSummary = new System.Windows.Forms.Label();
+
+            this.gbMap = new System.Windows.Forms.GroupBox();
+            this._map = new LogisticsSystem.Forms.NetworkMapPanel();
+            this.gbSheet = new System.Windows.Forms.GroupBox();
+            this._txtRouteSheet = new System.Windows.Forms.TextBox();
+            this.gbDistances = new System.Windows.Forms.GroupBox();
+            this._lvDistances = new System.Windows.Forms.ListView();
+            this.colDist1 = new System.Windows.Forms.ColumnHeader();
+            this.colDist2 = new System.Windows.Forms.ColumnHeader();
+            this.colDist3 = new System.Windows.Forms.ColumnHeader();
+            this.colDist4 = new System.Windows.Forms.ColumnHeader();
+            this.gbTrace = new System.Windows.Forms.GroupBox();
+            this._lvTrace = new System.Windows.Forms.ListView();
+            this.colTrace1 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace2 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace3 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace4 = new System.Windows.Forms.ColumnHeader();
+            this.colTrace5 = new System.Windows.Forms.ColumnHeader();
+
+            this.tabCatalog = new System.Windows.Forms.TabPage();
+            this.gbIndex = new System.Windows.Forms.GroupBox();
+            this.lblIndexKind = new System.Windows.Forms.Label();
+            this._cmbIndexKind = new System.Windows.Forms.ComboBox();
+            this.btnApplyIndex = new System.Windows.Forms.Button();
+            this.lblSearchGuide = new System.Windows.Forms.Label();
+            this._txtSearchGuide = new System.Windows.Forms.TextBox();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.lblLocation = new System.Windows.Forms.Label();
+            this._txtLocation = new System.Windows.Forms.TextBox();
+            this.btnUpdateLocation = new System.Windows.Forms.Button();
+            this._lblSearchResult = new System.Windows.Forms.Label();
+            this.lblManualHint = new System.Windows.Forms.Label();
+            this.lblManualGuide = new System.Windows.Forms.Label();
+            this._txtManualGuide = new System.Windows.Forms.TextBox();
+            this.lblManualKg = new System.Windows.Forms.Label();
+            this._txtManualWeight = new System.Windows.Forms.TextBox();
+            this.lblManualZip = new System.Windows.Forms.Label();
+            this._txtManualZip = new System.Windows.Forms.TextBox();
+            this._cmbManualService = new System.Windows.Forms.ComboBox();
+            this.btnInsertManual = new System.Windows.Forms.Button();
+            this.lblDemo = new System.Windows.Forms.Label();
+            this._txtDemoCount = new System.Windows.Forms.TextBox();
+            this.btnGenerateDemo = new System.Windows.Forms.Button();
+
+            this.gbSortBatch = new System.Windows.Forms.GroupBox();
+            this.lblSortCriterion = new System.Windows.Forms.Label();
+            this._cmbSortCriterion = new System.Windows.Forms.ComboBox();
+            this.lblSortAlgorithm = new System.Windows.Forms.Label();
+            this._cmbSortAlgorithm = new System.Windows.Forms.ComboBox();
+            this.btnSortCatalog = new System.Windows.Forms.Button();
+            this._lblSortResult = new System.Windows.Forms.Label();
+
+            this.subTabsCatalog = new System.Windows.Forms.TabControl();
+            this.subTabInventory = new System.Windows.Forms.TabPage();
+            this.gbInventory = new System.Windows.Forms.GroupBox();
+            this._lblStructure = new System.Windows.Forms.Label();
+            this._lblInventory = new System.Windows.Forms.Label();
+            this.btnRefreshCatalog = new System.Windows.Forms.Button();
+            this._lvInventory = new System.Windows.Forms.ListView();
+            this.colInventory1 = new System.Windows.Forms.ColumnHeader();
+            this.colInventory2 = new System.Windows.Forms.ColumnHeader();
+            this.colInventory3 = new System.Windows.Forms.ColumnHeader();
+            this.colInventory4 = new System.Windows.Forms.ColumnHeader();
+            this.colInventory5 = new System.Windows.Forms.ColumnHeader();
+            this.colInventory6 = new System.Windows.Forms.ColumnHeader();
+            this.colInventory7 = new System.Windows.Forms.ColumnHeader();
+
+            this.subTabSorted = new System.Windows.Forms.TabPage();
+            this._lvSortedCatalog = new System.Windows.Forms.ListView();
+            this.colSorted1 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted2 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted3 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted4 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted5 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted6 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted7 = new System.Windows.Forms.ColumnHeader();
+            this.colSorted8 = new System.Windows.Forms.ColumnHeader();
+
+            this.tabNetwork = new System.Windows.Forms.TabPage();
+            this.gbNode = new System.Windows.Forms.GroupBox();
+            this.lblNodeName = new System.Windows.Forms.Label();
+            this._txtNodeName = new System.Windows.Forms.TextBox();
+            this.lblNodeType = new System.Windows.Forms.Label();
+            this._cmbNodeType = new System.Windows.Forms.ComboBox();
+            this.lblNodeZip = new System.Windows.Forms.Label();
+            this._txtNodeZip = new System.Windows.Forms.TextBox();
+            this.btnAddNode = new System.Windows.Forms.Button();
+
+            this.gbRoad = new System.Windows.Forms.GroupBox();
+            this.lblRoadFrom = new System.Windows.Forms.Label();
+            this._cmbRoadFrom = new System.Windows.Forms.ComboBox();
+            this.lblRoadTo = new System.Windows.Forms.Label();
+            this._cmbRoadTo = new System.Windows.Forms.ComboBox();
+            this.lblRoadKm = new System.Windows.Forms.Label();
+            this._txtRoadKm = new System.Windows.Forms.TextBox();
+            this._chkBidirectional = new System.Windows.Forms.CheckBox();
+            this.btnAddRoad = new System.Windows.Forms.Button();
+
+            this.gbFleetEditor = new System.Windows.Forms.GroupBox();
+            this.lblPlate = new System.Windows.Forms.Label();
+            this._txtPlate = new System.Windows.Forms.TextBox();
+            this.lblVehicleDescription = new System.Windows.Forms.Label();
+            this._txtVehicleDescription = new System.Windows.Forms.TextBox();
+            this.lblVehicleCapacity = new System.Windows.Forms.Label();
+            this._txtVehicleCapacity = new System.Windows.Forms.TextBox();
+            this.lblVehicleVolume = new System.Windows.Forms.Label();
+            this._txtVehicleVolume = new System.Windows.Forms.TextBox();
+            this.btnAddVehicle = new System.Windows.Forms.Button();
+
+            this.gbNodes = new System.Windows.Forms.GroupBox();
+            this._lblNetworkInfo = new System.Windows.Forms.Label();
+            this._lvNodes = new System.Windows.Forms.ListView();
+            this.colNodes1 = new System.Windows.Forms.ColumnHeader();
+            this.colNodes2 = new System.Windows.Forms.ColumnHeader();
+            this.colNodes3 = new System.Windows.Forms.ColumnHeader();
+            this.colNodes4 = new System.Windows.Forms.ColumnHeader();
+            this.colNodes5 = new System.Windows.Forms.ColumnHeader();
+            this.colNodes6 = new System.Windows.Forms.ColumnHeader();
+
+            this.gbFleetList = new System.Windows.Forms.GroupBox();
+            this._lvFleetEditor = new System.Windows.Forms.ListView();
+            this.colFleetEditor1 = new System.Windows.Forms.ColumnHeader();
+            this.colFleetEditor2 = new System.Windows.Forms.ColumnHeader();
+            this.colFleetEditor3 = new System.Windows.Forms.ColumnHeader();
+            this.colFleetEditor4 = new System.Windows.Forms.ColumnHeader();
+            this.colFleetEditor5 = new System.Windows.Forms.ColumnHeader();
+            this.colFleetEditor6 = new System.Windows.Forms.ColumnHeader();
+            this.colFleetEditor7 = new System.Windows.Forms.ColumnHeader();
+
+            this.tabSorting = new System.Windows.Forms.TabPage();
+            this.subTabsAnalytics = new System.Windows.Forms.TabControl();
+            this.subTabSearchBench = new System.Windows.Forms.TabPage();
+            this.gbBench = new System.Windows.Forms.GroupBox();
+            this.lblSearches = new System.Windows.Forms.Label();
+            this._txtSearches = new System.Windows.Forms.TextBox();
+            this._btnBenchmark = new System.Windows.Forms.Button();
+            this._lblBenchmark = new System.Windows.Forms.Label();
+            this._lvBenchmark = new System.Windows.Forms.ListView();
+            this.colBenchmark1 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark2 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark3 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark4 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark5 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark6 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark7 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark8 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark9 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark10 = new System.Windows.Forms.ColumnHeader();
+            this.colBenchmark11 = new System.Windows.Forms.ColumnHeader();
+            this._chart = new LogisticsSystem.Forms.BenchmarkChart();
+
+            this.subTabSortBench = new System.Windows.Forms.TabPage();
+            this.gbSortBench = new System.Windows.Forms.GroupBox();
+            this.lblSortReps = new System.Windows.Forms.Label();
+            this._txtSortReps = new System.Windows.Forms.TextBox();
+            this._chkSortQuadratic = new System.Windows.Forms.CheckBox();
+            this.btnSortBenchmark = new System.Windows.Forms.Button();
+            this.btnSortExport = new System.Windows.Forms.Button();
+            this._lblSortBenchmark = new System.Windows.Forms.Label();
+            this._lvSortBench = new System.Windows.Forms.ListView();
+            this.colSortBench1 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench2 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench3 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench4 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench5 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench6 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench7 = new System.Windows.Forms.ColumnHeader();
+            this.colSortBench8 = new System.Windows.Forms.ColumnHeader();
+            this._sortChart = new LogisticsSystem.Forms.SortBenchmarkChart();
+
+            this.statusStrip = new System.Windows.Forms.StatusStrip();
+            this._statusLabel = new System.Windows.Forms.ToolStripStatusLabel();
+
+            this.pnlSidebar.SuspendLayout();
+            this.pnlBrand.SuspendLayout();
+            this.pnlHeader.SuspendLayout();
+            this.pnlKpiBuffer.SuspendLayout();
+            this.pnlKpiQueue.SuspendLayout();
+            this.pnlKpiFleet.SuspendLayout();
+            this.pnlKpiCatalog.SuspendLayout();
+            this.pnlMainHost.SuspendLayout();
+            this.tabs.SuspendLayout();
+            this.tabReception.SuspendLayout();
+            this.gbCustomer.SuspendLayout();
+            this.gbCustomers.SuspendLayout();
+            this.gbOrder.SuspendLayout();
+            this.gbBuffer.SuspendLayout();
+            this.tabDispatch.SuspendLayout();
+            this.gbQueue.SuspendLayout();
+            this.gbFleetLoad.SuspendLayout();
+            this.gbDispatched.SuspendLayout();
+            this.gbAudit.SuspendLayout();
+            this.tabRoutes.SuspendLayout();
+            this.gbRoute.SuspendLayout();
+            this.gbMap.SuspendLayout();
+            this.gbSheet.SuspendLayout();
+            this.gbDistances.SuspendLayout();
+            this.gbTrace.SuspendLayout();
+            this.tabCatalog.SuspendLayout();
+            this.gbIndex.SuspendLayout();
+            this.gbSortBatch.SuspendLayout();
+            this.subTabsCatalog.SuspendLayout();
+            this.subTabInventory.SuspendLayout();
+            this.gbInventory.SuspendLayout();
+            this.subTabSorted.SuspendLayout();
+            this.tabNetwork.SuspendLayout();
+            this.gbNode.SuspendLayout();
+            this.gbRoad.SuspendLayout();
+            this.gbFleetEditor.SuspendLayout();
+            this.gbNodes.SuspendLayout();
+            this.gbFleetList.SuspendLayout();
+            this.tabSorting.SuspendLayout();
+            this.subTabsAnalytics.SuspendLayout();
+            this.subTabSearchBench.SuspendLayout();
+            this.gbBench.SuspendLayout();
+            this.subTabSortBench.SuspendLayout();
+            this.gbSortBench.SuspendLayout();
+            this.statusStrip.SuspendLayout();
+            this.SuspendLayout();
+
+            //
             // pnlSidebar
-            // 
-            pnlSidebar.BackColor = Color.FromArgb(17, 24, 39);
-            pnlSidebar.Controls.Add(lblSidebarFooter);
-            pnlSidebar.Controls.Add(navAnalytics);
-            pnlSidebar.Controls.Add(navNetwork);
-            pnlSidebar.Controls.Add(navCatalog);
-            pnlSidebar.Controls.Add(navRoutes);
-            pnlSidebar.Controls.Add(navDispatch);
-            pnlSidebar.Controls.Add(navReception);
-            pnlSidebar.Controls.Add(pnlBrand);
-            pnlSidebar.Dock = DockStyle.Left;
-            pnlSidebar.Location = new Point(0, 0);
-            pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(224, 749);
-            pnlSidebar.TabIndex = 0;
-            // 
-            // lblSidebarFooter
-            // 
-            lblSidebarFooter.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            lblSidebarFooter.Font = new Font("Segoe UI", 8F);
-            lblSidebarFooter.ForeColor = Color.FromArgb(100, 116, 139);
-            lblSidebarFooter.Location = new Point(18, 694);
-            lblSidebarFooter.Name = "lblSidebarFooter";
-            lblSidebarFooter.Size = new Size(190, 36);
-            lblSidebarFooter.TabIndex = 0;
-            lblSidebarFooter.Text = "Centro de Control Logístico\nFlujo Operativo Integrado";
-            // 
-            // navAnalytics
-            // 
-            navAnalytics.BackColor = Color.FromArgb(17, 24, 39);
-            navAnalytics.Cursor = Cursors.Hand;
-            navAnalytics.FlatAppearance.BorderSize = 0;
-            navAnalytics.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-            navAnalytics.FlatStyle = FlatStyle.Flat;
-            navAnalytics.Font = new Font("Segoe UI", 9.5F);
-            navAnalytics.ForeColor = Color.FromArgb(203, 213, 225);
-            navAnalytics.Location = new Point(12, 330);
-            navAnalytics.Name = "navAnalytics";
-            navAnalytics.Padding = new Padding(12, 0, 0, 0);
-            navAnalytics.Size = new Size(200, 42);
-            navAnalytics.TabIndex = 6;
-            navAnalytics.Text = "Análisis de Rendimiento";
-            navAnalytics.TextAlign = ContentAlignment.MiddleLeft;
-            navAnalytics.UseVisualStyleBackColor = false;
-            // 
-            // navNetwork
-            // 
-            navNetwork.BackColor = Color.FromArgb(17, 24, 39);
-            navNetwork.Cursor = Cursors.Hand;
-            navNetwork.FlatAppearance.BorderSize = 0;
-            navNetwork.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-            navNetwork.FlatStyle = FlatStyle.Flat;
-            navNetwork.Font = new Font("Segoe UI", 9.5F);
-            navNetwork.ForeColor = Color.FromArgb(203, 213, 225);
-            navNetwork.Location = new Point(12, 282);
-            navNetwork.Name = "navNetwork";
-            navNetwork.Padding = new Padding(12, 0, 0, 0);
-            navNetwork.Size = new Size(200, 42);
-            navNetwork.TabIndex = 5;
-            navNetwork.Text = "Red y Unidades";
-            navNetwork.TextAlign = ContentAlignment.MiddleLeft;
-            navNetwork.UseVisualStyleBackColor = false;
-            // 
-            // navCatalog
-            // 
-            navCatalog.BackColor = Color.FromArgb(17, 24, 39);
-            navCatalog.Cursor = Cursors.Hand;
-            navCatalog.FlatAppearance.BorderSize = 0;
-            navCatalog.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-            navCatalog.FlatStyle = FlatStyle.Flat;
-            navCatalog.Font = new Font("Segoe UI", 9.5F);
-            navCatalog.ForeColor = Color.FromArgb(203, 213, 225);
-            navCatalog.Location = new Point(12, 234);
-            navCatalog.Name = "navCatalog";
-            navCatalog.Padding = new Padding(12, 0, 0, 0);
-            navCatalog.Size = new Size(200, 42);
-            navCatalog.TabIndex = 4;
-            navCatalog.Text = "Inventario y Catálogo";
-            navCatalog.TextAlign = ContentAlignment.MiddleLeft;
-            navCatalog.UseVisualStyleBackColor = false;
-            // 
-            // navRoutes
-            // 
-            navRoutes.BackColor = Color.FromArgb(17, 24, 39);
-            navRoutes.Cursor = Cursors.Hand;
-            navRoutes.FlatAppearance.BorderSize = 0;
-            navRoutes.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-            navRoutes.FlatStyle = FlatStyle.Flat;
-            navRoutes.Font = new Font("Segoe UI", 9.5F);
-            navRoutes.ForeColor = Color.FromArgb(203, 213, 225);
-            navRoutes.Location = new Point(12, 186);
-            navRoutes.Name = "navRoutes";
-            navRoutes.Padding = new Padding(12, 0, 0, 0);
-            navRoutes.Size = new Size(200, 42);
-            navRoutes.TabIndex = 3;
-            navRoutes.Text = "Rutas y Mapa";
-            navRoutes.TextAlign = ContentAlignment.MiddleLeft;
-            navRoutes.UseVisualStyleBackColor = false;
-            // 
-            // navDispatch
-            // 
-            navDispatch.BackColor = Color.FromArgb(17, 24, 39);
-            navDispatch.Cursor = Cursors.Hand;
-            navDispatch.FlatAppearance.BorderSize = 0;
-            navDispatch.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-            navDispatch.FlatStyle = FlatStyle.Flat;
-            navDispatch.Font = new Font("Segoe UI", 9.5F);
-            navDispatch.ForeColor = Color.FromArgb(203, 213, 225);
-            navDispatch.Location = new Point(12, 138);
-            navDispatch.Name = "navDispatch";
-            navDispatch.Padding = new Padding(12, 0, 0, 0);
-            navDispatch.Size = new Size(200, 42);
-            navDispatch.TabIndex = 2;
-            navDispatch.Text = "Despacho y Flota";
-            navDispatch.TextAlign = ContentAlignment.MiddleLeft;
-            navDispatch.UseVisualStyleBackColor = false;
-            // 
-            // navReception
-            // 
-            navReception.BackColor = Color.FromArgb(17, 24, 39);
-            navReception.Cursor = Cursors.Hand;
-            navReception.FlatAppearance.BorderSize = 0;
-            navReception.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
-            navReception.FlatStyle = FlatStyle.Flat;
-            navReception.Font = new Font("Segoe UI", 9.5F);
-            navReception.ForeColor = Color.FromArgb(203, 213, 225);
-            navReception.Location = new Point(12, 90);
-            navReception.Name = "navReception";
-            navReception.Padding = new Padding(12, 0, 0, 0);
-            navReception.Size = new Size(200, 42);
-            navReception.TabIndex = 1;
-            navReception.Text = "Recepción y Pedidos";
-            navReception.TextAlign = ContentAlignment.MiddleLeft;
-            navReception.UseVisualStyleBackColor = false;
-            // 
-            // pnlBrand
-            // 
-            pnlBrand.BackColor = Color.FromArgb(15, 23, 42);
-            pnlBrand.Controls.Add(lblBrandSubtitle);
-            pnlBrand.Controls.Add(lblBrandTitle);
-            pnlBrand.Dock = DockStyle.Top;
-            pnlBrand.Location = new Point(0, 0);
-            pnlBrand.Name = "pnlBrand";
-            pnlBrand.Size = new Size(224, 72);
-            pnlBrand.TabIndex = 7;
-            // 
-            // lblBrandSubtitle
-            // 
-            lblBrandSubtitle.Font = new Font("Segoe UI", 8.5F);
-            lblBrandSubtitle.ForeColor = Color.FromArgb(148, 163, 184);
-            lblBrandSubtitle.Location = new Point(19, 40);
-            lblBrandSubtitle.Name = "lblBrandSubtitle";
-            lblBrandSubtitle.Size = new Size(190, 18);
-            lblBrandSubtitle.TabIndex = 0;
-            lblBrandSubtitle.Text = "Operaciones y Enrutamiento";
-            // 
-            // lblBrandTitle
-            // 
-            lblBrandTitle.Font = new Font("Segoe UI", 12.5F, FontStyle.Bold);
-            lblBrandTitle.ForeColor = Color.White;
-            lblBrandTitle.Location = new Point(18, 14);
-            lblBrandTitle.Name = "lblBrandTitle";
-            lblBrandTitle.Size = new Size(190, 24);
-            lblBrandTitle.TabIndex = 1;
-            lblBrandTitle.Text = "LOGÍSTICA PRO";
-            // 
+            //
+            this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.pnlSidebar.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pnlSidebar.Location = new System.Drawing.Point(0, 0);
+            this.pnlSidebar.Name = "pnlSidebar";
+            this.pnlSidebar.Size = new System.Drawing.Size(224, 800);
+            this.pnlSidebar.TabIndex = 0;
+            this.pnlSidebar.Controls.Add(this.lblSidebarFooter);
+            this.pnlSidebar.Controls.Add(this.navAnalytics);
+            this.pnlSidebar.Controls.Add(this.navNetwork);
+            this.pnlSidebar.Controls.Add(this.navCatalog);
+            this.pnlSidebar.Controls.Add(this.navRoutes);
+            this.pnlSidebar.Controls.Add(this.navDispatch);
+            this.pnlSidebar.Controls.Add(this.navReception);
+            this.pnlSidebar.Controls.Add(this.pnlBrand);
+
+            this.pnlBrand.BackColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this.pnlBrand.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlBrand.Location = new System.Drawing.Point(0, 0);
+            this.pnlBrand.Name = "pnlBrand";
+            this.pnlBrand.Size = new System.Drawing.Size(224, 72);
+            this.pnlBrand.Controls.Add(this.lblBrandSubtitle);
+            this.pnlBrand.Controls.Add(this.lblBrandTitle);
+
+            this.lblBrandTitle.Font = new System.Drawing.Font("Segoe UI", 12.5F, System.Drawing.FontStyle.Bold);
+            this.lblBrandTitle.ForeColor = System.Drawing.Color.White;
+            this.lblBrandTitle.Location = new System.Drawing.Point(18, 14);
+            this.lblBrandTitle.Name = "lblBrandTitle";
+            this.lblBrandTitle.Size = new System.Drawing.Size(190, 24);
+            this.lblBrandTitle.Text = "LOGÍSTICA PRO";
+
+            this.lblBrandSubtitle.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblBrandSubtitle.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.lblBrandSubtitle.Location = new System.Drawing.Point(19, 40);
+            this.lblBrandSubtitle.Name = "lblBrandSubtitle";
+            this.lblBrandSubtitle.Size = new System.Drawing.Size(190, 18);
+            this.lblBrandSubtitle.Text = "Operaciones y Enrutamiento";
+
+            
+
+            this.navReception.Name = "navReception";
+            this.navReception.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.navReception.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.navReception.FlatAppearance.BorderSize = 0;
+            this.navReception.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.navReception.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.navReception.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.navReception.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.navReception.Location = new System.Drawing.Point(12, 90);
+            this.navReception.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.navReception.Size = new System.Drawing.Size(200, 42);
+            this.navReception.TabIndex = 1;
+            this.navReception.Text = "Recepción y Pedidos";
+            this.navReception.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.navReception.UseVisualStyleBackColor = false;
+
+            this.navDispatch.Name = "navDispatch";
+            this.navDispatch.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.navDispatch.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.navDispatch.FlatAppearance.BorderSize = 0;
+            this.navDispatch.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.navDispatch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.navDispatch.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.navDispatch.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.navDispatch.Location = new System.Drawing.Point(12, 138);
+            this.navDispatch.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.navDispatch.Size = new System.Drawing.Size(200, 42);
+            this.navDispatch.TabIndex = 2;
+            this.navDispatch.Text = "Despacho y Flota";
+            this.navDispatch.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.navDispatch.UseVisualStyleBackColor = false;
+
+            this.navRoutes.Name = "navRoutes";
+            this.navRoutes.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.navRoutes.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.navRoutes.FlatAppearance.BorderSize = 0;
+            this.navRoutes.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.navRoutes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.navRoutes.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.navRoutes.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.navRoutes.Location = new System.Drawing.Point(12, 186);
+            this.navRoutes.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.navRoutes.Size = new System.Drawing.Size(200, 42);
+            this.navRoutes.TabIndex = 3;
+            this.navRoutes.Text = "Rutas y Mapa";
+            this.navRoutes.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.navRoutes.UseVisualStyleBackColor = false;
+
+            this.navCatalog.Name = "navCatalog";
+            this.navCatalog.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.navCatalog.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.navCatalog.FlatAppearance.BorderSize = 0;
+            this.navCatalog.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.navCatalog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.navCatalog.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.navCatalog.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.navCatalog.Location = new System.Drawing.Point(12, 234);
+            this.navCatalog.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.navCatalog.Size = new System.Drawing.Size(200, 42);
+            this.navCatalog.TabIndex = 4;
+            this.navCatalog.Text = "Inventario y Catálogo";
+            this.navCatalog.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.navCatalog.UseVisualStyleBackColor = false;
+
+            this.navNetwork.Name = "navNetwork";
+            this.navNetwork.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.navNetwork.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.navNetwork.FlatAppearance.BorderSize = 0;
+            this.navNetwork.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.navNetwork.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.navNetwork.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.navNetwork.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.navNetwork.Location = new System.Drawing.Point(12, 282);
+            this.navNetwork.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.navNetwork.Size = new System.Drawing.Size(200, 42);
+            this.navNetwork.TabIndex = 5;
+            this.navNetwork.Text = "Red y Unidades";
+            this.navNetwork.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.navNetwork.UseVisualStyleBackColor = false;
+
+            this.navAnalytics.Name = "navAnalytics";
+            this.navAnalytics.BackColor = System.Drawing.Color.FromArgb(17, 24, 39);
+            this.navAnalytics.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.navAnalytics.FlatAppearance.BorderSize = 0;
+            this.navAnalytics.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.navAnalytics.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.navAnalytics.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.navAnalytics.ForeColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.navAnalytics.Location = new System.Drawing.Point(12, 330);
+            this.navAnalytics.Padding = new System.Windows.Forms.Padding(12, 0, 0, 0);
+            this.navAnalytics.Size = new System.Drawing.Size(200, 42);
+            this.navAnalytics.TabIndex = 6;
+            this.navAnalytics.Text = "Análisis de Rendimiento";
+            this.navAnalytics.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.navAnalytics.UseVisualStyleBackColor = false;
+
+            this.lblSidebarFooter.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.lblSidebarFooter.Font = new System.Drawing.Font("Segoe UI", 8F);
+            this.lblSidebarFooter.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblSidebarFooter.Location = new System.Drawing.Point(18, 745);
+            this.lblSidebarFooter.Name = "lblSidebarFooter";
+            this.lblSidebarFooter.Size = new System.Drawing.Size(190, 36);
+            this.lblSidebarFooter.Text = "Centro de Control Logístico\nFlujo Operativo Integrado";
+
+            //
             // pnlHeader
-            // 
-            pnlHeader.BackColor = Color.White;
-            pnlHeader.Controls.Add(pnlKpiCatalog);
-            pnlHeader.Controls.Add(pnlKpiFleet);
-            pnlHeader.Controls.Add(pnlKpiQueue);
-            pnlHeader.Controls.Add(pnlKpiBuffer);
-            pnlHeader.Controls.Add(_lblViewSubtitle);
-            pnlHeader.Controls.Add(_lblViewTitle);
-            pnlHeader.Dock = DockStyle.Top;
-            pnlHeader.Location = new Point(224, 0);
-            pnlHeader.Name = "pnlHeader";
-            pnlHeader.Size = new Size(1146, 72);
-            pnlHeader.TabIndex = 1;
-            // 
-            // pnlKpiCatalog
-            // 
-            pnlKpiCatalog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlKpiCatalog.BackColor = Color.FromArgb(248, 250, 252);
-            pnlKpiCatalog.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiCatalog.Controls.Add(lblKpiCatalogTitle);
-            pnlKpiCatalog.Controls.Add(_lblKpiCatalogValue);
-            pnlKpiCatalog.Location = new Point(1006, 12);
-            pnlKpiCatalog.Name = "pnlKpiCatalog";
-            pnlKpiCatalog.Size = new Size(124, 48);
-            pnlKpiCatalog.TabIndex = 0;
-            // 
-            // lblKpiCatalogTitle
-            // 
-            lblKpiCatalogTitle.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
-            lblKpiCatalogTitle.ForeColor = Color.FromArgb(100, 116, 139);
-            lblKpiCatalogTitle.Location = new Point(8, 5);
-            lblKpiCatalogTitle.Name = "lblKpiCatalogTitle";
-            lblKpiCatalogTitle.Size = new Size(108, 15);
-            lblKpiCatalogTitle.TabIndex = 0;
-            lblKpiCatalogTitle.Text = "INVENTARIO";
-            // 
-            // _lblKpiCatalogValue
-            // 
-            _lblKpiCatalogValue.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            _lblKpiCatalogValue.ForeColor = Color.FromArgb(30, 41, 59);
-            _lblKpiCatalogValue.Location = new Point(8, 22);
-            _lblKpiCatalogValue.Name = "_lblKpiCatalogValue";
-            _lblKpiCatalogValue.Size = new Size(108, 20);
-            _lblKpiCatalogValue.TabIndex = 1;
-            _lblKpiCatalogValue.Text = "0";
-            // 
-            // pnlKpiFleet
-            // 
-            pnlKpiFleet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlKpiFleet.BackColor = Color.FromArgb(248, 250, 252);
-            pnlKpiFleet.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiFleet.Controls.Add(lblKpiFleetTitle);
-            pnlKpiFleet.Controls.Add(_lblKpiFleetValue);
-            pnlKpiFleet.Location = new Point(874, 12);
-            pnlKpiFleet.Name = "pnlKpiFleet";
-            pnlKpiFleet.Size = new Size(124, 48);
-            pnlKpiFleet.TabIndex = 1;
-            // 
-            // lblKpiFleetTitle
-            // 
-            lblKpiFleetTitle.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
-            lblKpiFleetTitle.ForeColor = Color.FromArgb(100, 116, 139);
-            lblKpiFleetTitle.Location = new Point(8, 5);
-            lblKpiFleetTitle.Name = "lblKpiFleetTitle";
-            lblKpiFleetTitle.Size = new Size(108, 15);
-            lblKpiFleetTitle.TabIndex = 0;
-            lblKpiFleetTitle.Text = "FLOTA ACTIVA";
-            // 
-            // _lblKpiFleetValue
-            // 
-            _lblKpiFleetValue.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            _lblKpiFleetValue.ForeColor = Color.FromArgb(5, 150, 105);
-            _lblKpiFleetValue.Location = new Point(8, 22);
-            _lblKpiFleetValue.Name = "_lblKpiFleetValue";
-            _lblKpiFleetValue.Size = new Size(108, 20);
-            _lblKpiFleetValue.TabIndex = 1;
-            _lblKpiFleetValue.Text = "0";
-            // 
-            // pnlKpiQueue
-            // 
-            pnlKpiQueue.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlKpiQueue.BackColor = Color.FromArgb(248, 250, 252);
-            pnlKpiQueue.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiQueue.Controls.Add(lblKpiQueueTitle);
-            pnlKpiQueue.Controls.Add(_lblKpiQueueValue);
-            pnlKpiQueue.Location = new Point(742, 12);
-            pnlKpiQueue.Name = "pnlKpiQueue";
-            pnlKpiQueue.Size = new Size(124, 48);
-            pnlKpiQueue.TabIndex = 2;
-            // 
-            // lblKpiQueueTitle
-            // 
-            lblKpiQueueTitle.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
-            lblKpiQueueTitle.ForeColor = Color.FromArgb(100, 116, 139);
-            lblKpiQueueTitle.Location = new Point(8, 5);
-            lblKpiQueueTitle.Name = "lblKpiQueueTitle";
-            lblKpiQueueTitle.Size = new Size(108, 15);
-            lblKpiQueueTitle.TabIndex = 0;
-            lblKpiQueueTitle.Text = "EN COLA";
-            // 
-            // _lblKpiQueueValue
-            // 
-            _lblKpiQueueValue.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            _lblKpiQueueValue.ForeColor = Color.FromArgb(217, 119, 6);
-            _lblKpiQueueValue.Location = new Point(8, 22);
-            _lblKpiQueueValue.Name = "_lblKpiQueueValue";
-            _lblKpiQueueValue.Size = new Size(108, 20);
-            _lblKpiQueueValue.TabIndex = 1;
-            _lblKpiQueueValue.Text = "0";
-            // 
-            // pnlKpiBuffer
-            // 
-            pnlKpiBuffer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            pnlKpiBuffer.BackColor = Color.FromArgb(248, 250, 252);
-            pnlKpiBuffer.BorderStyle = BorderStyle.FixedSingle;
-            pnlKpiBuffer.Controls.Add(lblKpiBufferTitle);
-            pnlKpiBuffer.Controls.Add(_lblKpiBufferValue);
-            pnlKpiBuffer.Location = new Point(610, 12);
-            pnlKpiBuffer.Name = "pnlKpiBuffer";
-            pnlKpiBuffer.Size = new Size(124, 48);
-            pnlKpiBuffer.TabIndex = 3;
-            // 
-            // lblKpiBufferTitle
-            // 
-            lblKpiBufferTitle.Font = new Font("Segoe UI", 7.5F, FontStyle.Bold);
-            lblKpiBufferTitle.ForeColor = Color.FromArgb(100, 116, 139);
-            lblKpiBufferTitle.Location = new Point(8, 5);
-            lblKpiBufferTitle.Name = "lblKpiBufferTitle";
-            lblKpiBufferTitle.Size = new Size(108, 15);
-            lblKpiBufferTitle.TabIndex = 0;
-            lblKpiBufferTitle.Text = "RECEPCIÓN";
-            // 
-            // _lblKpiBufferValue
-            // 
-            _lblKpiBufferValue.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            _lblKpiBufferValue.ForeColor = Color.FromArgb(37, 99, 235);
-            _lblKpiBufferValue.Location = new Point(8, 22);
-            _lblKpiBufferValue.Name = "_lblKpiBufferValue";
-            _lblKpiBufferValue.Size = new Size(108, 20);
-            _lblKpiBufferValue.TabIndex = 1;
-            _lblKpiBufferValue.Text = "0";
-            // 
-            // _lblViewSubtitle
-            // 
-            _lblViewSubtitle.Font = new Font("Segoe UI", 9F);
-            _lblViewSubtitle.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblViewSubtitle.Location = new Point(21, 41);
-            _lblViewSubtitle.Name = "_lblViewSubtitle";
-            _lblViewSubtitle.Size = new Size(560, 20);
-            _lblViewSubtitle.TabIndex = 4;
-            _lblViewSubtitle.Text = "Registro de clientes, armado de pedidos y control del buffer de entrada al almacén";
-            // 
-            // _lblViewTitle
-            // 
-            _lblViewTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            _lblViewTitle.ForeColor = Color.FromArgb(15, 23, 42);
-            _lblViewTitle.Location = new Point(20, 11);
-            _lblViewTitle.Name = "_lblViewTitle";
-            _lblViewTitle.Size = new Size(520, 28);
-            _lblViewTitle.TabIndex = 5;
-            _lblViewTitle.Text = "Recepción y Pedidos";
-            // 
-            // pnlMainHost
-            // 
-            pnlMainHost.BackColor = Color.FromArgb(241, 245, 249);
-            pnlMainHost.Controls.Add(tabs);
-            pnlMainHost.Dock = DockStyle.Fill;
-            pnlMainHost.Location = new Point(224, 72);
-            pnlMainHost.Name = "pnlMainHost";
-            pnlMainHost.Padding = new Padding(12, 10, 12, 8);
-            pnlMainHost.Size = new Size(1146, 655);
-            pnlMainHost.TabIndex = 2;
-            // 
-            // tabs
-            // 
-            tabs.Appearance = TabAppearance.FlatButtons;
-            tabs.Controls.Add(tabReception);
-            tabs.Controls.Add(tabDispatch);
-            tabs.Controls.Add(tabRoutes);
-            tabs.Controls.Add(tabCatalog);
-            tabs.Controls.Add(tabNetwork);
-            tabs.Controls.Add(tabSorting);
-            tabs.Dock = DockStyle.Fill;
-            tabs.ItemSize = new Size(0, 1);
-            tabs.Location = new Point(12, 10);
-            tabs.Name = "tabs";
-            tabs.SelectedIndex = 0;
-            tabs.Size = new Size(1122, 637);
-            tabs.SizeMode = TabSizeMode.Fixed;
-            tabs.TabIndex = 0;
-            // 
-            // tabReception
-            // 
-            tabReception.BackColor = Color.FromArgb(241, 245, 249);
-            tabReception.Controls.Add(gbBuffer);
-            tabReception.Controls.Add(gbOrder);
-            tabReception.Controls.Add(gbCustomers);
-            tabReception.Controls.Add(gbCustomer);
-            tabReception.Location = new Point(4, 5);
-            tabReception.Name = "tabReception";
-            tabReception.Size = new Size(1114, 628);
-            tabReception.TabIndex = 0;
-            tabReception.Text = "Recepción y Pedidos";
-            // 
-            // gbBuffer
-            // 
-            gbBuffer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            gbBuffer.BackColor = Color.White;
-            gbBuffer.Controls.Add(lblBufferKind);
-            gbBuffer.Controls.Add(_cmbBufferKind);
-            gbBuffer.Controls.Add(lblBufferCapacity);
-            gbBuffer.Controls.Add(_txtBufferCapacity);
-            gbBuffer.Controls.Add(btnApplyBuffer);
-            gbBuffer.Controls.Add(btnReleaseAll);
-            gbBuffer.Controls.Add(_lblBufferInfo);
-            gbBuffer.Controls.Add(_barBuffer);
-            gbBuffer.Controls.Add(_lvBuffer);
-            gbBuffer.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbBuffer.ForeColor = Color.FromArgb(30, 41, 59);
-            gbBuffer.Location = new Point(429, 327);
-            gbBuffer.Name = "gbBuffer";
-            gbBuffer.Size = new Size(685, 302);
-            gbBuffer.TabIndex = 0;
-            gbBuffer.TabStop = false;
-            gbBuffer.Text = "Recepción en almacén (buffer de entrada)";
-            // 
-            // lblBufferKind
-            // 
-            lblBufferKind.Font = new Font("Segoe UI", 9F);
-            lblBufferKind.Location = new Point(14, 30);
-            lblBufferKind.Name = "lblBufferKind";
-            lblBufferKind.Size = new Size(55, 22);
-            lblBufferKind.TabIndex = 0;
-            lblBufferKind.Text = "Memoria";
-            // 
-            // _cmbBufferKind
-            // 
-            _cmbBufferKind.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbBufferKind.Font = new Font("Segoe UI", 9F);
-            _cmbBufferKind.Items.AddRange(new object[] { "Estático", "Dinámico" });
-            _cmbBufferKind.Location = new Point(72, 27);
-            _cmbBufferKind.Name = "_cmbBufferKind";
-            _cmbBufferKind.Size = new Size(96, 23);
-            _cmbBufferKind.TabIndex = 1;
-            // 
-            // lblBufferCapacity
-            // 
-            lblBufferCapacity.Font = new Font("Segoe UI", 9F);
-            lblBufferCapacity.Location = new Point(178, 30);
-            lblBufferCapacity.Name = "lblBufferCapacity";
-            lblBufferCapacity.Size = new Size(65, 22);
-            lblBufferCapacity.TabIndex = 2;
-            lblBufferCapacity.Text = "Capacidad";
-            // 
-            // _txtBufferCapacity
-            // 
-            _txtBufferCapacity.Font = new Font("Segoe UI", 9F);
-            _txtBufferCapacity.Location = new Point(246, 27);
-            _txtBufferCapacity.Name = "_txtBufferCapacity";
-            _txtBufferCapacity.Size = new Size(52, 23);
-            _txtBufferCapacity.TabIndex = 3;
-            _txtBufferCapacity.Text = "10";
-            // 
-            // btnApplyBuffer
-            // 
-            btnApplyBuffer.BackColor = Color.FromArgb(241, 245, 249);
-            btnApplyBuffer.Cursor = Cursors.Hand;
-            btnApplyBuffer.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnApplyBuffer.FlatStyle = FlatStyle.Flat;
-            btnApplyBuffer.Font = new Font("Segoe UI", 9F);
-            btnApplyBuffer.ForeColor = Color.FromArgb(30, 41, 59);
-            btnApplyBuffer.Location = new Point(306, 25);
-            btnApplyBuffer.Name = "btnApplyBuffer";
-            btnApplyBuffer.Size = new Size(185, 28);
-            btnApplyBuffer.TabIndex = 4;
-            btnApplyBuffer.Text = "Aplicar (requiere vacío)";
-            btnApplyBuffer.UseVisualStyleBackColor = false;
-            btnApplyBuffer.Click += btnApplyBuffer_Click;
-            // 
-            // btnReleaseAll
-            // 
-            btnReleaseAll.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnReleaseAll.BackColor = Color.FromArgb(37, 99, 235);
-            btnReleaseAll.Cursor = Cursors.Hand;
-            btnReleaseAll.FlatAppearance.BorderSize = 0;
-            btnReleaseAll.FlatStyle = FlatStyle.Flat;
-            btnReleaseAll.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnReleaseAll.ForeColor = Color.White;
-            btnReleaseAll.Location = new Point(502, 25);
-            btnReleaseAll.Name = "btnReleaseAll";
-            btnReleaseAll.Size = new Size(170, 28);
-            btnReleaseAll.TabIndex = 5;
-            btnReleaseAll.Text = "Liberar todo a despacho";
-            btnReleaseAll.UseVisualStyleBackColor = false;
-            btnReleaseAll.Click += btnReleaseAll_Click;
-            // 
-            // _lblBufferInfo
-            // 
-            _lblBufferInfo.Font = new Font("Segoe UI", 8.5F);
-            _lblBufferInfo.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblBufferInfo.Location = new Point(14, 60);
-            _lblBufferInfo.Name = "_lblBufferInfo";
-            _lblBufferInfo.Size = new Size(490, 18);
-            _lblBufferInfo.TabIndex = 6;
-            // 
-            // _barBuffer
-            // 
-            _barBuffer.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            _barBuffer.Location = new Point(502, 60);
-            _barBuffer.Name = "_barBuffer";
-            _barBuffer.Size = new Size(170, 16);
-            _barBuffer.TabIndex = 7;
-            // 
-            // _lvBuffer
-            // 
-            _lvBuffer.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _lvBuffer.BorderStyle = BorderStyle.FixedSingle;
-            _lvBuffer.Columns.AddRange(new ColumnHeader[] { colBuffer1, colBuffer2, colBuffer3, colBuffer4, colBuffer5, colBuffer6, colBuffer7, colBuffer8 });
-            _lvBuffer.Font = new Font("Segoe UI", 9F);
-            _lvBuffer.FullRowSelect = true;
-            _lvBuffer.GridLines = true;
-            _lvBuffer.Location = new Point(14, 84);
-            _lvBuffer.MultiSelect = false;
-            _lvBuffer.Name = "_lvBuffer";
-            _lvBuffer.Size = new Size(658, 205);
-            _lvBuffer.TabIndex = 8;
-            _lvBuffer.UseCompatibleStateImageBehavior = false;
-            _lvBuffer.View = View.Details;
-            // 
-            // colBuffer1
-            // 
-            colBuffer1.Text = "Pedido";
-            colBuffer1.Width = 75;
-            // 
-            // colBuffer2
-            // 
-            colBuffer2.Text = "Cliente";
-            colBuffer2.Width = 120;
-            // 
-            // colBuffer3
-            // 
-            colBuffer3.Text = "Servicio";
-            colBuffer3.Width = 75;
-            // 
-            // colBuffer4
-            // 
-            colBuffer4.Text = "Paq.";
-            colBuffer4.Width = 45;
-            // 
-            // colBuffer5
-            // 
-            colBuffer5.Text = "Peso (kg)";
-            colBuffer5.Width = 70;
-            // 
-            // colBuffer6
-            // 
-            colBuffer6.Text = "Estado";
-            colBuffer6.Width = 80;
-            // 
-            // colBuffer7
-            // 
-            colBuffer7.Text = "Llegada";
-            colBuffer7.Width = 65;
-            // 
-            // colBuffer8
-            // 
-            colBuffer8.Text = "Destino";
-            colBuffer8.Width = 130;
-            // 
-            // gbOrder
-            // 
-            gbOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            gbOrder.BackColor = Color.White;
-            gbOrder.Controls.Add(lblOrderCustomer);
-            gbOrder.Controls.Add(_cmbOrderCustomer);
-            gbOrder.Controls.Add(lblWeight);
-            gbOrder.Controls.Add(_txtWeight);
-            gbOrder.Controls.Add(lblLength);
-            gbOrder.Controls.Add(_txtLength);
-            gbOrder.Controls.Add(lblWidth);
-            gbOrder.Controls.Add(_txtWidth);
-            gbOrder.Controls.Add(lblHeight);
-            gbOrder.Controls.Add(_txtHeight);
-            gbOrder.Controls.Add(lblZip);
-            gbOrder.Controls.Add(_txtZip);
-            gbOrder.Controls.Add(lblService);
-            gbOrder.Controls.Add(_cmbService);
-            gbOrder.Controls.Add(btnAddPackage);
-            gbOrder.Controls.Add(_lvDraft);
-            gbOrder.Controls.Add(btnRemovePackage);
-            gbOrder.Controls.Add(btnCreateOrder);
-            gbOrder.Controls.Add(_chkAutoRelease);
-            gbOrder.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbOrder.ForeColor = Color.FromArgb(30, 41, 59);
-            gbOrder.Location = new Point(429, 4);
-            gbOrder.Name = "gbOrder";
-            gbOrder.Size = new Size(685, 315);
-            gbOrder.TabIndex = 1;
-            gbOrder.TabStop = false;
-            gbOrder.Text = "Nuevo pedido y armado de paquetes";
-            // 
-            // lblOrderCustomer
-            // 
-            lblOrderCustomer.Font = new Font("Segoe UI", 9F);
-            lblOrderCustomer.Location = new Point(14, 30);
-            lblOrderCustomer.Name = "lblOrderCustomer";
-            lblOrderCustomer.Size = new Size(55, 22);
-            lblOrderCustomer.TabIndex = 0;
-            lblOrderCustomer.Text = "Cliente";
-            // 
-            // _cmbOrderCustomer
-            // 
-            _cmbOrderCustomer.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbOrderCustomer.Font = new Font("Segoe UI", 9F);
-            _cmbOrderCustomer.Location = new Point(72, 27);
-            _cmbOrderCustomer.Name = "_cmbOrderCustomer";
-            _cmbOrderCustomer.Size = new Size(270, 23);
-            _cmbOrderCustomer.TabIndex = 1;
-            _cmbOrderCustomer.SelectedIndexChanged += _cmbOrderCustomer_SelectedIndexChanged;
-            // 
-            // lblWeight
-            // 
-            lblWeight.Font = new Font("Segoe UI", 9F);
-            lblWeight.Location = new Point(14, 65);
-            lblWeight.Name = "lblWeight";
-            lblWeight.Size = new Size(62, 22);
-            lblWeight.TabIndex = 2;
-            lblWeight.Text = "Peso (kg)";
-            // 
-            // _txtWeight
-            // 
-            _txtWeight.Font = new Font("Segoe UI", 9F);
-            _txtWeight.Location = new Point(78, 62);
-            _txtWeight.Name = "_txtWeight";
-            _txtWeight.Size = new Size(48, 23);
-            _txtWeight.TabIndex = 3;
-            _txtWeight.Text = "5";
-            // 
-            // lblLength
-            // 
-            lblLength.Font = new Font("Segoe UI", 9F);
-            lblLength.Location = new Point(134, 65);
-            lblLength.Name = "lblLength";
-            lblLength.Size = new Size(16, 22);
-            lblLength.TabIndex = 4;
-            lblLength.Text = "L";
-            // 
-            // _txtLength
-            // 
-            _txtLength.Font = new Font("Segoe UI", 9F);
-            _txtLength.Location = new Point(152, 62);
-            _txtLength.Name = "_txtLength";
-            _txtLength.Size = new Size(40, 23);
-            _txtLength.TabIndex = 5;
-            _txtLength.Text = "30";
-            // 
-            // lblWidth
-            // 
-            lblWidth.Font = new Font("Segoe UI", 9F);
-            lblWidth.Location = new Point(198, 65);
-            lblWidth.Name = "lblWidth";
-            lblWidth.Size = new Size(22, 22);
-            lblWidth.TabIndex = 6;
-            lblWidth.Text = "An";
-            // 
-            // _txtWidth
-            // 
-            _txtWidth.Font = new Font("Segoe UI", 9F);
-            _txtWidth.Location = new Point(222, 62);
-            _txtWidth.Name = "_txtWidth";
-            _txtWidth.Size = new Size(40, 23);
-            _txtWidth.TabIndex = 7;
-            _txtWidth.Text = "20";
-            // 
-            // lblHeight
-            // 
-            lblHeight.Font = new Font("Segoe UI", 9F);
-            lblHeight.Location = new Point(268, 65);
-            lblHeight.Name = "lblHeight";
-            lblHeight.Size = new Size(18, 22);
-            lblHeight.TabIndex = 8;
-            lblHeight.Text = "Al";
-            // 
-            // _txtHeight
-            // 
-            _txtHeight.Font = new Font("Segoe UI", 9F);
-            _txtHeight.Location = new Point(288, 62);
-            _txtHeight.Name = "_txtHeight";
-            _txtHeight.Size = new Size(40, 23);
-            _txtHeight.TabIndex = 9;
-            _txtHeight.Text = "15";
-            // 
-            // lblZip
-            // 
-            lblZip.Font = new Font("Segoe UI", 9F);
-            lblZip.Location = new Point(336, 65);
-            lblZip.Name = "lblZip";
-            lblZip.Size = new Size(30, 22);
-            lblZip.TabIndex = 10;
-            lblZip.Text = "C.P.";
-            // 
-            // _txtZip
-            // 
-            _txtZip.Font = new Font("Segoe UI", 9F);
-            _txtZip.Location = new Point(368, 62);
-            _txtZip.Name = "_txtZip";
-            _txtZip.Size = new Size(60, 23);
-            _txtZip.TabIndex = 11;
-            _txtZip.Text = "25000";
-            // 
-            // lblService
-            // 
-            lblService.Font = new Font("Segoe UI", 9F);
-            lblService.Location = new Point(436, 65);
-            lblService.Name = "lblService";
-            lblService.Size = new Size(52, 22);
-            lblService.TabIndex = 12;
-            lblService.Text = "Servicio";
-            // 
-            // _cmbService
-            // 
-            _cmbService.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbService.Font = new Font("Segoe UI", 9F);
-            _cmbService.Items.AddRange(new object[] { "Estándar", "Express" });
-            _cmbService.Location = new Point(490, 62);
-            _cmbService.Name = "_cmbService";
-            _cmbService.Size = new Size(86, 23);
-            _cmbService.TabIndex = 13;
-            // 
-            // btnAddPackage
-            // 
-            btnAddPackage.BackColor = Color.FromArgb(37, 99, 235);
-            btnAddPackage.Cursor = Cursors.Hand;
-            btnAddPackage.FlatAppearance.BorderSize = 0;
-            btnAddPackage.FlatStyle = FlatStyle.Flat;
-            btnAddPackage.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnAddPackage.ForeColor = Color.White;
-            btnAddPackage.Location = new Point(584, 60);
-            btnAddPackage.Name = "btnAddPackage";
-            btnAddPackage.Size = new Size(98, 28);
-            btnAddPackage.TabIndex = 14;
-            btnAddPackage.Text = "+ Paquete";
-            btnAddPackage.UseVisualStyleBackColor = false;
-            btnAddPackage.Click += btnAddPackage_Click;
-            // 
-            // _lvDraft
-            // 
-            _lvDraft.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            _lvDraft.BorderStyle = BorderStyle.FixedSingle;
-            _lvDraft.Columns.AddRange(new ColumnHeader[] { colDraft1, colDraft2, colDraft3, colDraft4, colDraft5, colDraft6 });
-            _lvDraft.Font = new Font("Segoe UI", 9F);
-            _lvDraft.FullRowSelect = true;
-            _lvDraft.GridLines = true;
-            _lvDraft.Location = new Point(14, 96);
-            _lvDraft.MultiSelect = false;
-            _lvDraft.Name = "_lvDraft";
-            _lvDraft.Size = new Size(658, 166);
-            _lvDraft.TabIndex = 15;
-            _lvDraft.UseCompatibleStateImageBehavior = false;
-            _lvDraft.View = View.Details;
-            // 
-            // colDraft1
-            // 
-            colDraft1.Text = "Peso (kg)";
-            colDraft1.Width = 80;
-            // 
-            // colDraft2
-            // 
-            colDraft2.Text = "Largo (cm)";
-            colDraft2.Width = 80;
-            // 
-            // colDraft3
-            // 
-            colDraft3.Text = "Ancho (cm)";
-            colDraft3.Width = 80;
-            // 
-            // colDraft4
-            // 
-            colDraft4.Text = "Alto (cm)";
-            colDraft4.Width = 80;
-            // 
-            // colDraft5
-            // 
-            colDraft5.Text = "C.P.";
-            colDraft5.Width = 175;
-            // 
-            // colDraft6
-            // 
-            colDraft6.Text = "Servicio";
-            colDraft6.Width = 100;
-            // 
-            // btnRemovePackage
-            // 
-            btnRemovePackage.BackColor = Color.FromArgb(241, 245, 249);
-            btnRemovePackage.Cursor = Cursors.Hand;
-            btnRemovePackage.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnRemovePackage.FlatStyle = FlatStyle.Flat;
-            btnRemovePackage.Font = new Font("Segoe UI", 9F);
-            btnRemovePackage.ForeColor = Color.FromArgb(30, 41, 59);
-            btnRemovePackage.Location = new Point(14, 270);
-            btnRemovePackage.Name = "btnRemovePackage";
-            btnRemovePackage.Size = new Size(155, 32);
-            btnRemovePackage.TabIndex = 16;
-            btnRemovePackage.Text = "Quitar seleccionado";
-            btnRemovePackage.UseVisualStyleBackColor = false;
-            btnRemovePackage.Click += btnRemovePackage_Click;
-            // 
-            // btnCreateOrder
-            // 
-            btnCreateOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnCreateOrder.BackColor = Color.FromArgb(5, 150, 105);
-            btnCreateOrder.Cursor = Cursors.Hand;
-            btnCreateOrder.FlatAppearance.BorderSize = 0;
-            btnCreateOrder.FlatStyle = FlatStyle.Flat;
-            btnCreateOrder.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnCreateOrder.ForeColor = Color.White;
-            btnCreateOrder.Location = new Point(502, 270);
-            btnCreateOrder.Name = "btnCreateOrder";
-            btnCreateOrder.Size = new Size(170, 32);
-            btnCreateOrder.TabIndex = 17;
-            btnCreateOrder.Text = "Confirmar y crear pedido";
-            btnCreateOrder.UseVisualStyleBackColor = false;
-            btnCreateOrder.Click += btnCreateOrder_Click;
-            // 
-            // _chkAutoRelease
-            // 
-            _chkAutoRelease.AutoSize = true;
-            _chkAutoRelease.Checked = true;
-            _chkAutoRelease.CheckState = CheckState.Checked;
-            _chkAutoRelease.Font = new Font("Segoe UI", 9F);
-            _chkAutoRelease.Location = new Point(362, 29);
-            _chkAutoRelease.Name = "_chkAutoRelease";
-            _chkAutoRelease.Size = new Size(263, 19);
-            _chkAutoRelease.TabIndex = 18;
-            _chkAutoRelease.Text = "Liberar automáticamente a cola de despacho";
-            // 
-            // gbCustomers
-            // 
-            gbCustomers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            gbCustomers.BackColor = Color.White;
-            gbCustomers.Controls.Add(_lvCustomers);
-            gbCustomers.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbCustomers.ForeColor = Color.FromArgb(30, 41, 59);
-            gbCustomers.Location = new Point(4, 230);
-            gbCustomers.Name = "gbCustomers";
-            gbCustomers.Size = new Size(415, 399);
-            gbCustomers.TabIndex = 2;
-            gbCustomers.TabStop = false;
-            gbCustomers.Text = "Directorio de clientes registrados";
-            // 
-            // _lvCustomers
-            // 
-            _lvCustomers.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _lvCustomers.BorderStyle = BorderStyle.FixedSingle;
-            _lvCustomers.Columns.AddRange(new ColumnHeader[] { colCustomers1, colCustomers2, colCustomers3, colCustomers4, colCustomers5 });
-            _lvCustomers.Font = new Font("Segoe UI", 9F);
-            _lvCustomers.FullRowSelect = true;
-            _lvCustomers.GridLines = true;
-            _lvCustomers.Location = new Point(12, 26);
-            _lvCustomers.MultiSelect = false;
-            _lvCustomers.Name = "_lvCustomers";
-            _lvCustomers.Size = new Size(391, 361);
-            _lvCustomers.TabIndex = 0;
-            _lvCustomers.UseCompatibleStateImageBehavior = false;
-            _lvCustomers.View = View.Details;
-            // 
-            // colCustomers1
-            // 
-            colCustomers1.Text = "Id";
-            colCustomers1.Width = 58;
-            // 
-            // colCustomers2
-            // 
-            colCustomers2.Text = "Nombre";
-            colCustomers2.Width = 115;
-            // 
-            // colCustomers3
-            // 
-            colCustomers3.Text = "Teléfono";
-            colCustomers3.Width = 88;
-            // 
-            // colCustomers4
-            // 
-            colCustomers4.Text = "Dirección";
-            colCustomers4.Width = 120;
-            // 
-            // colCustomers5
-            // 
-            colCustomers5.Text = "C.P.";
-            // 
-            // gbCustomer
-            // 
-            gbCustomer.BackColor = Color.White;
-            gbCustomer.Controls.Add(lblCustomerName);
-            gbCustomer.Controls.Add(_txtCustomerName);
-            gbCustomer.Controls.Add(lblCustomerPhone);
-            gbCustomer.Controls.Add(_txtCustomerPhone);
-            gbCustomer.Controls.Add(lblCustomerAddress);
-            gbCustomer.Controls.Add(_txtCustomerAddress);
-            gbCustomer.Controls.Add(lblCustomerZip);
-            gbCustomer.Controls.Add(_cmbCustomerZip);
-            gbCustomer.Controls.Add(btnRegisterCustomer);
-            gbCustomer.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbCustomer.ForeColor = Color.FromArgb(30, 41, 59);
-            gbCustomer.Location = new Point(4, 4);
-            gbCustomer.Name = "gbCustomer";
-            gbCustomer.Size = new Size(415, 218);
-            gbCustomer.TabIndex = 3;
-            gbCustomer.TabStop = false;
-            gbCustomer.Text = "Registro de cliente";
-            // 
-            // lblCustomerName
-            // 
-            lblCustomerName.Font = new Font("Segoe UI", 9F);
-            lblCustomerName.Location = new Point(14, 30);
-            lblCustomerName.Name = "lblCustomerName";
-            lblCustomerName.Size = new Size(85, 22);
-            lblCustomerName.TabIndex = 0;
-            lblCustomerName.Text = "Nombre";
-            // 
-            // _txtCustomerName
-            // 
-            _txtCustomerName.Font = new Font("Segoe UI", 9F);
-            _txtCustomerName.Location = new Point(105, 27);
-            _txtCustomerName.Name = "_txtCustomerName";
-            _txtCustomerName.Size = new Size(292, 23);
-            _txtCustomerName.TabIndex = 1;
-            // 
-            // lblCustomerPhone
-            // 
-            lblCustomerPhone.Font = new Font("Segoe UI", 9F);
-            lblCustomerPhone.Location = new Point(14, 63);
-            lblCustomerPhone.Name = "lblCustomerPhone";
-            lblCustomerPhone.Size = new Size(85, 22);
-            lblCustomerPhone.TabIndex = 2;
-            lblCustomerPhone.Text = "Teléfono";
-            // 
-            // _txtCustomerPhone
-            // 
-            _txtCustomerPhone.Font = new Font("Segoe UI", 9F);
-            _txtCustomerPhone.Location = new Point(105, 60);
-            _txtCustomerPhone.Name = "_txtCustomerPhone";
-            _txtCustomerPhone.Size = new Size(292, 23);
-            _txtCustomerPhone.TabIndex = 3;
-            // 
-            // lblCustomerAddress
-            // 
-            lblCustomerAddress.Font = new Font("Segoe UI", 9F);
-            lblCustomerAddress.Location = new Point(14, 96);
-            lblCustomerAddress.Name = "lblCustomerAddress";
-            lblCustomerAddress.Size = new Size(85, 22);
-            lblCustomerAddress.TabIndex = 4;
-            lblCustomerAddress.Text = "Dirección";
-            // 
-            // _txtCustomerAddress
-            // 
-            _txtCustomerAddress.Font = new Font("Segoe UI", 9F);
-            _txtCustomerAddress.Location = new Point(105, 93);
-            _txtCustomerAddress.Name = "_txtCustomerAddress";
-            _txtCustomerAddress.Size = new Size(292, 23);
-            _txtCustomerAddress.TabIndex = 5;
-            // 
-            // lblCustomerZip
-            // 
-            lblCustomerZip.Font = new Font("Segoe UI", 9F);
-            lblCustomerZip.Location = new Point(14, 129);
-            lblCustomerZip.Name = "lblCustomerZip";
-            lblCustomerZip.Size = new Size(85, 22);
-            lblCustomerZip.TabIndex = 6;
-            lblCustomerZip.Text = "Zona (C.P.)";
-            // 
-            // _cmbCustomerZip
-            // 
-            _cmbCustomerZip.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbCustomerZip.Font = new Font("Segoe UI", 9F);
-            _cmbCustomerZip.Location = new Point(105, 126);
-            _cmbCustomerZip.Name = "_cmbCustomerZip";
-            _cmbCustomerZip.Size = new Size(292, 23);
-            _cmbCustomerZip.TabIndex = 7;
-            // 
-            // btnRegisterCustomer
-            // 
-            btnRegisterCustomer.BackColor = Color.FromArgb(37, 99, 235);
-            btnRegisterCustomer.Cursor = Cursors.Hand;
-            btnRegisterCustomer.FlatAppearance.BorderSize = 0;
-            btnRegisterCustomer.FlatStyle = FlatStyle.Flat;
-            btnRegisterCustomer.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnRegisterCustomer.ForeColor = Color.White;
-            btnRegisterCustomer.Location = new Point(105, 166);
-            btnRegisterCustomer.Name = "btnRegisterCustomer";
-            btnRegisterCustomer.Size = new Size(292, 32);
-            btnRegisterCustomer.TabIndex = 8;
-            btnRegisterCustomer.Text = "Registrar cliente";
-            btnRegisterCustomer.UseVisualStyleBackColor = false;
-            btnRegisterCustomer.Click += btnRegisterCustomer_Click;
-            // 
-            // tabDispatch
-            // 
-            tabDispatch.BackColor = Color.FromArgb(241, 245, 249);
-            tabDispatch.Controls.Add(gbAudit);
-            tabDispatch.Controls.Add(gbDispatched);
-            tabDispatch.Controls.Add(gbFleetLoad);
-            tabDispatch.Controls.Add(gbQueue);
-            tabDispatch.Location = new Point(4, 5);
-            tabDispatch.Name = "tabDispatch";
-            tabDispatch.Size = new Size(1124, 677);
-            tabDispatch.TabIndex = 1;
-            tabDispatch.Text = "Despacho y Flota";
-            // 
-            // gbAudit
-            // 
-            gbAudit.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            gbAudit.BackColor = Color.White;
-            gbAudit.Controls.Add(_lblAuditInfo);
-            gbAudit.Controls.Add(_lvAudit);
-            gbAudit.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbAudit.ForeColor = Color.FromArgb(30, 41, 59);
-            gbAudit.Location = new Point(4, 372);
-            gbAudit.Name = "gbAudit";
-            gbAudit.Size = new Size(560, 306);
-            gbAudit.TabIndex = 0;
-            gbAudit.TabStop = false;
-            gbAudit.Text = "Historial de auditoría (operaciones reversibles)";
-            // 
-            // _lblAuditInfo
-            // 
-            _lblAuditInfo.Font = new Font("Segoe UI", 8.5F);
-            _lblAuditInfo.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblAuditInfo.Location = new Point(14, 24);
-            _lblAuditInfo.Name = "_lblAuditInfo";
-            _lblAuditInfo.Size = new Size(532, 18);
-            _lblAuditInfo.TabIndex = 0;
-            // 
-            // _lvAudit
-            // 
-            _lvAudit.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _lvAudit.BorderStyle = BorderStyle.FixedSingle;
-            _lvAudit.Columns.AddRange(new ColumnHeader[] { colAudit1, colAudit2, colAudit3, colAudit4, colAudit5 });
-            _lvAudit.Font = new Font("Segoe UI", 9F);
-            _lvAudit.FullRowSelect = true;
-            _lvAudit.GridLines = true;
-            _lvAudit.Location = new Point(14, 46);
-            _lvAudit.MultiSelect = false;
-            _lvAudit.Name = "_lvAudit";
-            _lvAudit.Size = new Size(532, 248);
-            _lvAudit.TabIndex = 1;
-            _lvAudit.UseCompatibleStateImageBehavior = false;
-            _lvAudit.View = View.Details;
-            // 
-            // colAudit1
-            // 
-            colAudit1.Text = "#";
-            colAudit1.Width = 38;
-            // 
-            // colAudit2
-            // 
-            colAudit2.Text = "Hora";
-            colAudit2.Width = 70;
-            // 
-            // colAudit3
-            // 
-            colAudit3.Text = "Operación";
-            colAudit3.Width = 95;
-            // 
-            // colAudit4
-            // 
-            colAudit4.Text = "Pedido";
-            colAudit4.Width = 75;
-            // 
-            // colAudit5
-            // 
-            colAudit5.Text = "Descripción";
-            colAudit5.Width = 245;
-            // 
-            // gbDispatched
-            // 
-            gbDispatched.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            gbDispatched.BackColor = Color.White;
-            gbDispatched.Controls.Add(_lvDispatched);
-            gbDispatched.Controls.Add(btnMarkDelivered);
-            gbDispatched.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbDispatched.ForeColor = Color.FromArgb(30, 41, 59);
-            gbDispatched.Location = new Point(574, 302);
-            gbDispatched.Name = "gbDispatched";
-            gbDispatched.Size = new Size(550, 376);
-            gbDispatched.TabIndex = 1;
-            gbDispatched.TabStop = false;
-            gbDispatched.Text = "Pedidos asignados a unidades en ruta";
-            // 
-            // _lvDispatched
-            // 
-            _lvDispatched.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _lvDispatched.BorderStyle = BorderStyle.FixedSingle;
-            _lvDispatched.Columns.AddRange(new ColumnHeader[] { colDispatched1, colDispatched2, colDispatched3, colDispatched4, colDispatched5, colDispatched6, colDispatched7 });
-            _lvDispatched.Font = new Font("Segoe UI", 9F);
-            _lvDispatched.FullRowSelect = true;
-            _lvDispatched.GridLines = true;
-            _lvDispatched.Location = new Point(14, 26);
-            _lvDispatched.MultiSelect = false;
-            _lvDispatched.Name = "_lvDispatched";
-            _lvDispatched.Size = new Size(522, 298);
-            _lvDispatched.TabIndex = 0;
-            _lvDispatched.UseCompatibleStateImageBehavior = false;
-            _lvDispatched.View = View.Details;
-            // 
-            // colDispatched1
-            // 
-            colDispatched1.Text = "Pedido";
-            colDispatched1.Width = 72;
-            // 
-            // colDispatched2
-            // 
-            colDispatched2.Text = "Unidad";
-            colDispatched2.Width = 80;
-            // 
-            // colDispatched3
-            // 
-            colDispatched3.Text = "Cliente";
-            colDispatched3.Width = 110;
-            // 
-            // colDispatched4
-            // 
-            colDispatched4.Text = "Peso (kg)";
-            colDispatched4.Width = 68;
-            // 
-            // colDispatched5
-            // 
-            colDispatched5.Text = "Servicio";
-            colDispatched5.Width = 72;
-            // 
-            // colDispatched6
-            // 
-            colDispatched6.Text = "Estado";
-            colDispatched6.Width = 75;
-            // 
-            // colDispatched7
-            // 
-            colDispatched7.Text = "Destino";
-            colDispatched7.Width = 110;
-            // 
-            // btnMarkDelivered
-            // 
-            btnMarkDelivered.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnMarkDelivered.BackColor = Color.FromArgb(5, 150, 105);
-            btnMarkDelivered.Cursor = Cursors.Hand;
-            btnMarkDelivered.FlatAppearance.BorderSize = 0;
-            btnMarkDelivered.FlatStyle = FlatStyle.Flat;
-            btnMarkDelivered.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnMarkDelivered.ForeColor = Color.White;
-            btnMarkDelivered.Location = new Point(296, 332);
-            btnMarkDelivered.Name = "btnMarkDelivered";
-            btnMarkDelivered.Size = new Size(240, 32);
-            btnMarkDelivered.TabIndex = 1;
-            btnMarkDelivered.Text = "Marcar seleccionado como entregado";
-            btnMarkDelivered.UseVisualStyleBackColor = false;
-            btnMarkDelivered.Click += btnMarkDelivered_Click;
-            // 
-            // gbFleetLoad
-            // 
-            gbFleetLoad.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            gbFleetLoad.BackColor = Color.White;
-            gbFleetLoad.Controls.Add(lblFleetNote);
-            gbFleetLoad.Controls.Add(_lvFleet);
-            gbFleetLoad.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbFleetLoad.ForeColor = Color.FromArgb(30, 41, 59);
-            gbFleetLoad.Location = new Point(574, 4);
-            gbFleetLoad.Name = "gbFleetLoad";
-            gbFleetLoad.Size = new Size(550, 290);
-            gbFleetLoad.TabIndex = 2;
-            gbFleetLoad.TabStop = false;
-            gbFleetLoad.Text = "Disponibilidad y carga de flota (asignación por mejor ajuste)";
-            // 
-            // lblFleetNote
-            // 
-            lblFleetNote.Font = new Font("Segoe UI", 8.5F);
-            lblFleetNote.ForeColor = Color.FromArgb(100, 116, 139);
-            lblFleetNote.Location = new Point(14, 24);
-            lblFleetNote.Name = "lblFleetNote";
-            lblFleetNote.Size = new Size(522, 18);
-            lblFleetNote.TabIndex = 0;
-            lblFleetNote.Text = "Cada pedido se asigna automáticamente a la unidad con menor capacidad libre suficiente.";
-            // 
-            // _lvFleet
-            // 
-            _lvFleet.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            _lvFleet.BorderStyle = BorderStyle.FixedSingle;
-            _lvFleet.Columns.AddRange(new ColumnHeader[] { colFleet1, colFleet2, colFleet3, colFleet4, colFleet5, colFleet6 });
-            _lvFleet.Font = new Font("Segoe UI", 9F);
-            _lvFleet.FullRowSelect = true;
-            _lvFleet.GridLines = true;
-            _lvFleet.Location = new Point(14, 46);
-            _lvFleet.MultiSelect = false;
-            _lvFleet.Name = "_lvFleet";
-            _lvFleet.Size = new Size(522, 230);
-            _lvFleet.TabIndex = 1;
-            _lvFleet.UseCompatibleStateImageBehavior = false;
-            _lvFleet.View = View.Details;
-            // 
-            // colFleet1
-            // 
-            colFleet1.Text = "Placa";
-            colFleet1.Width = 82;
-            // 
-            // colFleet2
-            // 
-            colFleet2.Text = "Descripción";
-            colFleet2.Width = 140;
-            // 
-            // colFleet3
-            // 
-            colFleet3.Text = "Capacidad (kg)";
-            colFleet3.Width = 82;
-            // 
-            // colFleet4
-            // 
-            colFleet4.Text = "Carga (kg)";
-            colFleet4.Width = 75;
-            // 
-            // colFleet5
-            // 
-            colFleet5.Text = "Libre (kg)";
-            colFleet5.Width = 75;
-            // 
-            // colFleet6
-            // 
-            colFleet6.Text = "Pedidos";
-            // 
-            // gbQueue
-            // 
-            gbQueue.BackColor = Color.White;
-            gbQueue.Controls.Add(_lblQueueInfo);
-            gbQueue.Controls.Add(_lvQueue);
-            gbQueue.Controls.Add(btnDispatchNext);
-            gbQueue.Controls.Add(btnCancelSelected);
-            gbQueue.Controls.Add(btnUndoLast);
-            gbQueue.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbQueue.ForeColor = Color.FromArgb(30, 41, 59);
-            gbQueue.Location = new Point(4, 4);
-            gbQueue.Name = "gbQueue";
-            gbQueue.Size = new Size(560, 360);
-            gbQueue.TabIndex = 3;
-            gbQueue.TabStop = false;
-            gbQueue.Text = "Cola de prioridad de despacho (Express primero, luego FIFO)";
-            // 
-            // _lblQueueInfo
-            // 
-            _lblQueueInfo.Font = new Font("Segoe UI", 8.5F);
-            _lblQueueInfo.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblQueueInfo.Location = new Point(14, 24);
-            _lblQueueInfo.Name = "_lblQueueInfo";
-            _lblQueueInfo.Size = new Size(532, 18);
-            _lblQueueInfo.TabIndex = 0;
-            // 
-            // _lvQueue
-            // 
-            _lvQueue.BorderStyle = BorderStyle.FixedSingle;
-            _lvQueue.Columns.AddRange(new ColumnHeader[] { colQueue1, colQueue2, colQueue3, colQueue4, colQueue5, colQueue6, colQueue7, colQueue8 });
-            _lvQueue.Font = new Font("Segoe UI", 9F);
-            _lvQueue.FullRowSelect = true;
-            _lvQueue.GridLines = true;
-            _lvQueue.Location = new Point(14, 46);
-            _lvQueue.MultiSelect = false;
-            _lvQueue.Name = "_lvQueue";
-            _lvQueue.Size = new Size(532, 260);
-            _lvQueue.TabIndex = 1;
-            _lvQueue.UseCompatibleStateImageBehavior = false;
-            _lvQueue.View = View.Details;
-            // 
-            // colQueue1
-            // 
-            colQueue1.Text = "#";
-            colQueue1.Width = 34;
-            // 
-            // colQueue2
-            // 
-            colQueue2.Text = "Pedido";
-            colQueue2.Width = 72;
-            // 
-            // colQueue3
-            // 
-            colQueue3.Text = "Cliente";
-            colQueue3.Width = 110;
-            // 
-            // colQueue4
-            // 
-            colQueue4.Text = "Servicio";
-            colQueue4.Width = 72;
-            // 
-            // colQueue5
-            // 
-            colQueue5.Text = "Paq.";
-            colQueue5.Width = 42;
-            // 
-            // colQueue6
-            // 
-            colQueue6.Text = "Peso";
-            colQueue6.Width = 55;
-            // 
-            // colQueue7
-            // 
-            colQueue7.Text = "Turno";
-            colQueue7.Width = 48;
-            // 
-            // colQueue8
-            // 
-            colQueue8.Text = "Destino";
-            colQueue8.Width = 95;
-            // 
-            // btnDispatchNext
-            // 
-            btnDispatchNext.BackColor = Color.FromArgb(37, 99, 235);
-            btnDispatchNext.Cursor = Cursors.Hand;
-            btnDispatchNext.FlatAppearance.BorderSize = 0;
-            btnDispatchNext.FlatStyle = FlatStyle.Flat;
-            btnDispatchNext.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnDispatchNext.ForeColor = Color.White;
-            btnDispatchNext.Location = new Point(14, 316);
-            btnDispatchNext.Name = "btnDispatchNext";
-            btnDispatchNext.Size = new Size(172, 32);
-            btnDispatchNext.TabIndex = 2;
-            btnDispatchNext.Text = "Despachar siguiente";
-            btnDispatchNext.UseVisualStyleBackColor = false;
-            btnDispatchNext.Click += btnDispatchNext_Click;
-            // 
-            // btnCancelSelected
-            // 
-            btnCancelSelected.BackColor = Color.FromArgb(220, 38, 38);
-            btnCancelSelected.Cursor = Cursors.Hand;
-            btnCancelSelected.FlatAppearance.BorderSize = 0;
-            btnCancelSelected.FlatStyle = FlatStyle.Flat;
-            btnCancelSelected.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnCancelSelected.ForeColor = Color.White;
-            btnCancelSelected.Location = new Point(194, 316);
-            btnCancelSelected.Name = "btnCancelSelected";
-            btnCancelSelected.Size = new Size(160, 32);
-            btnCancelSelected.TabIndex = 3;
-            btnCancelSelected.Text = "Cancelar selección";
-            btnCancelSelected.UseVisualStyleBackColor = false;
-            btnCancelSelected.Click += btnCancelSelected_Click;
-            // 
-            // btnUndoLast
-            // 
-            btnUndoLast.BackColor = Color.FromArgb(241, 245, 249);
-            btnUndoLast.Cursor = Cursors.Hand;
-            btnUndoLast.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnUndoLast.FlatStyle = FlatStyle.Flat;
-            btnUndoLast.Font = new Font("Segoe UI", 9F);
-            btnUndoLast.ForeColor = Color.FromArgb(30, 41, 59);
-            btnUndoLast.Location = new Point(362, 316);
-            btnUndoLast.Name = "btnUndoLast";
-            btnUndoLast.Size = new Size(184, 32);
-            btnUndoLast.TabIndex = 4;
-            btnUndoLast.Text = "Deshacer última acción";
-            btnUndoLast.UseVisualStyleBackColor = false;
-            btnUndoLast.Click += btnUndoLast_Click;
-            // 
-            // tabRoutes
-            // 
-            tabRoutes.BackColor = Color.FromArgb(241, 245, 249);
-            tabRoutes.Controls.Add(gbTrace);
-            tabRoutes.Controls.Add(gbDistances);
-            tabRoutes.Controls.Add(gbSheet);
-            tabRoutes.Controls.Add(gbMap);
-            tabRoutes.Controls.Add(gbRoute);
-            tabRoutes.Location = new Point(4, 5);
-            tabRoutes.Name = "tabRoutes";
-            tabRoutes.Size = new Size(1114, 628);
-            tabRoutes.TabIndex = 2;
-            tabRoutes.Text = "Rutas y Mapa";
-            // 
-            // gbTrace
-            // 
-            gbTrace.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            gbTrace.BackColor = Color.White;
-            gbTrace.Controls.Add(_lvTrace);
-            gbTrace.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbTrace.ForeColor = Color.FromArgb(30, 41, 59);
-            gbTrace.Location = new Point(534, 358);
-            gbTrace.Name = "gbTrace";
-            gbTrace.Size = new Size(580, 271);
-            gbTrace.TabIndex = 0;
-            gbTrace.TabStop = false;
-            gbTrace.Text = "Traza de exploración de caminos (Dijkstra)";
-            // 
-            // _lvTrace
-            // 
-            _lvTrace.BorderStyle = BorderStyle.FixedSingle;
-            _lvTrace.Columns.AddRange(new ColumnHeader[] { colTrace1, colTrace2, colTrace3, colTrace4, colTrace5 });
-            _lvTrace.Dock = DockStyle.Fill;
-            _lvTrace.Font = new Font("Segoe UI", 9F);
-            _lvTrace.FullRowSelect = true;
-            _lvTrace.GridLines = true;
-            _lvTrace.Location = new Point(3, 20);
-            _lvTrace.MultiSelect = false;
-            _lvTrace.Name = "_lvTrace";
-            _lvTrace.Size = new Size(574, 248);
-            _lvTrace.TabIndex = 0;
-            _lvTrace.UseCompatibleStateImageBehavior = false;
-            _lvTrace.View = View.Details;
-            // 
-            // colTrace1
-            // 
-            colTrace1.Text = "Paso";
-            colTrace1.Width = 45;
-            // 
-            // colTrace2
-            // 
-            colTrace2.Text = "Nodo";
-            colTrace2.Width = 130;
-            // 
-            // colTrace3
-            // 
-            colTrace3.Text = "Dist. km";
-            colTrace3.Width = 70;
-            // 
-            // colTrace4
-            // 
-            colTrace4.Text = "Aristas evaluadas";
-            colTrace4.Width = 190;
-            // 
-            // colTrace5
-            // 
-            colTrace5.Text = "Frontera";
-            colTrace5.Width = 140;
-            // 
-            // gbDistances
-            // 
-            gbDistances.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            gbDistances.BackColor = Color.White;
-            gbDistances.Controls.Add(_lvDistances);
-            gbDistances.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbDistances.ForeColor = Color.FromArgb(30, 41, 59);
-            gbDistances.Location = new Point(534, 100);
-            gbDistances.Name = "gbDistances";
-            gbDistances.Size = new Size(580, 250);
-            gbDistances.TabIndex = 1;
-            gbDistances.TabStop = false;
-            gbDistances.Text = "Distancias mínimas desde el origen";
-            // 
-            // _lvDistances
-            // 
-            _lvDistances.BorderStyle = BorderStyle.FixedSingle;
-            _lvDistances.Columns.AddRange(new ColumnHeader[] { colDist1, colDist2, colDist3, colDist4 });
-            _lvDistances.Dock = DockStyle.Fill;
-            _lvDistances.Font = new Font("Segoe UI", 9F);
-            _lvDistances.FullRowSelect = true;
-            _lvDistances.GridLines = true;
-            _lvDistances.Location = new Point(3, 20);
-            _lvDistances.MultiSelect = false;
-            _lvDistances.Name = "_lvDistances";
-            _lvDistances.Size = new Size(574, 227);
-            _lvDistances.TabIndex = 0;
-            _lvDistances.UseCompatibleStateImageBehavior = false;
-            _lvDistances.View = View.Details;
-            // 
-            // colDist1
-            // 
-            colDist1.Text = "Nodo";
-            colDist1.Width = 230;
-            // 
-            // colDist2
-            // 
-            colDist2.Text = "Distancia (km)";
-            colDist2.Width = 120;
-            // 
-            // colDist3
-            // 
-            colDist3.Text = "Nodo previo";
-            colDist3.Width = 120;
-            // 
-            // colDist4
-            // 
-            colDist4.Text = "En ruta";
-            colDist4.Width = 90;
-            // 
-            // gbSheet
-            // 
-            gbSheet.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            gbSheet.BackColor = Color.White;
-            gbSheet.Controls.Add(_txtRouteSheet);
-            gbSheet.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbSheet.ForeColor = Color.FromArgb(30, 41, 59);
-            gbSheet.Location = new Point(4, 428);
-            gbSheet.Name = "gbSheet";
-            gbSheet.Size = new Size(520, 201);
-            gbSheet.TabIndex = 2;
-            gbSheet.TabStop = false;
-            gbSheet.Text = "Hoja de ruta del transportista";
-            // 
-            // _txtRouteSheet
-            // 
-            _txtRouteSheet.BackColor = Color.FromArgb(248, 250, 252);
-            _txtRouteSheet.BorderStyle = BorderStyle.None;
-            _txtRouteSheet.Dock = DockStyle.Fill;
-            _txtRouteSheet.Font = new Font("Consolas", 9F);
-            _txtRouteSheet.Location = new Point(3, 20);
-            _txtRouteSheet.Multiline = true;
-            _txtRouteSheet.Name = "_txtRouteSheet";
-            _txtRouteSheet.ReadOnly = true;
-            _txtRouteSheet.ScrollBars = ScrollBars.Vertical;
-            _txtRouteSheet.Size = new Size(514, 178);
-            _txtRouteSheet.TabIndex = 0;
-            // 
-            // gbMap
-            // 
-            gbMap.BackColor = Color.White;
-            gbMap.Controls.Add(_map);
-            gbMap.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbMap.ForeColor = Color.FromArgb(30, 41, 59);
-            gbMap.Location = new Point(4, 100);
-            gbMap.Name = "gbMap";
-            gbMap.Size = new Size(520, 320);
-            gbMap.TabIndex = 3;
-            gbMap.TabStop = false;
-            gbMap.Text = "Mapa interactivo de la red (ruta óptima resaltada en rojo)";
-            // 
-            // _map
-            // 
-            _map.BackColor = Color.White;
-            _map.BorderStyle = BorderStyle.FixedSingle;
-            _map.Dock = DockStyle.Fill;
-            _map.Location = new Point(3, 20);
-            _map.Name = "_map";
-            _map.Size = new Size(514, 297);
-            _map.TabIndex = 0;
-            // 
-            // gbRoute
-            // 
-            gbRoute.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            gbRoute.BackColor = Color.White;
-            gbRoute.Controls.Add(lblRouteFrom);
-            gbRoute.Controls.Add(_cmbRouteFrom);
-            gbRoute.Controls.Add(lblRouteTo);
-            gbRoute.Controls.Add(_cmbRouteTo);
-            gbRoute.Controls.Add(btnCalculateRoute);
-            gbRoute.Controls.Add(lblRouteVehicle);
-            gbRoute.Controls.Add(_cmbRouteVehicle);
-            gbRoute.Controls.Add(btnDeliveryRoute);
-            gbRoute.Controls.Add(btnSaveRouteSheet);
-            gbRoute.Controls.Add(_lblRouteSummary);
-            gbRoute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbRoute.ForeColor = Color.FromArgb(30, 41, 59);
-            gbRoute.Location = new Point(4, 4);
-            gbRoute.Name = "gbRoute";
-            gbRoute.Size = new Size(1110, 88);
-            gbRoute.TabIndex = 4;
-            gbRoute.TabStop = false;
-            gbRoute.Text = "Planificador de rutas óptimas";
-            // 
-            // lblRouteFrom
-            // 
-            lblRouteFrom.Font = new Font("Segoe UI", 9F);
-            lblRouteFrom.Location = new Point(14, 28);
-            lblRouteFrom.Name = "lblRouteFrom";
-            lblRouteFrom.Size = new Size(46, 22);
-            lblRouteFrom.TabIndex = 0;
-            lblRouteFrom.Text = "Origen";
-            // 
-            // _cmbRouteFrom
-            // 
-            _cmbRouteFrom.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbRouteFrom.Font = new Font("Segoe UI", 9F);
-            _cmbRouteFrom.Location = new Point(62, 25);
-            _cmbRouteFrom.Name = "_cmbRouteFrom";
-            _cmbRouteFrom.Size = new Size(145, 23);
-            _cmbRouteFrom.TabIndex = 1;
-            // 
-            // lblRouteTo
-            // 
-            lblRouteTo.Font = new Font("Segoe UI", 9F);
-            lblRouteTo.Location = new Point(216, 28);
-            lblRouteTo.Name = "lblRouteTo";
-            lblRouteTo.Size = new Size(50, 22);
-            lblRouteTo.TabIndex = 2;
-            lblRouteTo.Text = "Destino";
-            // 
-            // _cmbRouteTo
-            // 
-            _cmbRouteTo.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbRouteTo.Font = new Font("Segoe UI", 9F);
-            _cmbRouteTo.Location = new Point(268, 25);
-            _cmbRouteTo.Name = "_cmbRouteTo";
-            _cmbRouteTo.Size = new Size(145, 23);
-            _cmbRouteTo.TabIndex = 3;
-            // 
-            // btnCalculateRoute
-            // 
-            btnCalculateRoute.BackColor = Color.FromArgb(37, 99, 235);
-            btnCalculateRoute.Cursor = Cursors.Hand;
-            btnCalculateRoute.FlatAppearance.BorderSize = 0;
-            btnCalculateRoute.FlatStyle = FlatStyle.Flat;
-            btnCalculateRoute.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnCalculateRoute.ForeColor = Color.White;
-            btnCalculateRoute.Location = new Point(422, 23);
-            btnCalculateRoute.Name = "btnCalculateRoute";
-            btnCalculateRoute.Size = new Size(148, 28);
-            btnCalculateRoute.TabIndex = 4;
-            btnCalculateRoute.Text = "Ruta punto a punto";
-            btnCalculateRoute.UseVisualStyleBackColor = false;
-            btnCalculateRoute.Click += btnCalculateRoute_Click;
-            // 
-            // lblRouteVehicle
-            // 
-            lblRouteVehicle.Font = new Font("Segoe UI", 9F);
-            lblRouteVehicle.Location = new Point(588, 28);
-            lblRouteVehicle.Name = "lblRouteVehicle";
-            lblRouteVehicle.Size = new Size(52, 22);
-            lblRouteVehicle.TabIndex = 5;
-            lblRouteVehicle.Text = "Unidad";
-            // 
-            // _cmbRouteVehicle
-            // 
-            _cmbRouteVehicle.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbRouteVehicle.Font = new Font("Segoe UI", 9F);
-            _cmbRouteVehicle.Location = new Point(642, 25);
-            _cmbRouteVehicle.Name = "_cmbRouteVehicle";
-            _cmbRouteVehicle.Size = new Size(155, 23);
-            _cmbRouteVehicle.TabIndex = 6;
-            // 
-            // btnDeliveryRoute
-            // 
-            btnDeliveryRoute.BackColor = Color.FromArgb(5, 150, 105);
-            btnDeliveryRoute.Cursor = Cursors.Hand;
-            btnDeliveryRoute.FlatAppearance.BorderSize = 0;
-            btnDeliveryRoute.FlatStyle = FlatStyle.Flat;
-            btnDeliveryRoute.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnDeliveryRoute.ForeColor = Color.White;
-            btnDeliveryRoute.Location = new Point(805, 23);
-            btnDeliveryRoute.Name = "btnDeliveryRoute";
-            btnDeliveryRoute.Size = new Size(172, 28);
-            btnDeliveryRoute.TabIndex = 7;
-            btnDeliveryRoute.Text = "Ruta de reparto unidad";
-            btnDeliveryRoute.UseVisualStyleBackColor = false;
-            btnDeliveryRoute.Click += btnDeliveryRoute_Click;
-            // 
-            // btnSaveRouteSheet
-            // 
-            btnSaveRouteSheet.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnSaveRouteSheet.BackColor = Color.FromArgb(241, 245, 249);
-            btnSaveRouteSheet.Cursor = Cursors.Hand;
-            btnSaveRouteSheet.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnSaveRouteSheet.FlatStyle = FlatStyle.Flat;
-            btnSaveRouteSheet.Font = new Font("Segoe UI", 9F);
-            btnSaveRouteSheet.ForeColor = Color.FromArgb(30, 41, 59);
-            btnSaveRouteSheet.Location = new Point(975, 23);
-            btnSaveRouteSheet.Name = "btnSaveRouteSheet";
-            btnSaveRouteSheet.Size = new Size(120, 28);
-            btnSaveRouteSheet.TabIndex = 8;
-            btnSaveRouteSheet.Text = "Guardar hoja";
-            btnSaveRouteSheet.UseVisualStyleBackColor = false;
-            btnSaveRouteSheet.Click += btnSaveRouteSheet_Click;
-            // 
-            // _lblRouteSummary
-            // 
-            _lblRouteSummary.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            _lblRouteSummary.ForeColor = Color.FromArgb(37, 99, 235);
-            _lblRouteSummary.Location = new Point(14, 58);
-            _lblRouteSummary.Name = "_lblRouteSummary";
-            _lblRouteSummary.Size = new Size(1090, 20);
-            _lblRouteSummary.TabIndex = 9;
-            _lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o una unidad con pedidos a bordo (ruta de reparto).";
-            // 
-            // tabCatalog
-            // 
-            tabCatalog.BackColor = Color.FromArgb(241, 245, 249);
-            tabCatalog.Controls.Add(subTabsCatalog);
-            tabCatalog.Controls.Add(gbSortBatch);
-            tabCatalog.Controls.Add(gbIndex);
-            tabCatalog.Location = new Point(4, 5);
-            tabCatalog.Name = "tabCatalog";
-            tabCatalog.Size = new Size(1124, 677);
-            tabCatalog.TabIndex = 3;
-            tabCatalog.Text = "Inventario y Catálogo";
-            // 
-            // subTabsCatalog
-            // 
-            subTabsCatalog.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            subTabsCatalog.Controls.Add(subTabInventory);
-            subTabsCatalog.Controls.Add(subTabSorted);
-            subTabsCatalog.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            subTabsCatalog.Location = new Point(424, 4);
-            subTabsCatalog.Name = "subTabsCatalog";
-            subTabsCatalog.SelectedIndex = 0;
-            subTabsCatalog.Size = new Size(700, 674);
-            subTabsCatalog.TabIndex = 0;
-            // 
-            // subTabInventory
-            // 
-            subTabInventory.BackColor = Color.White;
-            subTabInventory.Controls.Add(gbInventory);
-            subTabInventory.Location = new Point(4, 26);
-            subTabInventory.Name = "subTabInventory";
-            subTabInventory.Padding = new Padding(8);
-            subTabInventory.Size = new Size(692, 644);
-            subTabInventory.TabIndex = 0;
-            subTabInventory.Text = "Inventario General";
-            // 
-            // gbInventory
-            // 
-            gbInventory.Controls.Add(_lblStructure);
-            gbInventory.Controls.Add(_lblInventory);
-            gbInventory.Controls.Add(btnRefreshCatalog);
-            gbInventory.Controls.Add(_lvInventory);
-            gbInventory.Dock = DockStyle.Fill;
-            gbInventory.Location = new Point(8, 8);
-            gbInventory.Name = "gbInventory";
-            gbInventory.Size = new Size(676, 628);
-            gbInventory.TabIndex = 0;
-            gbInventory.TabStop = false;
-            // 
-            // _lblStructure
-            // 
-            _lblStructure.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            _lblStructure.ForeColor = Color.FromArgb(37, 99, 235);
-            _lblStructure.Location = new Point(6, 6);
-            _lblStructure.Name = "_lblStructure";
-            _lblStructure.Size = new Size(560, 18);
-            _lblStructure.TabIndex = 0;
-            // 
-            // _lblInventory
-            // 
-            _lblInventory.Font = new Font("Segoe UI", 8.5F);
-            _lblInventory.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblInventory.Location = new Point(6, 26);
-            _lblInventory.Name = "_lblInventory";
-            _lblInventory.Size = new Size(420, 18);
-            _lblInventory.TabIndex = 1;
-            // 
-            // btnRefreshCatalog
-            // 
-            btnRefreshCatalog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnRefreshCatalog.BackColor = Color.FromArgb(241, 245, 249);
-            btnRefreshCatalog.Cursor = Cursors.Hand;
-            btnRefreshCatalog.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnRefreshCatalog.FlatStyle = FlatStyle.Flat;
-            btnRefreshCatalog.Font = new Font("Segoe UI", 9F);
-            btnRefreshCatalog.ForeColor = Color.FromArgb(30, 41, 59);
-            btnRefreshCatalog.Location = new Point(568, 10);
-            btnRefreshCatalog.Name = "btnRefreshCatalog";
-            btnRefreshCatalog.Size = new Size(102, 28);
-            btnRefreshCatalog.TabIndex = 2;
-            btnRefreshCatalog.Text = "Actualizar";
-            btnRefreshCatalog.UseVisualStyleBackColor = false;
-            btnRefreshCatalog.Click += btnRefreshCatalog_Click;
-            // 
-            // _lvInventory
-            // 
-            _lvInventory.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _lvInventory.BorderStyle = BorderStyle.FixedSingle;
-            _lvInventory.Columns.AddRange(new ColumnHeader[] { colInventory1, colInventory2, colInventory3, colInventory4, colInventory5, colInventory6, colInventory7 });
-            _lvInventory.Font = new Font("Segoe UI", 9F);
-            _lvInventory.FullRowSelect = true;
-            _lvInventory.GridLines = true;
-            _lvInventory.Location = new Point(6, 50);
-            _lvInventory.MultiSelect = false;
-            _lvInventory.Name = "_lvInventory";
-            _lvInventory.Size = new Size(664, 572);
-            _lvInventory.TabIndex = 3;
-            _lvInventory.UseCompatibleStateImageBehavior = false;
-            _lvInventory.View = View.Details;
-            // 
-            // colInventory1
-            // 
-            colInventory1.Text = "Guía";
-            colInventory1.Width = 105;
-            // 
-            // colInventory2
-            // 
-            colInventory2.Text = "Peso (kg)";
-            colInventory2.Width = 72;
-            // 
-            // colInventory3
-            // 
-            colInventory3.Text = "C.P. (zona)";
-            colInventory3.Width = 140;
-            // 
-            // colInventory4
-            // 
-            colInventory4.Text = "Servicio";
-            colInventory4.Width = 75;
-            // 
-            // colInventory5
-            // 
-            colInventory5.Text = "Estado";
-            colInventory5.Width = 85;
-            // 
-            // colInventory6
-            // 
-            colInventory6.Text = "Pedido";
-            colInventory6.Width = 75;
-            // 
-            // colInventory7
-            // 
-            colInventory7.Text = "Ubicación";
-            colInventory7.Width = 105;
-            // 
-            // subTabSorted
-            // 
-            subTabSorted.BackColor = Color.White;
-            subTabSorted.Controls.Add(_lvSortedCatalog);
-            subTabSorted.Location = new Point(4, 26);
-            subTabSorted.Name = "subTabSorted";
-            subTabSorted.Padding = new Padding(8);
-            subTabSorted.Size = new Size(692, 644);
-            subTabSorted.TabIndex = 1;
-            subTabSorted.Text = "Inventario Ordenado";
-            // 
-            // _lvSortedCatalog
-            // 
-            _lvSortedCatalog.BorderStyle = BorderStyle.FixedSingle;
-            _lvSortedCatalog.Columns.AddRange(new ColumnHeader[] { colSorted1, colSorted2, colSorted3, colSorted4, colSorted5, colSorted6, colSorted7, colSorted8 });
-            _lvSortedCatalog.Dock = DockStyle.Fill;
-            _lvSortedCatalog.Font = new Font("Segoe UI", 9F);
-            _lvSortedCatalog.FullRowSelect = true;
-            _lvSortedCatalog.GridLines = true;
-            _lvSortedCatalog.Location = new Point(8, 8);
-            _lvSortedCatalog.MultiSelect = false;
-            _lvSortedCatalog.Name = "_lvSortedCatalog";
-            _lvSortedCatalog.Size = new Size(676, 628);
-            _lvSortedCatalog.TabIndex = 0;
-            _lvSortedCatalog.UseCompatibleStateImageBehavior = false;
-            _lvSortedCatalog.View = View.Details;
-            // 
-            // colSorted1
-            // 
-            colSorted1.Text = "#";
-            colSorted1.Width = 45;
-            // 
-            // colSorted2
-            // 
-            colSorted2.Text = "Guía";
-            colSorted2.Width = 105;
-            // 
-            // colSorted3
-            // 
-            colSorted3.Text = "Peso (kg)";
-            colSorted3.Width = 72;
-            // 
-            // colSorted4
-            // 
-            colSorted4.Text = "C.P. (zona)";
-            colSorted4.Width = 135;
-            // 
-            // colSorted5
-            // 
-            colSorted5.Text = "Servicio";
-            colSorted5.Width = 75;
-            // 
-            // colSorted6
-            // 
-            colSorted6.Text = "Estado";
-            colSorted6.Width = 80;
-            // 
-            // colSorted7
-            // 
-            colSorted7.Text = "Pedido";
-            colSorted7.Width = 72;
-            // 
-            // colSorted8
-            // 
-            colSorted8.Text = "Ubicación";
-            colSorted8.Width = 95;
-            // 
-            // gbSortBatch
-            // 
-            gbSortBatch.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            gbSortBatch.BackColor = Color.White;
-            gbSortBatch.Controls.Add(lblSortCriterion);
-            gbSortBatch.Controls.Add(_cmbSortCriterion);
-            gbSortBatch.Controls.Add(lblSortAlgorithm);
-            gbSortBatch.Controls.Add(_cmbSortAlgorithm);
-            gbSortBatch.Controls.Add(btnSortCatalog);
-            gbSortBatch.Controls.Add(_lblSortResult);
-            gbSortBatch.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbSortBatch.ForeColor = Color.FromArgb(30, 41, 59);
-            gbSortBatch.Location = new Point(4, 452);
-            gbSortBatch.Name = "gbSortBatch";
-            gbSortBatch.Size = new Size(410, 226);
-            gbSortBatch.TabIndex = 1;
-            gbSortBatch.TabStop = false;
-            gbSortBatch.Text = "Clasificación y ordenamiento del inventario";
-            // 
-            // lblSortCriterion
-            // 
-            lblSortCriterion.Font = new Font("Segoe UI", 9F);
-            lblSortCriterion.Location = new Point(14, 30);
-            lblSortCriterion.Name = "lblSortCriterion";
-            lblSortCriterion.Size = new Size(72, 22);
-            lblSortCriterion.TabIndex = 0;
-            lblSortCriterion.Text = "Criterio";
-            // 
-            // _cmbSortCriterion
-            // 
-            _cmbSortCriterion.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbSortCriterion.Font = new Font("Segoe UI", 9F);
-            _cmbSortCriterion.Items.AddRange(new object[] { "Peso (ascendente)", "Código postal (ascendente)", "Urgencia (Express primero)" });
-            _cmbSortCriterion.Location = new Point(92, 27);
-            _cmbSortCriterion.Name = "_cmbSortCriterion";
-            _cmbSortCriterion.Size = new Size(304, 23);
-            _cmbSortCriterion.TabIndex = 1;
-            // 
-            // lblSortAlgorithm
-            // 
-            lblSortAlgorithm.Font = new Font("Segoe UI", 9F);
-            lblSortAlgorithm.Location = new Point(14, 64);
-            lblSortAlgorithm.Name = "lblSortAlgorithm";
-            lblSortAlgorithm.Size = new Size(72, 22);
-            lblSortAlgorithm.TabIndex = 2;
-            lblSortAlgorithm.Text = "Algoritmo";
-            // 
-            // _cmbSortAlgorithm
-            // 
-            _cmbSortAlgorithm.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbSortAlgorithm.Font = new Font("Segoe UI", 9F);
-            _cmbSortAlgorithm.Items.AddRange(new object[] { "QuickSort", "MergeSort", "InsertionSort" });
-            _cmbSortAlgorithm.Location = new Point(92, 61);
-            _cmbSortAlgorithm.Name = "_cmbSortAlgorithm";
-            _cmbSortAlgorithm.Size = new Size(165, 23);
-            _cmbSortAlgorithm.TabIndex = 3;
-            // 
-            // btnSortCatalog
-            // 
-            btnSortCatalog.BackColor = Color.FromArgb(37, 99, 235);
-            btnSortCatalog.Cursor = Cursors.Hand;
-            btnSortCatalog.FlatAppearance.BorderSize = 0;
-            btnSortCatalog.FlatStyle = FlatStyle.Flat;
-            btnSortCatalog.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnSortCatalog.ForeColor = Color.White;
-            btnSortCatalog.Location = new Point(264, 59);
-            btnSortCatalog.Name = "btnSortCatalog";
-            btnSortCatalog.Size = new Size(132, 28);
-            btnSortCatalog.TabIndex = 4;
-            btnSortCatalog.Text = "Ordenar catálogo";
-            btnSortCatalog.UseVisualStyleBackColor = false;
-            btnSortCatalog.Click += btnSortCatalog_Click;
-            // 
-            // _lblSortResult
-            // 
-            _lblSortResult.BackColor = Color.FromArgb(248, 250, 252);
-            _lblSortResult.BorderStyle = BorderStyle.FixedSingle;
-            _lblSortResult.Font = new Font("Segoe UI", 8.5F);
-            _lblSortResult.ForeColor = Color.FromArgb(30, 41, 59);
-            _lblSortResult.Location = new Point(14, 98);
-            _lblSortResult.Name = "_lblSortResult";
-            _lblSortResult.Padding = new Padding(6);
-            _lblSortResult.Size = new Size(382, 110);
-            _lblSortResult.TabIndex = 5;
-            _lblSortResult.Text = "Selecciona un criterio y algoritmo para ordenar todo el inventario y visualizarlo en la pestaña «Inventario Ordenado».";
-            // 
-            // gbIndex
-            // 
-            gbIndex.BackColor = Color.White;
-            gbIndex.Controls.Add(lblIndexKind);
-            gbIndex.Controls.Add(_cmbIndexKind);
-            gbIndex.Controls.Add(btnApplyIndex);
-            gbIndex.Controls.Add(lblSearchGuide);
-            gbIndex.Controls.Add(_txtSearchGuide);
-            gbIndex.Controls.Add(btnSearch);
-            gbIndex.Controls.Add(btnDelete);
-            gbIndex.Controls.Add(lblLocation);
-            gbIndex.Controls.Add(_txtLocation);
-            gbIndex.Controls.Add(btnUpdateLocation);
-            gbIndex.Controls.Add(_lblSearchResult);
-            gbIndex.Controls.Add(lblManualHint);
-            gbIndex.Controls.Add(lblManualGuide);
-            gbIndex.Controls.Add(_txtManualGuide);
-            gbIndex.Controls.Add(lblManualKg);
-            gbIndex.Controls.Add(_txtManualWeight);
-            gbIndex.Controls.Add(lblManualZip);
-            gbIndex.Controls.Add(_txtManualZip);
-            gbIndex.Controls.Add(_cmbManualService);
-            gbIndex.Controls.Add(btnInsertManual);
-            gbIndex.Controls.Add(lblDemo);
-            gbIndex.Controls.Add(_txtDemoCount);
-            gbIndex.Controls.Add(btnGenerateDemo);
-            gbIndex.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbIndex.ForeColor = Color.FromArgb(30, 41, 59);
-            gbIndex.Location = new Point(4, 4);
-            gbIndex.Name = "gbIndex";
-            gbIndex.Size = new Size(410, 440);
-            gbIndex.TabIndex = 2;
-            gbIndex.TabStop = false;
-            gbIndex.Text = "Consulta, ubicación y alta de paquetes";
-            // 
-            // lblIndexKind
-            // 
-            lblIndexKind.Font = new Font("Segoe UI", 9F);
-            lblIndexKind.Location = new Point(14, 30);
-            lblIndexKind.Name = "lblIndexKind";
-            lblIndexKind.Size = new Size(65, 22);
-            lblIndexKind.TabIndex = 0;
-            lblIndexKind.Text = "Índice";
-            // 
-            // _cmbIndexKind
-            // 
-            _cmbIndexKind.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbIndexKind.Font = new Font("Segoe UI", 9F);
-            _cmbIndexKind.Items.AddRange(new object[] { "Tabla hash (encadenamiento)", "Árbol binario de búsqueda" });
-            _cmbIndexKind.Location = new Point(82, 27);
-            _cmbIndexKind.Name = "_cmbIndexKind";
-            _cmbIndexKind.Size = new Size(222, 23);
-            _cmbIndexKind.TabIndex = 1;
-            // 
-            // btnApplyIndex
-            // 
-            btnApplyIndex.BackColor = Color.FromArgb(241, 245, 249);
-            btnApplyIndex.Cursor = Cursors.Hand;
-            btnApplyIndex.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnApplyIndex.FlatStyle = FlatStyle.Flat;
-            btnApplyIndex.Font = new Font("Segoe UI", 9F);
-            btnApplyIndex.ForeColor = Color.FromArgb(30, 41, 59);
-            btnApplyIndex.Location = new Point(312, 25);
-            btnApplyIndex.Name = "btnApplyIndex";
-            btnApplyIndex.Size = new Size(84, 28);
-            btnApplyIndex.TabIndex = 2;
-            btnApplyIndex.Text = "Aplicar";
-            btnApplyIndex.UseVisualStyleBackColor = false;
-            btnApplyIndex.Click += btnApplyIndex_Click;
-            // 
-            // lblSearchGuide
-            // 
-            lblSearchGuide.Font = new Font("Segoe UI", 9F);
-            lblSearchGuide.Location = new Point(14, 66);
-            lblSearchGuide.Name = "lblSearchGuide";
-            lblSearchGuide.Size = new Size(65, 22);
-            lblSearchGuide.TabIndex = 3;
-            lblSearchGuide.Text = "Guía";
-            // 
-            // _txtSearchGuide
-            // 
-            _txtSearchGuide.Font = new Font("Segoe UI", 9F);
-            _txtSearchGuide.Location = new Point(82, 63);
-            _txtSearchGuide.Name = "_txtSearchGuide";
-            _txtSearchGuide.Size = new Size(145, 23);
-            _txtSearchGuide.TabIndex = 4;
-            // 
-            // btnSearch
-            // 
-            btnSearch.BackColor = Color.FromArgb(37, 99, 235);
-            btnSearch.Cursor = Cursors.Hand;
-            btnSearch.FlatAppearance.BorderSize = 0;
-            btnSearch.FlatStyle = FlatStyle.Flat;
-            btnSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnSearch.ForeColor = Color.White;
-            btnSearch.Location = new Point(234, 61);
-            btnSearch.Name = "btnSearch";
-            btnSearch.Size = new Size(78, 28);
-            btnSearch.TabIndex = 5;
-            btnSearch.Text = "Buscar";
-            btnSearch.UseVisualStyleBackColor = false;
-            btnSearch.Click += btnSearch_Click;
-            // 
-            // btnDelete
-            // 
-            btnDelete.BackColor = Color.FromArgb(220, 38, 38);
-            btnDelete.Cursor = Cursors.Hand;
-            btnDelete.FlatAppearance.BorderSize = 0;
-            btnDelete.FlatStyle = FlatStyle.Flat;
-            btnDelete.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnDelete.ForeColor = Color.White;
-            btnDelete.Location = new Point(318, 61);
-            btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(78, 28);
-            btnDelete.TabIndex = 6;
-            btnDelete.Text = "Eliminar";
-            btnDelete.UseVisualStyleBackColor = false;
-            btnDelete.Click += btnDelete_Click;
-            // 
-            // lblLocation
-            // 
-            lblLocation.Font = new Font("Segoe UI", 9F);
-            lblLocation.Location = new Point(14, 102);
-            lblLocation.Name = "lblLocation";
-            lblLocation.Size = new Size(65, 22);
-            lblLocation.TabIndex = 7;
-            lblLocation.Text = "Ubicación";
-            // 
-            // _txtLocation
-            // 
-            _txtLocation.Font = new Font("Segoe UI", 9F);
-            _txtLocation.Location = new Point(82, 99);
-            _txtLocation.Name = "_txtLocation";
-            _txtLocation.Size = new Size(165, 23);
-            _txtLocation.TabIndex = 8;
-            // 
-            // btnUpdateLocation
-            // 
-            btnUpdateLocation.BackColor = Color.FromArgb(241, 245, 249);
-            btnUpdateLocation.Cursor = Cursors.Hand;
-            btnUpdateLocation.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnUpdateLocation.FlatStyle = FlatStyle.Flat;
-            btnUpdateLocation.Font = new Font("Segoe UI", 9F);
-            btnUpdateLocation.ForeColor = Color.FromArgb(30, 41, 59);
-            btnUpdateLocation.Location = new Point(254, 97);
-            btnUpdateLocation.Name = "btnUpdateLocation";
-            btnUpdateLocation.Size = new Size(142, 28);
-            btnUpdateLocation.TabIndex = 9;
-            btnUpdateLocation.Text = "Mover ubicación";
-            btnUpdateLocation.UseVisualStyleBackColor = false;
-            btnUpdateLocation.Click += btnUpdateLocation_Click;
-            // 
-            // _lblSearchResult
-            // 
-            _lblSearchResult.BackColor = Color.FromArgb(248, 250, 252);
-            _lblSearchResult.BorderStyle = BorderStyle.FixedSingle;
-            _lblSearchResult.Font = new Font("Segoe UI", 8.5F);
-            _lblSearchResult.ForeColor = Color.FromArgb(30, 41, 59);
-            _lblSearchResult.Location = new Point(14, 136);
-            _lblSearchResult.Name = "_lblSearchResult";
-            _lblSearchResult.Padding = new Padding(6);
-            _lblSearchResult.Size = new Size(382, 66);
-            _lblSearchResult.TabIndex = 10;
-            _lblSearchResult.Text = "Busca un número de guía para inspeccionar su estado, ubicación y comparaciones realizadas.";
-            // 
-            // lblManualHint
-            // 
-            lblManualHint.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
-            lblManualHint.ForeColor = Color.FromArgb(100, 116, 139);
-            lblManualHint.Location = new Point(14, 214);
-            lblManualHint.Name = "lblManualHint";
-            lblManualHint.Size = new Size(382, 20);
-            lblManualHint.TabIndex = 11;
-            lblManualHint.Text = "Alta rápida de paquete individual (10 × 10 × 10 cm):";
-            // 
-            // lblManualGuide
-            // 
-            lblManualGuide.Font = new Font("Segoe UI", 9F);
-            lblManualGuide.Location = new Point(14, 242);
-            lblManualGuide.Name = "lblManualGuide";
-            lblManualGuide.Size = new Size(42, 22);
-            lblManualGuide.TabIndex = 12;
-            lblManualGuide.Text = "Guía";
-            // 
-            // _txtManualGuide
-            // 
-            _txtManualGuide.Font = new Font("Segoe UI", 9F);
-            _txtManualGuide.Location = new Point(58, 239);
-            _txtManualGuide.Name = "_txtManualGuide";
-            _txtManualGuide.Size = new Size(130, 23);
-            _txtManualGuide.TabIndex = 13;
-            // 
-            // lblManualKg
-            // 
-            lblManualKg.Font = new Font("Segoe UI", 9F);
-            lblManualKg.Location = new Point(198, 242);
-            lblManualKg.Name = "lblManualKg";
-            lblManualKg.Size = new Size(38, 22);
-            lblManualKg.TabIndex = 14;
-            lblManualKg.Text = "Peso";
-            // 
-            // _txtManualWeight
-            // 
-            _txtManualWeight.Font = new Font("Segoe UI", 9F);
-            _txtManualWeight.Location = new Point(240, 239);
-            _txtManualWeight.Name = "_txtManualWeight";
-            _txtManualWeight.Size = new Size(55, 23);
-            _txtManualWeight.TabIndex = 15;
-            _txtManualWeight.Text = "2";
-            // 
-            // lblManualZip
-            // 
-            lblManualZip.Font = new Font("Segoe UI", 9F);
-            lblManualZip.Location = new Point(14, 276);
-            lblManualZip.Name = "lblManualZip";
-            lblManualZip.Size = new Size(42, 22);
-            lblManualZip.TabIndex = 16;
-            lblManualZip.Text = "C.P.";
-            // 
-            // _txtManualZip
-            // 
-            _txtManualZip.Font = new Font("Segoe UI", 9F);
-            _txtManualZip.Location = new Point(58, 273);
-            _txtManualZip.Name = "_txtManualZip";
-            _txtManualZip.Size = new Size(75, 23);
-            _txtManualZip.TabIndex = 17;
-            _txtManualZip.Text = "25000";
-            // 
-            // _cmbManualService
-            // 
-            _cmbManualService.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbManualService.Font = new Font("Segoe UI", 9F);
-            _cmbManualService.Items.AddRange(new object[] { "Estándar", "Express" });
-            _cmbManualService.Location = new Point(142, 273);
-            _cmbManualService.Name = "_cmbManualService";
-            _cmbManualService.Size = new Size(110, 23);
-            _cmbManualService.TabIndex = 18;
-            // 
-            // btnInsertManual
-            // 
-            btnInsertManual.BackColor = Color.FromArgb(5, 150, 105);
-            btnInsertManual.Cursor = Cursors.Hand;
-            btnInsertManual.FlatAppearance.BorderSize = 0;
-            btnInsertManual.FlatStyle = FlatStyle.Flat;
-            btnInsertManual.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnInsertManual.ForeColor = Color.White;
-            btnInsertManual.Location = new Point(262, 271);
-            btnInsertManual.Name = "btnInsertManual";
-            btnInsertManual.Size = new Size(134, 28);
-            btnInsertManual.TabIndex = 19;
-            btnInsertManual.Text = "Insertar paquete";
-            btnInsertManual.UseVisualStyleBackColor = false;
-            btnInsertManual.Click += btnInsertManual_Click;
-            // 
-            // lblDemo
-            // 
-            lblDemo.Font = new Font("Segoe UI", 9F);
-            lblDemo.Location = new Point(14, 332);
-            lblDemo.Name = "lblDemo";
-            lblDemo.Size = new Size(145, 22);
-            lblDemo.TabIndex = 20;
-            lblDemo.Text = "Generar lote de prueba:";
-            // 
-            // _txtDemoCount
-            // 
-            _txtDemoCount.Font = new Font("Segoe UI", 9F);
-            _txtDemoCount.Location = new Point(165, 329);
-            _txtDemoCount.Name = "_txtDemoCount";
-            _txtDemoCount.Size = new Size(90, 23);
-            _txtDemoCount.TabIndex = 21;
-            _txtDemoCount.Text = "1000";
-            // 
-            // btnGenerateDemo
-            // 
-            btnGenerateDemo.BackColor = Color.FromArgb(241, 245, 249);
-            btnGenerateDemo.Cursor = Cursors.Hand;
-            btnGenerateDemo.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnGenerateDemo.FlatStyle = FlatStyle.Flat;
-            btnGenerateDemo.Font = new Font("Segoe UI", 9F);
-            btnGenerateDemo.ForeColor = Color.FromArgb(30, 41, 59);
-            btnGenerateDemo.Location = new Point(262, 327);
-            btnGenerateDemo.Name = "btnGenerateDemo";
-            btnGenerateDemo.Size = new Size(134, 28);
-            btnGenerateDemo.TabIndex = 22;
-            btnGenerateDemo.Text = "Generar lote";
-            btnGenerateDemo.UseVisualStyleBackColor = false;
-            btnGenerateDemo.Click += btnGenerateDemo_Click;
-            // 
-            // tabNetwork
-            // 
-            tabNetwork.BackColor = Color.FromArgb(241, 245, 249);
-            tabNetwork.Controls.Add(gbFleetList);
-            tabNetwork.Controls.Add(gbNodes);
-            tabNetwork.Controls.Add(gbFleetEditor);
-            tabNetwork.Controls.Add(gbRoad);
-            tabNetwork.Controls.Add(gbNode);
-            tabNetwork.Location = new Point(4, 5);
-            tabNetwork.Name = "tabNetwork";
-            tabNetwork.Size = new Size(1114, 628);
-            tabNetwork.TabIndex = 4;
-            tabNetwork.Text = "Red y Unidades";
-            // 
-            // gbFleetList
-            // 
-            gbFleetList.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            gbFleetList.BackColor = Color.White;
-            gbFleetList.Controls.Add(_lvFleetEditor);
-            gbFleetList.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbFleetList.ForeColor = Color.FromArgb(30, 41, 59);
-            gbFleetList.Location = new Point(424, 425);
-            gbFleetList.Name = "gbFleetList";
-            gbFleetList.Size = new Size(690, 204);
-            gbFleetList.TabIndex = 0;
-            gbFleetList.TabStop = false;
-            gbFleetList.Text = "Unidades registradas en la flota";
-            // 
-            // _lvFleetEditor
-            // 
-            _lvFleetEditor.BorderStyle = BorderStyle.FixedSingle;
-            _lvFleetEditor.Columns.AddRange(new ColumnHeader[] { colFleetEditor1, colFleetEditor2, colFleetEditor3, colFleetEditor4, colFleetEditor5 });
-            _lvFleetEditor.Dock = DockStyle.Fill;
-            _lvFleetEditor.Font = new Font("Segoe UI", 9F);
-            _lvFleetEditor.FullRowSelect = true;
-            _lvFleetEditor.GridLines = true;
-            _lvFleetEditor.Location = new Point(3, 20);
-            _lvFleetEditor.MultiSelect = false;
-            _lvFleetEditor.Name = "_lvFleetEditor";
-            _lvFleetEditor.Size = new Size(684, 181);
-            _lvFleetEditor.TabIndex = 0;
-            _lvFleetEditor.UseCompatibleStateImageBehavior = false;
-            _lvFleetEditor.View = View.Details;
-            // 
-            // colFleetEditor1
-            // 
-            colFleetEditor1.Text = "Placa";
-            colFleetEditor1.Width = 100;
-            // 
-            // colFleetEditor2
-            // 
-            colFleetEditor2.Text = "Descripción";
-            colFleetEditor2.Width = 220;
-            // 
-            // colFleetEditor3
-            // 
-            colFleetEditor3.Text = "Capacidad (kg)";
-            colFleetEditor3.Width = 120;
-            // 
-            // colFleetEditor4
-            // 
-            colFleetEditor4.Text = "Carga actual (kg)";
-            colFleetEditor4.Width = 120;
-            // 
-            // colFleetEditor5
-            // 
-            colFleetEditor5.Text = "Pedidos activos";
-            colFleetEditor5.Width = 110;
-            // 
-            // gbNodes
-            // 
-            gbNodes.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            gbNodes.BackColor = Color.White;
-            gbNodes.Controls.Add(_lblNetworkInfo);
-            gbNodes.Controls.Add(_lvNodes);
-            gbNodes.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbNodes.ForeColor = Color.FromArgb(30, 41, 59);
-            gbNodes.Location = new Point(424, 4);
-            gbNodes.Name = "gbNodes";
-            gbNodes.Size = new Size(690, 413);
-            gbNodes.TabIndex = 1;
-            gbNodes.TabStop = false;
-            gbNodes.Text = "Nodos y conexiones activas de la red";
-            // 
-            // _lblNetworkInfo
-            // 
-            _lblNetworkInfo.Font = new Font("Segoe UI", 8.5F);
-            _lblNetworkInfo.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblNetworkInfo.Location = new Point(14, 24);
-            _lblNetworkInfo.Name = "_lblNetworkInfo";
-            _lblNetworkInfo.Size = new Size(672, 20);
-            _lblNetworkInfo.TabIndex = 0;
-            // 
-            // _lvNodes
-            // 
-            _lvNodes.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _lvNodes.BorderStyle = BorderStyle.FixedSingle;
-            _lvNodes.Columns.AddRange(new ColumnHeader[] { colNodes1, colNodes2, colNodes3, colNodes6, colNodes4, colNodes5 });
-            _lvNodes.Font = new Font("Segoe UI", 9F);
-            _lvNodes.FullRowSelect = true;
-            _lvNodes.GridLines = true;
-            _lvNodes.Location = new Point(14, 48);
-            _lvNodes.MultiSelect = false;
-            _lvNodes.Name = "_lvNodes";
-            _lvNodes.Size = new Size(662, 352);
-            _lvNodes.TabIndex = 1;
-            _lvNodes.UseCompatibleStateImageBehavior = false;
-            _lvNodes.View = View.Details;
-            // 
-            // colNodes1
-            // 
-            colNodes1.Text = "Código";
-            colNodes1.Width = 65;
-            // 
-            // colNodes2
-            // 
-            colNodes2.Text = "Nombre";
-            colNodes2.Width = 140;
-            // 
-            // colNodes3
-            // 
-            colNodes3.Text = "Tipo";
-            colNodes3.Width = 125;
-            // 
-            // colNodes6
-            // 
-            colNodes6.Text = "C.P.";
-            colNodes6.Width = 65;
-            // 
-            // colNodes4
-            // 
-            colNodes4.Text = "Salidas";
-            colNodes4.Width = 55;
-            // 
-            // colNodes5
-            // 
-            colNodes5.Text = "Conexiones salientes";
-            colNodes5.Width = 215;
-            // 
-            // gbFleetEditor
-            // 
-            gbFleetEditor.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            gbFleetEditor.BackColor = Color.White;
-            gbFleetEditor.Controls.Add(lblPlate);
-            gbFleetEditor.Controls.Add(_txtPlate);
-            gbFleetEditor.Controls.Add(lblVehicleDescription);
-            gbFleetEditor.Controls.Add(_txtVehicleDescription);
-            gbFleetEditor.Controls.Add(lblVehicleCapacity);
-            gbFleetEditor.Controls.Add(_txtVehicleCapacity);
-            gbFleetEditor.Controls.Add(btnAddVehicle);
-            gbFleetEditor.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbFleetEditor.ForeColor = Color.FromArgb(30, 41, 59);
-            gbFleetEditor.Location = new Point(4, 425);
-            gbFleetEditor.Name = "gbFleetEditor";
-            gbFleetEditor.Size = new Size(410, 204);
-            gbFleetEditor.TabIndex = 2;
-            gbFleetEditor.TabStop = false;
-            gbFleetEditor.Text = "Registrar unidad de transporte";
-            // 
-            // lblPlate
-            // 
-            lblPlate.Font = new Font("Segoe UI", 9F);
-            lblPlate.Location = new Point(14, 32);
-            lblPlate.Name = "lblPlate";
-            lblPlate.Size = new Size(85, 22);
-            lblPlate.TabIndex = 0;
-            lblPlate.Text = "Placa";
-            // 
-            // _txtPlate
-            // 
-            _txtPlate.Font = new Font("Segoe UI", 9F);
-            _txtPlate.Location = new Point(105, 29);
-            _txtPlate.Name = "_txtPlate";
-            _txtPlate.Size = new Size(288, 23);
-            _txtPlate.TabIndex = 1;
-            // 
-            // lblVehicleDescription
-            // 
-            lblVehicleDescription.Font = new Font("Segoe UI", 9F);
-            lblVehicleDescription.Location = new Point(14, 68);
-            lblVehicleDescription.Name = "lblVehicleDescription";
-            lblVehicleDescription.Size = new Size(85, 22);
-            lblVehicleDescription.TabIndex = 2;
-            lblVehicleDescription.Text = "Descripción";
-            // 
-            // _txtVehicleDescription
-            // 
-            _txtVehicleDescription.Font = new Font("Segoe UI", 9F);
-            _txtVehicleDescription.Location = new Point(105, 65);
-            _txtVehicleDescription.Name = "_txtVehicleDescription";
-            _txtVehicleDescription.Size = new Size(288, 23);
-            _txtVehicleDescription.TabIndex = 3;
-            // 
-            // lblVehicleCapacity
-            // 
-            lblVehicleCapacity.Font = new Font("Segoe UI", 9F);
-            lblVehicleCapacity.Location = new Point(14, 104);
-            lblVehicleCapacity.Name = "lblVehicleCapacity";
-            lblVehicleCapacity.Size = new Size(90, 22);
-            lblVehicleCapacity.TabIndex = 4;
-            lblVehicleCapacity.Text = "Capacidad (kg)";
-            // 
-            // _txtVehicleCapacity
-            // 
-            _txtVehicleCapacity.Font = new Font("Segoe UI", 9F);
-            _txtVehicleCapacity.Location = new Point(105, 101);
-            _txtVehicleCapacity.Name = "_txtVehicleCapacity";
-            _txtVehicleCapacity.Size = new Size(110, 23);
-            _txtVehicleCapacity.TabIndex = 5;
-            _txtVehicleCapacity.Text = "500";
-            // 
-            // btnAddVehicle
-            // 
-            btnAddVehicle.BackColor = Color.FromArgb(5, 150, 105);
-            btnAddVehicle.Cursor = Cursors.Hand;
-            btnAddVehicle.FlatAppearance.BorderSize = 0;
-            btnAddVehicle.FlatStyle = FlatStyle.Flat;
-            btnAddVehicle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnAddVehicle.ForeColor = Color.White;
-            btnAddVehicle.Location = new Point(105, 144);
-            btnAddVehicle.Name = "btnAddVehicle";
-            btnAddVehicle.Size = new Size(288, 32);
-            btnAddVehicle.TabIndex = 6;
-            btnAddVehicle.Text = "Agregar vehículo a la flota";
-            btnAddVehicle.UseVisualStyleBackColor = false;
-            btnAddVehicle.Click += btnAddVehicle_Click;
-            // 
-            // gbRoad
-            // 
-            gbRoad.BackColor = Color.White;
-            gbRoad.Controls.Add(lblRoadFrom);
-            gbRoad.Controls.Add(_cmbRoadFrom);
-            gbRoad.Controls.Add(lblRoadTo);
-            gbRoad.Controls.Add(_cmbRoadTo);
-            gbRoad.Controls.Add(lblRoadKm);
-            gbRoad.Controls.Add(_txtRoadKm);
-            gbRoad.Controls.Add(_chkBidirectional);
-            gbRoad.Controls.Add(btnAddRoad);
-            gbRoad.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbRoad.ForeColor = Color.FromArgb(30, 41, 59);
-            gbRoad.Location = new Point(4, 197);
-            gbRoad.Name = "gbRoad";
-            gbRoad.Size = new Size(410, 220);
-            gbRoad.TabIndex = 3;
-            gbRoad.TabStop = false;
-            gbRoad.Text = "Agregar conexión vial";
-            // 
-            // lblRoadFrom
-            // 
-            lblRoadFrom.Font = new Font("Segoe UI", 9F);
-            lblRoadFrom.Location = new Point(14, 30);
-            lblRoadFrom.Name = "lblRoadFrom";
-            lblRoadFrom.Size = new Size(65, 22);
-            lblRoadFrom.TabIndex = 0;
-            lblRoadFrom.Text = "Desde";
-            // 
-            // _cmbRoadFrom
-            // 
-            _cmbRoadFrom.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbRoadFrom.Font = new Font("Segoe UI", 9F);
-            _cmbRoadFrom.Location = new Point(85, 27);
-            _cmbRoadFrom.Name = "_cmbRoadFrom";
-            _cmbRoadFrom.Size = new Size(308, 23);
-            _cmbRoadFrom.TabIndex = 1;
-            // 
-            // lblRoadTo
-            // 
-            lblRoadTo.Font = new Font("Segoe UI", 9F);
-            lblRoadTo.Location = new Point(14, 64);
-            lblRoadTo.Name = "lblRoadTo";
-            lblRoadTo.Size = new Size(65, 22);
-            lblRoadTo.TabIndex = 2;
-            lblRoadTo.Text = "Hasta";
-            // 
-            // _cmbRoadTo
-            // 
-            _cmbRoadTo.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbRoadTo.Font = new Font("Segoe UI", 9F);
-            _cmbRoadTo.Location = new Point(85, 61);
-            _cmbRoadTo.Name = "_cmbRoadTo";
-            _cmbRoadTo.Size = new Size(308, 23);
-            _cmbRoadTo.TabIndex = 3;
-            // 
-            // lblRoadKm
-            // 
-            lblRoadKm.Font = new Font("Segoe UI", 9F);
-            lblRoadKm.Location = new Point(14, 98);
-            lblRoadKm.Name = "lblRoadKm";
-            lblRoadKm.Size = new Size(85, 22);
-            lblRoadKm.TabIndex = 4;
-            lblRoadKm.Text = "Distancia (km)";
-            // 
-            // _txtRoadKm
-            // 
-            _txtRoadKm.Font = new Font("Segoe UI", 9F);
-            _txtRoadKm.Location = new Point(105, 95);
-            _txtRoadKm.Name = "_txtRoadKm";
-            _txtRoadKm.Size = new Size(90, 23);
-            _txtRoadKm.TabIndex = 5;
-            _txtRoadKm.Text = "10";
-            // 
-            // _chkBidirectional
-            // 
-            _chkBidirectional.AutoSize = true;
-            _chkBidirectional.Checked = true;
-            _chkBidirectional.CheckState = CheckState.Checked;
-            _chkBidirectional.Font = new Font("Segoe UI", 9F);
-            _chkBidirectional.Location = new Point(85, 130);
-            _chkBidirectional.Name = "_chkBidirectional";
-            _chkBidirectional.Size = new Size(159, 19);
-            _chkBidirectional.TabIndex = 6;
-            _chkBidirectional.Text = "Camino de doble sentido";
-            // 
-            // btnAddRoad
-            // 
-            btnAddRoad.BackColor = Color.FromArgb(37, 99, 235);
-            btnAddRoad.Cursor = Cursors.Hand;
-            btnAddRoad.FlatAppearance.BorderSize = 0;
-            btnAddRoad.FlatStyle = FlatStyle.Flat;
-            btnAddRoad.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnAddRoad.ForeColor = Color.White;
-            btnAddRoad.Location = new Point(85, 168);
-            btnAddRoad.Name = "btnAddRoad";
-            btnAddRoad.Size = new Size(308, 32);
-            btnAddRoad.TabIndex = 7;
-            btnAddRoad.Text = "Agregar camino";
-            btnAddRoad.UseVisualStyleBackColor = false;
-            btnAddRoad.Click += btnAddRoad_Click;
-            // 
-            // gbNode
-            // 
-            gbNode.BackColor = Color.White;
-            gbNode.Controls.Add(lblNodeName);
-            gbNode.Controls.Add(_txtNodeName);
-            gbNode.Controls.Add(lblNodeType);
-            gbNode.Controls.Add(_cmbNodeType);
-            gbNode.Controls.Add(lblNodeZip);
-            gbNode.Controls.Add(_txtNodeZip);
-            gbNode.Controls.Add(btnAddNode);
-            gbNode.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbNode.ForeColor = Color.FromArgb(30, 41, 59);
-            gbNode.Location = new Point(4, 4);
-            gbNode.Name = "gbNode";
-            gbNode.Size = new Size(410, 185);
-            gbNode.TabIndex = 4;
-            gbNode.TabStop = false;
-            gbNode.Text = "Agregar nodo de cobertura";
-            // 
-            // lblNodeName
-            // 
-            lblNodeName.Font = new Font("Segoe UI", 9F);
-            lblNodeName.Location = new Point(14, 30);
-            lblNodeName.Name = "lblNodeName";
-            lblNodeName.Size = new Size(65, 22);
-            lblNodeName.TabIndex = 0;
-            lblNodeName.Text = "Nombre";
-            // 
-            // _txtNodeName
-            // 
-            _txtNodeName.Font = new Font("Segoe UI", 9F);
-            _txtNodeName.Location = new Point(85, 27);
-            _txtNodeName.Name = "_txtNodeName";
-            _txtNodeName.Size = new Size(308, 23);
-            _txtNodeName.TabIndex = 1;
-            // 
-            // lblNodeType
-            // 
-            lblNodeType.Font = new Font("Segoe UI", 9F);
-            lblNodeType.Location = new Point(14, 64);
-            lblNodeType.Name = "lblNodeType";
-            lblNodeType.Size = new Size(65, 22);
-            lblNodeType.TabIndex = 2;
-            lblNodeType.Text = "Tipo";
-            // 
-            // _cmbNodeType
-            // 
-            _cmbNodeType.DropDownStyle = ComboBoxStyle.DropDownList;
-            _cmbNodeType.Font = new Font("Segoe UI", 9F);
-            _cmbNodeType.Items.AddRange(new object[] { "Almacén central", "Centro de acopio", "Domicilio de entrega" });
-            _cmbNodeType.Location = new Point(85, 61);
-            _cmbNodeType.Name = "_cmbNodeType";
-            _cmbNodeType.Size = new Size(308, 23);
-            _cmbNodeType.TabIndex = 3;
-            // 
-            // lblNodeZip
-            // 
-            lblNodeZip.Font = new Font("Segoe UI", 9F);
-            lblNodeZip.Location = new Point(14, 98);
-            lblNodeZip.Name = "lblNodeZip";
-            lblNodeZip.Size = new Size(65, 22);
-            lblNodeZip.TabIndex = 4;
-            lblNodeZip.Text = "C.P.";
-            // 
-            // _txtNodeZip
-            // 
-            _txtNodeZip.Font = new Font("Segoe UI", 9F);
-            _txtNodeZip.Location = new Point(85, 95);
-            _txtNodeZip.Name = "_txtNodeZip";
-            _txtNodeZip.Size = new Size(120, 23);
-            _txtNodeZip.TabIndex = 5;
-            // 
-            // btnAddNode
-            // 
-            btnAddNode.BackColor = Color.FromArgb(37, 99, 235);
-            btnAddNode.Cursor = Cursors.Hand;
-            btnAddNode.FlatAppearance.BorderSize = 0;
-            btnAddNode.FlatStyle = FlatStyle.Flat;
-            btnAddNode.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnAddNode.ForeColor = Color.White;
-            btnAddNode.Location = new Point(85, 134);
-            btnAddNode.Name = "btnAddNode";
-            btnAddNode.Size = new Size(308, 32);
-            btnAddNode.TabIndex = 6;
-            btnAddNode.Text = "Agregar nodo";
-            btnAddNode.UseVisualStyleBackColor = false;
-            btnAddNode.Click += btnAddNode_Click;
-            // 
-            // tabSorting
-            // 
-            tabSorting.BackColor = Color.FromArgb(241, 245, 249);
-            tabSorting.Controls.Add(subTabsAnalytics);
-            tabSorting.Location = new Point(4, 5);
-            tabSorting.Name = "tabSorting";
-            tabSorting.Size = new Size(1124, 677);
-            tabSorting.TabIndex = 5;
-            tabSorting.Text = "Análisis de Rendimiento";
-            // 
-            // subTabsAnalytics
-            // 
-            subTabsAnalytics.Controls.Add(subTabSearchBench);
-            subTabsAnalytics.Controls.Add(subTabSortBench);
-            subTabsAnalytics.Dock = DockStyle.Fill;
-            subTabsAnalytics.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            subTabsAnalytics.Location = new Point(0, 0);
-            subTabsAnalytics.Name = "subTabsAnalytics";
-            subTabsAnalytics.SelectedIndex = 0;
-            subTabsAnalytics.Size = new Size(1124, 677);
-            subTabsAnalytics.TabIndex = 0;
-            // 
-            // subTabSearchBench
-            // 
-            subTabSearchBench.BackColor = Color.FromArgb(241, 245, 249);
-            subTabSearchBench.Controls.Add(gbBench);
-            subTabSearchBench.Location = new Point(4, 26);
-            subTabSearchBench.Name = "subTabSearchBench";
-            subTabSearchBench.Padding = new Padding(6);
-            subTabSearchBench.Size = new Size(1116, 647);
-            subTabSearchBench.TabIndex = 0;
-            subTabSearchBench.Text = "Rendimiento de Búsqueda (Secuencial vs ABB vs Hash)";
-            // 
-            // gbBench
-            // 
-            gbBench.BackColor = Color.White;
-            gbBench.Controls.Add(lblSearches);
-            gbBench.Controls.Add(_txtSearches);
-            gbBench.Controls.Add(_btnBenchmark);
-            gbBench.Controls.Add(_lblBenchmark);
-            gbBench.Controls.Add(_lvBenchmark);
-            gbBench.Controls.Add(_chart);
-            gbBench.Dock = DockStyle.Fill;
-            gbBench.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbBench.ForeColor = Color.FromArgb(30, 41, 59);
-            gbBench.Location = new Point(6, 6);
-            gbBench.Name = "gbBench";
-            gbBench.Size = new Size(1104, 635);
-            gbBench.TabIndex = 0;
-            gbBench.TabStop = false;
-            gbBench.Text = "Benchmark de búsqueda por número de guía";
-            // 
-            // lblSearches
-            // 
-            lblSearches.Font = new Font("Segoe UI", 9F);
-            lblSearches.Location = new Point(14, 32);
-            lblSearches.Name = "lblSearches";
-            lblSearches.Size = new Size(145, 22);
-            lblSearches.TabIndex = 0;
-            lblSearches.Text = "Búsquedas por tamaño:";
-            // 
-            // _txtSearches
-            // 
-            _txtSearches.Font = new Font("Segoe UI", 9F);
-            _txtSearches.Location = new Point(165, 29);
-            _txtSearches.Name = "_txtSearches";
-            _txtSearches.Size = new Size(80, 23);
-            _txtSearches.TabIndex = 1;
-            _txtSearches.Text = "2000";
-            // 
-            // _btnBenchmark
-            // 
-            _btnBenchmark.BackColor = Color.FromArgb(37, 99, 235);
-            _btnBenchmark.Cursor = Cursors.Hand;
-            _btnBenchmark.FlatAppearance.BorderSize = 0;
-            _btnBenchmark.FlatStyle = FlatStyle.Flat;
-            _btnBenchmark.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            _btnBenchmark.ForeColor = Color.White;
-            _btnBenchmark.Location = new Point(255, 27);
-            _btnBenchmark.Name = "_btnBenchmark";
-            _btnBenchmark.Size = new Size(295, 28);
-            _btnBenchmark.TabIndex = 2;
-            _btnBenchmark.Text = "Ejecutar prueba (10,000 / 50,000 / 100,000)";
-            _btnBenchmark.UseVisualStyleBackColor = false;
-            _btnBenchmark.Click += _btnBenchmark_Click;
-            // 
-            // _lblBenchmark
-            // 
-            _lblBenchmark.Font = new Font("Segoe UI", 8.5F);
-            _lblBenchmark.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblBenchmark.Location = new Point(14, 62);
-            _lblBenchmark.Name = "_lblBenchmark";
-            _lblBenchmark.Size = new Size(1080, 20);
-            _lblBenchmark.TabIndex = 3;
-            _lblBenchmark.Text = "Compara tiempo promedio (µs) y comparaciones de clave en estructuras de búsqueda.";
-            // 
-            // _lvBenchmark
-            // 
-            _lvBenchmark.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            _lvBenchmark.BorderStyle = BorderStyle.FixedSingle;
-            _lvBenchmark.Columns.AddRange(new ColumnHeader[] { colBenchmark1, colBenchmark2, colBenchmark3, colBenchmark4, colBenchmark5, colBenchmark6, colBenchmark7, colBenchmark8, colBenchmark9, colBenchmark10, colBenchmark11 });
-            _lvBenchmark.Font = new Font("Segoe UI", 9F);
-            _lvBenchmark.FullRowSelect = true;
-            _lvBenchmark.GridLines = true;
-            _lvBenchmark.Location = new Point(14, 90);
-            _lvBenchmark.MultiSelect = false;
-            _lvBenchmark.Name = "_lvBenchmark";
-            _lvBenchmark.Size = new Size(610, 577);
-            _lvBenchmark.TabIndex = 4;
-            _lvBenchmark.UseCompatibleStateImageBehavior = false;
-            _lvBenchmark.View = View.Details;
-            // 
-            // colBenchmark1
-            // 
-            colBenchmark1.Text = "n";
-            colBenchmark1.Width = 65;
-            // 
-            // colBenchmark2
-            // 
-            colBenchmark2.Text = "Sec (µs)";
-            colBenchmark2.Width = 62;
-            // 
-            // colBenchmark3
-            // 
-            colBenchmark3.Text = "ABB (µs)";
-            colBenchmark3.Width = 62;
-            // 
-            // colBenchmark4
-            // 
-            colBenchmark4.Text = "Hash (µs)";
-            colBenchmark4.Width = 62;
-            // 
-            // colBenchmark5
-            // 
-            colBenchmark5.Text = "Sec comp";
-            colBenchmark5.Width = 65;
-            // 
-            // colBenchmark6
-            // 
-            colBenchmark6.Text = "ABB comp";
-            colBenchmark6.Width = 62;
-            // 
-            // colBenchmark7
-            // 
-            colBenchmark7.Text = "Hash comp";
-            colBenchmark7.Width = 62;
-            // 
-            // colBenchmark8
-            // 
-            colBenchmark8.Text = "Ins ABB";
-            colBenchmark8.Width = 55;
-            // 
-            // colBenchmark9
-            // 
-            colBenchmark9.Text = "Ins Hash";
-            colBenchmark9.Width = 55;
-            // 
-            // colBenchmark10
-            // 
-            colBenchmark10.Text = "Alt ABB";
-            colBenchmark10.Width = 50;
-            // 
-            // colBenchmark11
-            // 
-            colBenchmark11.Text = "Carga";
-            colBenchmark11.Width = 48;
-            // 
-            // _chart
-            // 
-            _chart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _chart.BackColor = Color.White;
-            _chart.BorderStyle = BorderStyle.FixedSingle;
-            _chart.Location = new Point(634, 90);
-            _chart.Name = "_chart";
-            _chart.Size = new Size(924, 577);
-            _chart.TabIndex = 5;
-            // 
-            // subTabSortBench
-            // 
-            subTabSortBench.BackColor = Color.FromArgb(241, 245, 249);
-            subTabSortBench.Controls.Add(gbSortBench);
-            subTabSortBench.Location = new Point(4, 26);
-            subTabSortBench.Name = "subTabSortBench";
-            subTabSortBench.Padding = new Padding(6);
-            subTabSortBench.Size = new Size(1124, 656);
-            subTabSortBench.TabIndex = 1;
-            subTabSortBench.Text = "Rendimiento de Ordenamiento (QuickSort vs MergeSort vs InsertionSort)";
-            // 
-            // gbSortBench
-            // 
-            gbSortBench.BackColor = Color.White;
-            gbSortBench.Controls.Add(lblSortReps);
-            gbSortBench.Controls.Add(_txtSortReps);
-            gbSortBench.Controls.Add(_chkSortQuadratic);
-            gbSortBench.Controls.Add(btnSortBenchmark);
-            gbSortBench.Controls.Add(btnSortExport);
-            gbSortBench.Controls.Add(_lblSortBenchmark);
-            gbSortBench.Controls.Add(_lvSortBench);
-            gbSortBench.Controls.Add(_sortChart);
-            gbSortBench.Dock = DockStyle.Fill;
-            gbSortBench.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            gbSortBench.ForeColor = Color.FromArgb(30, 41, 59);
-            gbSortBench.Location = new Point(6, 6);
-            gbSortBench.Name = "gbSortBench";
-            gbSortBench.Size = new Size(1112, 644);
-            gbSortBench.TabIndex = 0;
-            gbSortBench.TabStop = false;
-            gbSortBench.Text = "Benchmark de ordenamiento (usa el criterio elegido en Inventario y Catálogo)";
-            // 
-            // lblSortReps
-            // 
-            lblSortReps.Font = new Font("Segoe UI", 9F);
-            lblSortReps.Location = new Point(14, 32);
-            lblSortReps.Name = "lblSortReps";
-            lblSortReps.Size = new Size(85, 22);
-            lblSortReps.TabIndex = 0;
-            lblSortReps.Text = "Repeticiones:";
-            // 
-            // _txtSortReps
-            // 
-            _txtSortReps.Font = new Font("Segoe UI", 9F);
-            _txtSortReps.Location = new Point(102, 29);
-            _txtSortReps.Name = "_txtSortReps";
-            _txtSortReps.Size = new Size(52, 23);
-            _txtSortReps.TabIndex = 1;
-            _txtSortReps.Text = "5";
-            // 
-            // _chkSortQuadratic
-            // 
-            _chkSortQuadratic.AutoSize = true;
-            _chkSortQuadratic.Font = new Font("Segoe UI", 9F);
-            _chkSortQuadratic.Location = new Point(168, 31);
-            _chkSortQuadratic.Name = "_chkSortQuadratic";
-            _chkSortQuadratic.Size = new Size(198, 19);
-            _chkSortQuadratic.TabIndex = 2;
-            _chkSortQuadratic.Text = "Incluir InsertionSort O(n²) (lento)";
-            // 
-            // btnSortBenchmark
-            // 
-            btnSortBenchmark.BackColor = Color.FromArgb(37, 99, 235);
-            btnSortBenchmark.Cursor = Cursors.Hand;
-            btnSortBenchmark.FlatAppearance.BorderSize = 0;
-            btnSortBenchmark.FlatStyle = FlatStyle.Flat;
-            btnSortBenchmark.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnSortBenchmark.ForeColor = Color.White;
-            btnSortBenchmark.Location = new Point(390, 27);
-            btnSortBenchmark.Name = "btnSortBenchmark";
-            btnSortBenchmark.Size = new Size(295, 28);
-            btnSortBenchmark.TabIndex = 3;
-            btnSortBenchmark.Text = "Ejecutar prueba (10,000 / 50,000 / 100,000)";
-            btnSortBenchmark.UseVisualStyleBackColor = false;
-            btnSortBenchmark.Click += btnSortBenchmark_Click;
-            // 
-            // btnSortExport
-            // 
-            btnSortExport.BackColor = Color.FromArgb(241, 245, 249);
-            btnSortExport.Cursor = Cursors.Hand;
-            btnSortExport.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
-            btnSortExport.FlatStyle = FlatStyle.Flat;
-            btnSortExport.Font = new Font("Segoe UI", 9F);
-            btnSortExport.ForeColor = Color.FromArgb(30, 41, 59);
-            btnSortExport.Location = new Point(695, 27);
-            btnSortExport.Name = "btnSortExport";
-            btnSortExport.Size = new Size(120, 28);
-            btnSortExport.TabIndex = 4;
-            btnSortExport.Text = "Exportar CSV";
-            btnSortExport.UseVisualStyleBackColor = false;
-            btnSortExport.Click += btnSortExport_Click;
-            // 
-            // _lblSortBenchmark
-            // 
-            _lblSortBenchmark.Font = new Font("Segoe UI", 8.5F);
-            _lblSortBenchmark.ForeColor = Color.FromArgb(100, 116, 139);
-            _lblSortBenchmark.Location = new Point(14, 62);
-            _lblSortBenchmark.Name = "_lblSortBenchmark";
-            _lblSortBenchmark.Size = new Size(1080, 20);
-            _lblSortBenchmark.TabIndex = 5;
-            _lblSortBenchmark.Text = "Compara tiempo de ejecución (ms), comparaciones y profundidad de pila.";
-            // 
-            // _lvSortBench
-            // 
-            _lvSortBench.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            _lvSortBench.BorderStyle = BorderStyle.FixedSingle;
-            _lvSortBench.Columns.AddRange(new ColumnHeader[] { colSortBench1, colSortBench2, colSortBench3, colSortBench4, colSortBench5, colSortBench6, colSortBench7, colSortBench8 });
-            _lvSortBench.Font = new Font("Segoe UI", 9F);
-            _lvSortBench.FullRowSelect = true;
-            _lvSortBench.GridLines = true;
-            _lvSortBench.Location = new Point(14, 90);
-            _lvSortBench.MultiSelect = false;
-            _lvSortBench.Name = "_lvSortBench";
-            _lvSortBench.Size = new Size(610, 538);
-            _lvSortBench.TabIndex = 6;
-            _lvSortBench.UseCompatibleStateImageBehavior = false;
-            _lvSortBench.View = View.Details;
-            // 
-            // colSortBench1
-            // 
-            colSortBench1.Text = "n";
-            colSortBench1.Width = 72;
-            // 
-            // colSortBench2
-            // 
-            colSortBench2.Text = "Quick (ms)";
-            colSortBench2.Width = 75;
-            // 
-            // colSortBench3
-            // 
-            colSortBench3.Text = "Merge (ms)";
-            colSortBench3.Width = 75;
-            // 
-            // colSortBench4
-            // 
-            colSortBench4.Text = "Insert. (ms)";
-            colSortBench4.Width = 75;
-            // 
-            // colSortBench5
-            // 
-            colSortBench5.Text = "Quick comp";
-            colSortBench5.Width = 82;
-            // 
-            // colSortBench6
-            // 
-            colSortBench6.Text = "Merge comp";
-            colSortBench6.Width = 82;
-            // 
-            // colSortBench7
-            // 
-            colSortBench7.Text = "Insert. comp";
-            colSortBench7.Width = 82;
-            // 
-            // colSortBench8
-            // 
-            colSortBench8.Text = "Prof. pila";
-            colSortBench8.Width = 65;
-            // 
-            // _sortChart
-            // 
-            _sortChart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            _sortChart.BackColor = Color.White;
-            _sortChart.BorderStyle = BorderStyle.FixedSingle;
-            _sortChart.Location = new Point(634, 90);
-            _sortChart.Name = "_sortChart";
-            _sortChart.Size = new Size(464, 538);
-            _sortChart.TabIndex = 7;
-            // 
+            //
+            this.pnlHeader.BackColor = System.Drawing.Color.White;
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(224, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(1156, 72);
+            this.pnlHeader.TabIndex = 1;
+            this.pnlHeader.Controls.Add(this.pnlKpiCatalog);
+            this.pnlHeader.Controls.Add(this.pnlKpiFleet);
+            this.pnlHeader.Controls.Add(this.pnlKpiQueue);
+            this.pnlHeader.Controls.Add(this.pnlKpiBuffer);
+            this.pnlHeader.Controls.Add(this._lblViewSubtitle);
+            this.pnlHeader.Controls.Add(this._lblViewTitle);
+
+            this._lblViewTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
+            this._lblViewTitle.ForeColor = System.Drawing.Color.FromArgb(15, 23, 42);
+            this._lblViewTitle.Location = new System.Drawing.Point(20, 11);
+            this._lblViewTitle.Name = "_lblViewTitle";
+            this._lblViewTitle.Size = new System.Drawing.Size(520, 28);
+            this._lblViewTitle.Text = "Recepción y Pedidos";
+
+            this._lblViewSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lblViewSubtitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblViewSubtitle.Location = new System.Drawing.Point(21, 41);
+            this._lblViewSubtitle.Name = "_lblViewSubtitle";
+            this._lblViewSubtitle.Size = new System.Drawing.Size(560, 20);
+            this._lblViewSubtitle.Text = "Registro de clientes, armado de pedidos y control del buffer de entrada al almacén";
+
+            
+
+            this.pnlKpiBuffer.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlKpiBuffer.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.pnlKpiBuffer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlKpiBuffer.Location = new System.Drawing.Point(620, 12);
+            this.pnlKpiBuffer.Size = new System.Drawing.Size(124, 48);
+            this.pnlKpiBuffer.Controls.Add(this.lblKpiBufferTitle);
+            this.pnlKpiBuffer.Controls.Add(this._lblKpiBufferValue);
+            this.lblKpiBufferTitle.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblKpiBufferTitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblKpiBufferTitle.Location = new System.Drawing.Point(8, 5);
+            this.lblKpiBufferTitle.Size = new System.Drawing.Size(108, 15);
+            this.lblKpiBufferTitle.Text = "RECEPCIÓN";
+            this._lblKpiBufferValue.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this._lblKpiBufferValue.ForeColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this._lblKpiBufferValue.Location = new System.Drawing.Point(8, 22);
+            this._lblKpiBufferValue.Size = new System.Drawing.Size(108, 20);
+            this._lblKpiBufferValue.Text = "0";
+            this.pnlKpiQueue.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlKpiQueue.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.pnlKpiQueue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlKpiQueue.Location = new System.Drawing.Point(752, 12);
+            this.pnlKpiQueue.Size = new System.Drawing.Size(124, 48);
+            this.pnlKpiQueue.Controls.Add(this.lblKpiQueueTitle);
+            this.pnlKpiQueue.Controls.Add(this._lblKpiQueueValue);
+            this.lblKpiQueueTitle.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblKpiQueueTitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblKpiQueueTitle.Location = new System.Drawing.Point(8, 5);
+            this.lblKpiQueueTitle.Size = new System.Drawing.Size(108, 15);
+            this.lblKpiQueueTitle.Text = "EN COLA";
+            this._lblKpiQueueValue.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this._lblKpiQueueValue.ForeColor = System.Drawing.Color.FromArgb(217, 119, 6);
+            this._lblKpiQueueValue.Location = new System.Drawing.Point(8, 22);
+            this._lblKpiQueueValue.Size = new System.Drawing.Size(108, 20);
+            this._lblKpiQueueValue.Text = "0";
+            this.pnlKpiFleet.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlKpiFleet.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.pnlKpiFleet.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlKpiFleet.Location = new System.Drawing.Point(884, 12);
+            this.pnlKpiFleet.Size = new System.Drawing.Size(124, 48);
+            this.pnlKpiFleet.Controls.Add(this.lblKpiFleetTitle);
+            this.pnlKpiFleet.Controls.Add(this._lblKpiFleetValue);
+            this.lblKpiFleetTitle.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblKpiFleetTitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblKpiFleetTitle.Location = new System.Drawing.Point(8, 5);
+            this.lblKpiFleetTitle.Size = new System.Drawing.Size(108, 15);
+            this.lblKpiFleetTitle.Text = "FLOTA ACTIVA";
+            this._lblKpiFleetValue.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this._lblKpiFleetValue.ForeColor = System.Drawing.Color.FromArgb(5, 150, 105);
+            this._lblKpiFleetValue.Location = new System.Drawing.Point(8, 22);
+            this._lblKpiFleetValue.Size = new System.Drawing.Size(108, 20);
+            this._lblKpiFleetValue.Text = "0";
+            this.pnlKpiCatalog.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.pnlKpiCatalog.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this.pnlKpiCatalog.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlKpiCatalog.Location = new System.Drawing.Point(1016, 12);
+            this.pnlKpiCatalog.Size = new System.Drawing.Size(124, 48);
+            this.pnlKpiCatalog.Controls.Add(this.lblKpiCatalogTitle);
+            this.pnlKpiCatalog.Controls.Add(this._lblKpiCatalogValue);
+            this.lblKpiCatalogTitle.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
+            this.lblKpiCatalogTitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblKpiCatalogTitle.Location = new System.Drawing.Point(8, 5);
+            this.lblKpiCatalogTitle.Size = new System.Drawing.Size(108, 15);
+            this.lblKpiCatalogTitle.Text = "INVENTARIO";
+            this._lblKpiCatalogValue.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
+            this._lblKpiCatalogValue.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this._lblKpiCatalogValue.Location = new System.Drawing.Point(8, 22);
+            this._lblKpiCatalogValue.Size = new System.Drawing.Size(108, 20);
+            this._lblKpiCatalogValue.Text = "0";
+
+            //
+            // pnlMainHost & tabs
+            //
+            this.pnlMainHost.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.pnlMainHost.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlMainHost.Location = new System.Drawing.Point(224, 72);
+            this.pnlMainHost.Name = "pnlMainHost";
+            this.pnlMainHost.Padding = new System.Windows.Forms.Padding(12, 10, 12, 8);
+            this.pnlMainHost.Size = new System.Drawing.Size(1156, 704);
+            this.pnlMainHost.TabIndex = 2;
+            this.pnlMainHost.Controls.Add(this.tabs);
+
+            this.tabs.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
+            this.tabs.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabs.ItemSize = new System.Drawing.Size(0, 1);
+            this.tabs.Location = new System.Drawing.Point(12, 10);
+            this.tabs.Name = "tabs";
+            this.tabs.SelectedIndex = 0;
+            this.tabs.Size = new System.Drawing.Size(1132, 686);
+            this.tabs.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.tabs.TabIndex = 0;
+            this.tabs.Controls.Add(this.tabReception);
+            this.tabs.Controls.Add(this.tabDispatch);
+            this.tabs.Controls.Add(this.tabRoutes);
+            this.tabs.Controls.Add(this.tabCatalog);
+            this.tabs.Controls.Add(this.tabNetwork);
+            this.tabs.Controls.Add(this.tabSorting);
+
+            
+
+            
+
+            
+
+            
+
+            // =====================================================================
+            // TAB 0: RECEPCION Y PEDIDOS
+            // =====================================================================
+            this.tabReception.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.tabReception.Name = "tabReception";
+            this.tabReception.Text = "Recepción y Pedidos";
+            this.tabReception.Controls.Add(this.gbBuffer);
+            this.tabReception.Controls.Add(this.gbOrder);
+            this.tabReception.Controls.Add(this.gbCustomers);
+            this.tabReception.Controls.Add(this.gbCustomer);
+
+            this.gbCustomer.BackColor = System.Drawing.Color.White;
+            this.gbCustomer.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbCustomer.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbCustomer.Location = new System.Drawing.Point(4, 4);
+            this.gbCustomer.Name = "gbCustomer";
+            this.gbCustomer.Size = new System.Drawing.Size(415, 218);
+            this.gbCustomer.Text = "Registro de cliente";
+            this.gbCustomer.Controls.Add(this.lblCustomerName);
+            this.gbCustomer.Controls.Add(this._txtCustomerName);
+            this.gbCustomer.Controls.Add(this.lblCustomerPhone);
+            this.gbCustomer.Controls.Add(this._txtCustomerPhone);
+            this.gbCustomer.Controls.Add(this.lblCustomerAddress);
+            this.gbCustomer.Controls.Add(this._txtCustomerAddress);
+            this.gbCustomer.Controls.Add(this.lblCustomerZip);
+            this.gbCustomer.Controls.Add(this._cmbCustomerZip);
+            this.gbCustomer.Controls.Add(this.btnRegisterCustomer);
+
+            this.lblCustomerName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCustomerName.Location = new System.Drawing.Point(14, 30);
+            this.lblCustomerName.Size = new System.Drawing.Size(85, 22);
+            this.lblCustomerName.Text = "Nombre";
+            this._txtCustomerName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtCustomerName.Location = new System.Drawing.Point(105, 27);
+            this._txtCustomerName.Size = new System.Drawing.Size(292, 23);
+
+            this.lblCustomerPhone.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCustomerPhone.Location = new System.Drawing.Point(14, 63);
+            this.lblCustomerPhone.Size = new System.Drawing.Size(85, 22);
+            this.lblCustomerPhone.Text = "Teléfono";
+            this._txtCustomerPhone.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtCustomerPhone.Location = new System.Drawing.Point(105, 60);
+            this._txtCustomerPhone.Size = new System.Drawing.Size(292, 23);
+
+            this.lblCustomerAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCustomerAddress.Location = new System.Drawing.Point(14, 96);
+            this.lblCustomerAddress.Size = new System.Drawing.Size(85, 22);
+            this.lblCustomerAddress.Text = "Dirección";
+            this._txtCustomerAddress.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtCustomerAddress.Location = new System.Drawing.Point(105, 93);
+            this._txtCustomerAddress.Size = new System.Drawing.Size(292, 23);
+
+            this.lblCustomerZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCustomerZip.Location = new System.Drawing.Point(14, 129);
+            this.lblCustomerZip.Size = new System.Drawing.Size(85, 22);
+            this.lblCustomerZip.Text = "Zona (C.P.)";
+            this._cmbCustomerZip.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbCustomerZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbCustomerZip.Location = new System.Drawing.Point(105, 126);
+            this._cmbCustomerZip.Size = new System.Drawing.Size(292, 23);
+
+            this.btnRegisterCustomer.Location = new System.Drawing.Point(105, 166);
+            this.btnRegisterCustomer.Size = new System.Drawing.Size(292, 32);
+            this.btnRegisterCustomer.Text = "Registrar cliente";
+            this.btnRegisterCustomer.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnRegisterCustomer.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRegisterCustomer.FlatAppearance.BorderSize = 0;
+            this.btnRegisterCustomer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRegisterCustomer.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnRegisterCustomer.ForeColor = System.Drawing.Color.White;
+            this.btnRegisterCustomer.UseVisualStyleBackColor = false;
+            this.btnRegisterCustomer.Click += new System.EventHandler(this.btnRegisterCustomer_Click);
+
+            this.gbCustomers.BackColor = System.Drawing.Color.White;
+            this.gbCustomers.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbCustomers.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbCustomers.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.gbCustomers.Location = new System.Drawing.Point(4, 230);
+            this.gbCustomers.Name = "gbCustomers";
+            this.gbCustomers.Size = new System.Drawing.Size(415, 448);
+            this.gbCustomers.Text = "Directorio de clientes registrados";
+            this.gbCustomers.Controls.Add(this._lvCustomers);
+
+            this._lvCustomers.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvCustomers.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvCustomers.FullRowSelect = true;
+            this._lvCustomers.GridLines = true;
+            this._lvCustomers.HideSelection = false;
+            this._lvCustomers.MultiSelect = false;
+            this._lvCustomers.UseCompatibleStateImageBehavior = false;
+            this._lvCustomers.View = System.Windows.Forms.View.Details;
+            this._lvCustomers.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvCustomers.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colCustomers1, this.colCustomers2, this.colCustomers3, this.colCustomers4, this.colCustomers5 });
+            this._lvCustomers.Location = new System.Drawing.Point(12, 26);
+            this._lvCustomers.Size = new System.Drawing.Size(391, 410);
+            this.colCustomers1.Text = "Id";
+            this.colCustomers1.Width = 58;
+            this.colCustomers2.Text = "Nombre";
+            this.colCustomers2.Width = 115;
+            this.colCustomers3.Text = "Teléfono";
+            this.colCustomers3.Width = 88;
+            this.colCustomers4.Text = "Dirección";
+            this.colCustomers4.Width = 120;
+            this.colCustomers5.Text = "C.P.";
+            this.colCustomers5.Width = 60;
+
+            this.gbOrder.BackColor = System.Drawing.Color.White;
+            this.gbOrder.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbOrder.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbOrder.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbOrder.Location = new System.Drawing.Point(429, 4);
+            this.gbOrder.Name = "gbOrder";
+            this.gbOrder.Size = new System.Drawing.Size(695, 315);
+            this.gbOrder.Text = "Nuevo pedido y armado de paquetes";
+            this.gbOrder.Controls.Add(this.lblOrderCustomer);
+            this.gbOrder.Controls.Add(this._cmbOrderCustomer);
+            this.gbOrder.Controls.Add(this.lblWeight);
+            this.gbOrder.Controls.Add(this._txtWeight);
+            this.gbOrder.Controls.Add(this.lblLength);
+            this.gbOrder.Controls.Add(this._txtLength);
+            this.gbOrder.Controls.Add(this.lblWidth);
+            this.gbOrder.Controls.Add(this._txtWidth);
+            this.gbOrder.Controls.Add(this.lblHeight);
+            this.gbOrder.Controls.Add(this._txtHeight);
+            this.gbOrder.Controls.Add(this.lblZip);
+            this.gbOrder.Controls.Add(this._txtZip);
+            this.gbOrder.Controls.Add(this.lblService);
+            this.gbOrder.Controls.Add(this._cmbService);
+            this.gbOrder.Controls.Add(this.btnAddPackage);
+            this.gbOrder.Controls.Add(this._lvDraft);
+            this.gbOrder.Controls.Add(this.btnRemovePackage);
+            this.gbOrder.Controls.Add(this.btnCreateOrder);
+            this.gbOrder.Controls.Add(this._chkAutoRelease);
+
+            this.lblOrderCustomer.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblOrderCustomer.Location = new System.Drawing.Point(14, 30);
+            this.lblOrderCustomer.Size = new System.Drawing.Size(55, 22);
+            this.lblOrderCustomer.Text = "Cliente";
+            this._cmbOrderCustomer.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbOrderCustomer.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbOrderCustomer.Location = new System.Drawing.Point(72, 27);
+            this._cmbOrderCustomer.Size = new System.Drawing.Size(270, 23);
+            this._cmbOrderCustomer.SelectedIndexChanged += new System.EventHandler(this._cmbOrderCustomer_SelectedIndexChanged);
+
+            this._chkAutoRelease.AutoSize = true;
+            this._chkAutoRelease.Checked = true;
+            this._chkAutoRelease.CheckState = System.Windows.Forms.CheckState.Checked;
+            this._chkAutoRelease.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._chkAutoRelease.Location = new System.Drawing.Point(362, 29);
+            this._chkAutoRelease.Text = "Liberar automáticamente a cola de despacho";
+
+            this.lblWeight.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblWeight.Location = new System.Drawing.Point(14, 65);
+            this.lblWeight.Size = new System.Drawing.Size(62, 22);
+            this.lblWeight.Text = "Peso (kg)";
+            this._txtWeight.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtWeight.Location = new System.Drawing.Point(78, 62);
+            this._txtWeight.Size = new System.Drawing.Size(48, 23);
+            this._txtWeight.Text = "5";
+
+            this.lblLength.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblLength.Location = new System.Drawing.Point(134, 65);
+            this.lblLength.Size = new System.Drawing.Size(16, 22);
+            this.lblLength.Text = "L";
+            this._txtLength.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtLength.Location = new System.Drawing.Point(152, 62);
+            this._txtLength.Size = new System.Drawing.Size(40, 23);
+            this._txtLength.Text = "30";
+
+            this.lblWidth.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblWidth.Location = new System.Drawing.Point(198, 65);
+            this.lblWidth.Size = new System.Drawing.Size(22, 22);
+            this.lblWidth.Text = "An";
+            this._txtWidth.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtWidth.Location = new System.Drawing.Point(222, 62);
+            this._txtWidth.Size = new System.Drawing.Size(40, 23);
+            this._txtWidth.Text = "20";
+
+            this.lblHeight.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblHeight.Location = new System.Drawing.Point(268, 65);
+            this.lblHeight.Size = new System.Drawing.Size(18, 22);
+            this.lblHeight.Text = "Al";
+            this._txtHeight.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtHeight.Location = new System.Drawing.Point(288, 62);
+            this._txtHeight.Size = new System.Drawing.Size(40, 23);
+            this._txtHeight.Text = "15";
+
+            this.lblZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblZip.Location = new System.Drawing.Point(336, 65);
+            this.lblZip.Size = new System.Drawing.Size(30, 22);
+            this.lblZip.Text = "C.P.";
+            this._txtZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtZip.Location = new System.Drawing.Point(368, 62);
+            this._txtZip.Size = new System.Drawing.Size(60, 23);
+            this._txtZip.Text = "25000";
+
+            this.lblService.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblService.Location = new System.Drawing.Point(436, 65);
+            this.lblService.Size = new System.Drawing.Size(52, 22);
+            this.lblService.Text = "Servicio";
+            this._cmbService.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbService.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbService.Items.AddRange(new object[] { "Estándar", "Express" });
+            this._cmbService.Location = new System.Drawing.Point(490, 62);
+            this._cmbService.SelectedIndex = 0;
+            this._cmbService.Size = new System.Drawing.Size(86, 23);
+
+            this.btnAddPackage.Location = new System.Drawing.Point(584, 60);
+            this.btnAddPackage.Size = new System.Drawing.Size(98, 28);
+            this.btnAddPackage.Text = "+ Paquete";
+            this.btnAddPackage.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnAddPackage.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddPackage.FlatAppearance.BorderSize = 0;
+            this.btnAddPackage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddPackage.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddPackage.ForeColor = System.Drawing.Color.White;
+            this.btnAddPackage.UseVisualStyleBackColor = false;
+            this.btnAddPackage.Click += new System.EventHandler(this.btnAddPackage_Click);
+
+            this._lvDraft.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvDraft.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvDraft.FullRowSelect = true;
+            this._lvDraft.GridLines = true;
+            this._lvDraft.HideSelection = false;
+            this._lvDraft.MultiSelect = false;
+            this._lvDraft.UseCompatibleStateImageBehavior = false;
+            this._lvDraft.View = System.Windows.Forms.View.Details;
+            this._lvDraft.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvDraft.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colDraft1, this.colDraft2, this.colDraft3, this.colDraft4, this.colDraft5 });
+            this._lvDraft.Location = new System.Drawing.Point(14, 96);
+            this._lvDraft.Size = new System.Drawing.Size(668, 166);
+            this.colDraft1.Text = "Peso (kg)";
+            this.colDraft1.Width = 75;
+            this.colDraft2.Text = "Dimensiones (cm)";
+            this.colDraft2.Width = 135;
+            this.colDraft3.Text = "Vol. (m³)";
+            this.colDraft3.Width = 85;
+            this.colDraft4.Text = "C.P.";
+            this.colDraft4.Width = 195;
+            this.colDraft5.Text = "Servicio";
+            this.colDraft5.Width = 95;
+
+            this.btnRemovePackage.Location = new System.Drawing.Point(14, 270);
+            this.btnRemovePackage.Size = new System.Drawing.Size(155, 32);
+            this.btnRemovePackage.Text = "Quitar seleccionado";
+            this.btnRemovePackage.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnRemovePackage.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRemovePackage.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnRemovePackage.FlatAppearance.BorderSize = 1;
+            this.btnRemovePackage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRemovePackage.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnRemovePackage.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnRemovePackage.UseVisualStyleBackColor = false;
+            this.btnRemovePackage.Click += new System.EventHandler(this.btnRemovePackage_Click);
+
+            this.btnCreateOrder.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnCreateOrder.Location = new System.Drawing.Point(512, 270);
+            this.btnCreateOrder.Size = new System.Drawing.Size(170, 32);
+            this.btnCreateOrder.Text = "Confirmar y crear pedido";
+            this.btnCreateOrder.BackColor = System.Drawing.Color.FromArgb(5, 150, 105);
+            this.btnCreateOrder.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCreateOrder.FlatAppearance.BorderSize = 0;
+            this.btnCreateOrder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCreateOrder.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCreateOrder.ForeColor = System.Drawing.Color.White;
+            this.btnCreateOrder.UseVisualStyleBackColor = false;
+            this.btnCreateOrder.Click += new System.EventHandler(this.btnCreateOrder_Click);
+
+            this.gbBuffer.BackColor = System.Drawing.Color.White;
+            this.gbBuffer.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbBuffer.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbBuffer.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbBuffer.Location = new System.Drawing.Point(429, 327);
+            this.gbBuffer.Name = "gbBuffer";
+            this.gbBuffer.Size = new System.Drawing.Size(695, 351);
+            this.gbBuffer.Text = "Recepción en almacén (buffer de entrada)";
+            this.gbBuffer.Controls.Add(this.lblBufferKind);
+            this.gbBuffer.Controls.Add(this._cmbBufferKind);
+            this.gbBuffer.Controls.Add(this.lblBufferCapacity);
+            this.gbBuffer.Controls.Add(this._txtBufferCapacity);
+            this.gbBuffer.Controls.Add(this.btnApplyBuffer);
+            this.gbBuffer.Controls.Add(this.btnReleaseAll);
+            this.gbBuffer.Controls.Add(this._lblBufferInfo);
+            this.gbBuffer.Controls.Add(this._barBuffer);
+            this.gbBuffer.Controls.Add(this._lvBuffer);
+
+            this.lblBufferKind.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblBufferKind.Location = new System.Drawing.Point(14, 30);
+            this.lblBufferKind.Size = new System.Drawing.Size(55, 22);
+            this.lblBufferKind.Text = "Memoria";
+            this._cmbBufferKind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbBufferKind.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbBufferKind.Items.AddRange(new object[] { "Estático", "Dinámico" });
+            this._cmbBufferKind.Location = new System.Drawing.Point(72, 27);
+            this._cmbBufferKind.SelectedIndex = 0;
+            this._cmbBufferKind.Size = new System.Drawing.Size(96, 23);
+
+            this.lblBufferCapacity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblBufferCapacity.Location = new System.Drawing.Point(178, 30);
+            this.lblBufferCapacity.Size = new System.Drawing.Size(65, 22);
+            this.lblBufferCapacity.Text = "Capacidad";
+            this._txtBufferCapacity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtBufferCapacity.Location = new System.Drawing.Point(246, 27);
+            this._txtBufferCapacity.Size = new System.Drawing.Size(52, 23);
+            this._txtBufferCapacity.Text = "10";
+
+            this.btnApplyBuffer.Location = new System.Drawing.Point(306, 25);
+            this.btnApplyBuffer.Size = new System.Drawing.Size(185, 28);
+            this.btnApplyBuffer.Text = "Aplicar (requiere vacío)";
+            this.btnApplyBuffer.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnApplyBuffer.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnApplyBuffer.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnApplyBuffer.FlatAppearance.BorderSize = 1;
+            this.btnApplyBuffer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnApplyBuffer.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnApplyBuffer.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnApplyBuffer.UseVisualStyleBackColor = false;
+            this.btnApplyBuffer.Click += new System.EventHandler(this.btnApplyBuffer_Click);
+
+            this.btnReleaseAll.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnReleaseAll.Location = new System.Drawing.Point(512, 25);
+            this.btnReleaseAll.Size = new System.Drawing.Size(170, 28);
+            this.btnReleaseAll.Text = "Liberar todo a despacho";
+            this.btnReleaseAll.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnReleaseAll.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnReleaseAll.FlatAppearance.BorderSize = 0;
+            this.btnReleaseAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnReleaseAll.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnReleaseAll.ForeColor = System.Drawing.Color.White;
+            this.btnReleaseAll.UseVisualStyleBackColor = false;
+            this.btnReleaseAll.Click += new System.EventHandler(this.btnReleaseAll_Click);
+
+            this._lblBufferInfo.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblBufferInfo.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblBufferInfo.Location = new System.Drawing.Point(14, 60);
+            this._lblBufferInfo.Size = new System.Drawing.Size(490, 18);
+
+            this._barBuffer.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this._barBuffer.Location = new System.Drawing.Point(512, 60);
+            this._barBuffer.Size = new System.Drawing.Size(170, 16);
+
+            this._lvBuffer.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvBuffer.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvBuffer.FullRowSelect = true;
+            this._lvBuffer.GridLines = true;
+            this._lvBuffer.HideSelection = false;
+            this._lvBuffer.MultiSelect = false;
+            this._lvBuffer.UseCompatibleStateImageBehavior = false;
+            this._lvBuffer.View = System.Windows.Forms.View.Details;
+            this._lvBuffer.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvBuffer.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colBuffer1, this.colBuffer2, this.colBuffer3, this.colBuffer4, this.colBuffer5, this.colBuffer6, this.colBuffer7, this.colBuffer8 });
+            this._lvBuffer.Location = new System.Drawing.Point(14, 84);
+            this._lvBuffer.Size = new System.Drawing.Size(668, 254);
+            this.colBuffer1.Text = "Pedido";
+            this.colBuffer1.Width = 75;
+            this.colBuffer2.Text = "Cliente";
+            this.colBuffer2.Width = 120;
+            this.colBuffer3.Text = "Servicio";
+            this.colBuffer3.Width = 75;
+            this.colBuffer4.Text = "Paq.";
+            this.colBuffer4.Width = 45;
+            this.colBuffer5.Text = "Peso (kg)";
+            this.colBuffer5.Width = 70;
+            this.colBuffer6.Text = "Estado";
+            this.colBuffer6.Width = 80;
+            this.colBuffer7.Text = "Llegada";
+            this.colBuffer7.Width = 65;
+            this.colBuffer8.Text = "Destino";
+            this.colBuffer8.Width = 130;
+
+            // =====================================================================
+            // TAB 1: DESPACHO Y FLOTA
+            // =====================================================================
+            this.tabDispatch.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.tabDispatch.Name = "tabDispatch";
+            this.tabDispatch.Text = "Despacho y Flota";
+            this.tabDispatch.Controls.Add(this.gbAudit);
+            this.tabDispatch.Controls.Add(this.gbDispatched);
+            this.tabDispatch.Controls.Add(this.gbFleetLoad);
+            this.tabDispatch.Controls.Add(this.gbQueue);
+
+            this.gbQueue.BackColor = System.Drawing.Color.White;
+            this.gbQueue.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbQueue.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbQueue.Location = new System.Drawing.Point(4, 4);
+            this.gbQueue.Name = "gbQueue";
+            this.gbQueue.Size = new System.Drawing.Size(560, 360);
+            this.gbQueue.Text = "Cola de prioridad de despacho";
+            this.gbQueue.Controls.Add(this._cmbDispatchPolicy);
+            this.gbQueue.Controls.Add(this._lblQueueInfo);
+            this.gbQueue.Controls.Add(this._lvQueue);
+            this.gbQueue.Controls.Add(this.btnDispatchNext);
+            this.gbQueue.Controls.Add(this.btnCancelSelected);
+            this.gbQueue.Controls.Add(this.btnUndoLast);
+
+            this._cmbDispatchPolicy.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbDispatchPolicy.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._cmbDispatchPolicy.Items.AddRange(new object[] { "Regla: Express + Mayor volumen/peso", "Regla: Express + Llegada (FIFO)" });
+            this._cmbDispatchPolicy.Location = new System.Drawing.Point(296, 20);
+            this._cmbDispatchPolicy.Name = "_cmbDispatchPolicy";
+            this._cmbDispatchPolicy.SelectedIndex = 0;
+            this._cmbDispatchPolicy.Size = new System.Drawing.Size(250, 23);
+            this._cmbDispatchPolicy.SelectedIndexChanged += new System.EventHandler(this._cmbDispatchPolicy_SelectedIndexChanged);
+
+            this._lblQueueInfo.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblQueueInfo.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblQueueInfo.Location = new System.Drawing.Point(14, 24);
+            this._lblQueueInfo.Size = new System.Drawing.Size(276, 18);
+
+            this._lvQueue.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvQueue.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvQueue.FullRowSelect = true;
+            this._lvQueue.GridLines = true;
+            this._lvQueue.HideSelection = false;
+            this._lvQueue.MultiSelect = false;
+            this._lvQueue.UseCompatibleStateImageBehavior = false;
+            this._lvQueue.View = System.Windows.Forms.View.Details;
+            this._lvQueue.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colQueue1, this.colQueue2, this.colQueue3, this.colQueue4, this.colQueue5, this.colQueue6, this.colQueue7, this.colQueue8 });
+            this._lvQueue.Location = new System.Drawing.Point(14, 46);
+            this._lvQueue.Size = new System.Drawing.Size(532, 260);
+            this.colQueue1.Text = "#";
+            this.colQueue1.Width = 34;
+            this.colQueue2.Text = "Pedido";
+            this.colQueue2.Width = 72;
+            this.colQueue3.Text = "Cliente";
+            this.colQueue3.Width = 110;
+            this.colQueue4.Text = "Servicio";
+            this.colQueue4.Width = 72;
+            this.colQueue5.Text = "Paq.";
+            this.colQueue5.Width = 42;
+            this.colQueue6.Text = "Peso (kg)";
+            this.colQueue6.Width = 62;
+            this.colQueue7.Text = "Vol. (m³)";
+            this.colQueue7.Width = 62;
+            this.colQueue8.Text = "Destino";
+            this.colQueue8.Width = 95;
+
+            this.btnDispatchNext.Location = new System.Drawing.Point(14, 316);
+            this.btnDispatchNext.Size = new System.Drawing.Size(172, 32);
+            this.btnDispatchNext.Text = "Despachar siguiente";
+            this.btnDispatchNext.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnDispatchNext.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDispatchNext.FlatAppearance.BorderSize = 0;
+            this.btnDispatchNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDispatchNext.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDispatchNext.ForeColor = System.Drawing.Color.White;
+            this.btnDispatchNext.UseVisualStyleBackColor = false;
+            this.btnDispatchNext.Click += new System.EventHandler(this.btnDispatchNext_Click);
+
+            this.btnCancelSelected.Location = new System.Drawing.Point(194, 316);
+            this.btnCancelSelected.Size = new System.Drawing.Size(160, 32);
+            this.btnCancelSelected.Text = "Cancelar selección";
+            this.btnCancelSelected.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            this.btnCancelSelected.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelSelected.FlatAppearance.BorderSize = 0;
+            this.btnCancelSelected.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelSelected.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCancelSelected.ForeColor = System.Drawing.Color.White;
+            this.btnCancelSelected.UseVisualStyleBackColor = false;
+            this.btnCancelSelected.Click += new System.EventHandler(this.btnCancelSelected_Click);
+
+            this.btnUndoLast.Location = new System.Drawing.Point(362, 316);
+            this.btnUndoLast.Size = new System.Drawing.Size(184, 32);
+            this.btnUndoLast.Text = "Deshacer última acción";
+            this.btnUndoLast.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnUndoLast.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUndoLast.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnUndoLast.FlatAppearance.BorderSize = 1;
+            this.btnUndoLast.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUndoLast.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnUndoLast.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnUndoLast.UseVisualStyleBackColor = false;
+            this.btnUndoLast.Click += new System.EventHandler(this.btnUndoLast_Click);
+
+            this.gbAudit.BackColor = System.Drawing.Color.White;
+            this.gbAudit.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbAudit.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbAudit.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.gbAudit.Location = new System.Drawing.Point(4, 372);
+            this.gbAudit.Name = "gbAudit";
+            this.gbAudit.Size = new System.Drawing.Size(560, 306);
+            this.gbAudit.Text = "Historial de auditoría (operaciones reversibles)";
+            this.gbAudit.Controls.Add(this._lblAuditInfo);
+            this.gbAudit.Controls.Add(this._lvAudit);
+
+            this._lblAuditInfo.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblAuditInfo.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblAuditInfo.Location = new System.Drawing.Point(14, 24);
+            this._lblAuditInfo.Size = new System.Drawing.Size(532, 18);
+
+            this._lvAudit.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvAudit.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvAudit.FullRowSelect = true;
+            this._lvAudit.GridLines = true;
+            this._lvAudit.HideSelection = false;
+            this._lvAudit.MultiSelect = false;
+            this._lvAudit.UseCompatibleStateImageBehavior = false;
+            this._lvAudit.View = System.Windows.Forms.View.Details;
+            this._lvAudit.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvAudit.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colAudit1, this.colAudit2, this.colAudit3, this.colAudit4, this.colAudit5 });
+            this._lvAudit.Location = new System.Drawing.Point(14, 46);
+            this._lvAudit.Size = new System.Drawing.Size(532, 248);
+            this.colAudit1.Text = "#";
+            this.colAudit1.Width = 38;
+            this.colAudit2.Text = "Hora";
+            this.colAudit2.Width = 70;
+            this.colAudit3.Text = "Operación";
+            this.colAudit3.Width = 95;
+            this.colAudit4.Text = "Pedido";
+            this.colAudit4.Width = 75;
+            this.colAudit5.Text = "Descripción";
+            this.colAudit5.Width = 245;
+
+            this.gbFleetLoad.BackColor = System.Drawing.Color.White;
+            this.gbFleetLoad.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbFleetLoad.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbFleetLoad.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbFleetLoad.Location = new System.Drawing.Point(574, 4);
+            this.gbFleetLoad.Name = "gbFleetLoad";
+            this.gbFleetLoad.Size = new System.Drawing.Size(550, 290);
+            this.gbFleetLoad.Text = "Disponibilidad y carga de flota (asignación por mejor ajuste)";
+            this.gbFleetLoad.Controls.Add(this.lblFleetNote);
+            this.gbFleetLoad.Controls.Add(this._lvFleet);
+
+            this.lblFleetNote.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblFleetNote.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblFleetNote.Location = new System.Drawing.Point(14, 24);
+            this.lblFleetNote.Size = new System.Drawing.Size(522, 18);
+            this.lblFleetNote.Text = "Cada pedido se asigna automáticamente a la unidad con menor capacidad libre suficiente.";
+
+            this._lvFleet.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvFleet.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvFleet.FullRowSelect = true;
+            this._lvFleet.GridLines = true;
+            this._lvFleet.HideSelection = false;
+            this._lvFleet.MultiSelect = false;
+            this._lvFleet.UseCompatibleStateImageBehavior = false;
+            this._lvFleet.View = System.Windows.Forms.View.Details;
+            this._lvFleet.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvFleet.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colFleet1, this.colFleet2, this.colFleet3, this.colFleet4, this.colFleet5, this.colFleet6, this.colFleet7 });
+            this._lvFleet.Location = new System.Drawing.Point(14, 46);
+            this._lvFleet.Size = new System.Drawing.Size(522, 230);
+            this.colFleet1.Text = "Placa";
+            this.colFleet1.Width = 72;
+            this.colFleet2.Text = "Descripción";
+            this.colFleet2.Width = 115;
+            this.colFleet3.Text = "Cap. kg";
+            this.colFleet3.Width = 64;
+            this.colFleet4.Text = "Libre kg";
+            this.colFleet4.Width = 64;
+            this.colFleet5.Text = "Cap. m³";
+            this.colFleet5.Width = 62;
+            this.colFleet6.Text = "Libre m³";
+            this.colFleet6.Width = 64;
+            this.colFleet7.Text = "Ped.";
+            this.colFleet7.Width = 44;
+
+            this.gbDispatched.BackColor = System.Drawing.Color.White;
+            this.gbDispatched.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbDispatched.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbDispatched.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbDispatched.Location = new System.Drawing.Point(574, 302);
+            this.gbDispatched.Name = "gbDispatched";
+            this.gbDispatched.Size = new System.Drawing.Size(550, 376);
+            this.gbDispatched.Text = "Pedidos asignados a unidades en ruta";
+            this.gbDispatched.Controls.Add(this._lvDispatched);
+            this.gbDispatched.Controls.Add(this.btnMarkDelivered);
+
+            this._lvDispatched.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvDispatched.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvDispatched.FullRowSelect = true;
+            this._lvDispatched.GridLines = true;
+            this._lvDispatched.HideSelection = false;
+            this._lvDispatched.MultiSelect = false;
+            this._lvDispatched.UseCompatibleStateImageBehavior = false;
+            this._lvDispatched.View = System.Windows.Forms.View.Details;
+            this._lvDispatched.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvDispatched.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colDispatched1, this.colDispatched2, this.colDispatched3, this.colDispatched4, this.colDispatched5, this.colDispatched6, this.colDispatched7 });
+            this._lvDispatched.Location = new System.Drawing.Point(14, 26);
+            this._lvDispatched.Size = new System.Drawing.Size(522, 298);
+            this.colDispatched1.Text = "Pedido";
+            this.colDispatched1.Width = 72;
+            this.colDispatched2.Text = "Unidad";
+            this.colDispatched2.Width = 80;
+            this.colDispatched3.Text = "Cliente";
+            this.colDispatched3.Width = 110;
+            this.colDispatched4.Text = "Peso (kg)";
+            this.colDispatched4.Width = 68;
+            this.colDispatched5.Text = "Servicio";
+            this.colDispatched5.Width = 72;
+            this.colDispatched6.Text = "Estado";
+            this.colDispatched6.Width = 75;
+            this.colDispatched7.Text = "Destino";
+            this.colDispatched7.Width = 110;
+
+            this.btnMarkDelivered.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right;
+            this.btnMarkDelivered.Location = new System.Drawing.Point(296, 332);
+            this.btnMarkDelivered.Size = new System.Drawing.Size(240, 32);
+            this.btnMarkDelivered.Text = "Marcar seleccionado como entregado";
+            this.btnMarkDelivered.BackColor = System.Drawing.Color.FromArgb(5, 150, 105);
+            this.btnMarkDelivered.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMarkDelivered.FlatAppearance.BorderSize = 0;
+            this.btnMarkDelivered.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMarkDelivered.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnMarkDelivered.ForeColor = System.Drawing.Color.White;
+            this.btnMarkDelivered.UseVisualStyleBackColor = false;
+            this.btnMarkDelivered.Click += new System.EventHandler(this.btnMarkDelivered_Click);
+
+            // =====================================================================
+            // TAB 2: RUTAS Y MAPA
+            // =====================================================================
+            this.tabRoutes.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.tabRoutes.Name = "tabRoutes";
+            this.tabRoutes.Text = "Rutas y Mapa";
+            this.tabRoutes.Controls.Add(this.gbTrace);
+            this.tabRoutes.Controls.Add(this.gbDistances);
+            this.tabRoutes.Controls.Add(this.gbSheet);
+            this.tabRoutes.Controls.Add(this.gbMap);
+            this.tabRoutes.Controls.Add(this.gbRoute);
+
+            this.gbRoute.BackColor = System.Drawing.Color.White;
+            this.gbRoute.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbRoute.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbRoute.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbRoute.Location = new System.Drawing.Point(4, 4);
+            this.gbRoute.Name = "gbRoute";
+            this.gbRoute.Size = new System.Drawing.Size(1120, 88);
+            this.gbRoute.Text = "Planificador de rutas óptimas";
+            this.gbRoute.Controls.Add(this.lblRouteFrom);
+            this.gbRoute.Controls.Add(this._cmbRouteFrom);
+            this.gbRoute.Controls.Add(this.lblRouteTo);
+            this.gbRoute.Controls.Add(this._cmbRouteTo);
+            this.gbRoute.Controls.Add(this.btnCalculateRoute);
+            this.gbRoute.Controls.Add(this.lblRouteVehicle);
+            this.gbRoute.Controls.Add(this._cmbRouteVehicle);
+            this.gbRoute.Controls.Add(this.btnDeliveryRoute);
+            this.gbRoute.Controls.Add(this.btnSaveRouteSheet);
+            this.gbRoute.Controls.Add(this._lblRouteSummary);
+
+            this.lblRouteFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRouteFrom.Location = new System.Drawing.Point(14, 28);
+            this.lblRouteFrom.Size = new System.Drawing.Size(46, 22);
+            this.lblRouteFrom.Text = "Origen";
+            this._cmbRouteFrom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRouteFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbRouteFrom.Location = new System.Drawing.Point(62, 25);
+            this._cmbRouteFrom.Size = new System.Drawing.Size(145, 23);
+
+            this.lblRouteTo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRouteTo.Location = new System.Drawing.Point(216, 28);
+            this.lblRouteTo.Size = new System.Drawing.Size(50, 22);
+            this.lblRouteTo.Text = "Destino";
+            this._cmbRouteTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRouteTo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbRouteTo.Location = new System.Drawing.Point(268, 25);
+            this._cmbRouteTo.Size = new System.Drawing.Size(145, 23);
+
+            this.btnCalculateRoute.Location = new System.Drawing.Point(422, 23);
+            this.btnCalculateRoute.Size = new System.Drawing.Size(148, 28);
+            this.btnCalculateRoute.Text = "Ruta punto a punto";
+            this.btnCalculateRoute.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnCalculateRoute.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCalculateRoute.FlatAppearance.BorderSize = 0;
+            this.btnCalculateRoute.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCalculateRoute.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCalculateRoute.ForeColor = System.Drawing.Color.White;
+            this.btnCalculateRoute.UseVisualStyleBackColor = false;
+            this.btnCalculateRoute.Click += new System.EventHandler(this.btnCalculateRoute_Click);
+
+            this.lblRouteVehicle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRouteVehicle.Location = new System.Drawing.Point(588, 28);
+            this.lblRouteVehicle.Size = new System.Drawing.Size(52, 22);
+            this.lblRouteVehicle.Text = "Unidad";
+            this._cmbRouteVehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRouteVehicle.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbRouteVehicle.Location = new System.Drawing.Point(642, 25);
+            this._cmbRouteVehicle.Size = new System.Drawing.Size(155, 23);
+
+            this.btnDeliveryRoute.Location = new System.Drawing.Point(805, 23);
+            this.btnDeliveryRoute.Size = new System.Drawing.Size(172, 28);
+            this.btnDeliveryRoute.Text = "Ruta de reparto unidad";
+            this.btnDeliveryRoute.BackColor = System.Drawing.Color.FromArgb(5, 150, 105);
+            this.btnDeliveryRoute.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDeliveryRoute.FlatAppearance.BorderSize = 0;
+            this.btnDeliveryRoute.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDeliveryRoute.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDeliveryRoute.ForeColor = System.Drawing.Color.White;
+            this.btnDeliveryRoute.UseVisualStyleBackColor = false;
+            this.btnDeliveryRoute.Click += new System.EventHandler(this.btnDeliveryRoute_Click);
+
+            this.btnSaveRouteSheet.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnSaveRouteSheet.Location = new System.Drawing.Point(985, 23);
+            this.btnSaveRouteSheet.Size = new System.Drawing.Size(120, 28);
+            this.btnSaveRouteSheet.Text = "Guardar hoja";
+            this.btnSaveRouteSheet.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnSaveRouteSheet.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSaveRouteSheet.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnSaveRouteSheet.FlatAppearance.BorderSize = 1;
+            this.btnSaveRouteSheet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSaveRouteSheet.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSaveRouteSheet.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnSaveRouteSheet.UseVisualStyleBackColor = false;
+            this.btnSaveRouteSheet.Click += new System.EventHandler(this.btnSaveRouteSheet_Click);
+
+            this._lblRouteSummary.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this._lblRouteSummary.ForeColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this._lblRouteSummary.Location = new System.Drawing.Point(14, 58);
+            this._lblRouteSummary.Size = new System.Drawing.Size(1090, 20);
+            this._lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o una unidad con pedidos a bordo (ruta de reparto).";
+
+            this.gbMap.BackColor = System.Drawing.Color.White;
+            this.gbMap.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbMap.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbMap.Location = new System.Drawing.Point(4, 100);
+            this.gbMap.Name = "gbMap";
+            this.gbMap.Size = new System.Drawing.Size(520, 320);
+            this.gbMap.Text = "Mapa interactivo de la red (ruta óptima resaltada en rojo)";
+            this.gbMap.Controls.Add(this._map);
+
+            this._map.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._map.Location = new System.Drawing.Point(3, 19);
+            this._map.Size = new System.Drawing.Size(514, 298);
+
+            this.gbSheet.BackColor = System.Drawing.Color.White;
+            this.gbSheet.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbSheet.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbSheet.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.gbSheet.Location = new System.Drawing.Point(4, 428);
+            this.gbSheet.Name = "gbSheet";
+            this.gbSheet.Size = new System.Drawing.Size(520, 250);
+            this.gbSheet.Text = "Hoja de ruta del transportista";
+            this.gbSheet.Controls.Add(this._txtRouteSheet);
+
+            this._txtRouteSheet.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this._txtRouteSheet.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this._txtRouteSheet.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._txtRouteSheet.Font = new System.Drawing.Font("Consolas", 9F);
+            this._txtRouteSheet.Location = new System.Drawing.Point(3, 19);
+            this._txtRouteSheet.Multiline = true;
+            this._txtRouteSheet.ReadOnly = true;
+            this._txtRouteSheet.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this._txtRouteSheet.Size = new System.Drawing.Size(514, 228);
+
+            this.gbDistances.BackColor = System.Drawing.Color.White;
+            this.gbDistances.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbDistances.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbDistances.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbDistances.Location = new System.Drawing.Point(534, 100);
+            this.gbDistances.Name = "gbDistances";
+            this.gbDistances.Size = new System.Drawing.Size(590, 250);
+            this.gbDistances.Text = "Distancias mínimas desde el origen";
+            this.gbDistances.Controls.Add(this._lvDistances);
+
+            this._lvDistances.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvDistances.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvDistances.FullRowSelect = true;
+            this._lvDistances.GridLines = true;
+            this._lvDistances.HideSelection = false;
+            this._lvDistances.MultiSelect = false;
+            this._lvDistances.UseCompatibleStateImageBehavior = false;
+            this._lvDistances.View = System.Windows.Forms.View.Details;
+            this._lvDistances.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._lvDistances.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colDist1, this.colDist2, this.colDist3, this.colDist4 });
+            this._lvDistances.Location = new System.Drawing.Point(3, 19);
+            this._lvDistances.Size = new System.Drawing.Size(584, 228);
+            this.colDist1.Text = "Nodo";
+            this.colDist1.Width = 230;
+            this.colDist2.Text = "Distancia (km)";
+            this.colDist2.Width = 120;
+            this.colDist3.Text = "Nodo previo";
+            this.colDist3.Width = 120;
+            this.colDist4.Text = "En ruta";
+            this.colDist4.Width = 90;
+
+            this.gbTrace.BackColor = System.Drawing.Color.White;
+            this.gbTrace.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbTrace.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbTrace.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbTrace.Location = new System.Drawing.Point(534, 358);
+            this.gbTrace.Name = "gbTrace";
+            this.gbTrace.Size = new System.Drawing.Size(590, 320);
+            this.gbTrace.Text = "Traza de exploración de caminos (Dijkstra)";
+            this.gbTrace.Controls.Add(this._lvTrace);
+
+            this._lvTrace.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvTrace.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvTrace.FullRowSelect = true;
+            this._lvTrace.GridLines = true;
+            this._lvTrace.HideSelection = false;
+            this._lvTrace.MultiSelect = false;
+            this._lvTrace.UseCompatibleStateImageBehavior = false;
+            this._lvTrace.View = System.Windows.Forms.View.Details;
+            this._lvTrace.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._lvTrace.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colTrace1, this.colTrace2, this.colTrace3, this.colTrace4, this.colTrace5 });
+            this._lvTrace.Location = new System.Drawing.Point(3, 19);
+            this._lvTrace.Size = new System.Drawing.Size(584, 298);
+            this.colTrace1.Text = "Paso";
+            this.colTrace1.Width = 45;
+            this.colTrace2.Text = "Nodo";
+            this.colTrace2.Width = 130;
+            this.colTrace3.Text = "Dist. km";
+            this.colTrace3.Width = 70;
+            this.colTrace4.Text = "Aristas evaluadas";
+            this.colTrace4.Width = 190;
+            this.colTrace5.Text = "Frontera";
+            this.colTrace5.Width = 140;
+
+            // =====================================================================
+            // TAB 3: INVENTARIO Y CATALOGO (Consulta + Gestion + Ordenamiento)
+            // =====================================================================
+            this.tabCatalog.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.tabCatalog.Name = "tabCatalog";
+            this.tabCatalog.Text = "Inventario y Catálogo";
+            this.tabCatalog.Controls.Add(this.subTabsCatalog);
+            this.tabCatalog.Controls.Add(this.gbSortBatch);
+            this.tabCatalog.Controls.Add(this.gbIndex);
+
+            this.gbIndex.BackColor = System.Drawing.Color.White;
+            this.gbIndex.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbIndex.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbIndex.Location = new System.Drawing.Point(4, 4);
+            this.gbIndex.Name = "gbIndex";
+            this.gbIndex.Size = new System.Drawing.Size(410, 440);
+            this.gbIndex.Text = "Consulta, ubicación y alta de paquetes";
+            this.gbIndex.Controls.Add(this.lblIndexKind);
+            this.gbIndex.Controls.Add(this._cmbIndexKind);
+            this.gbIndex.Controls.Add(this.btnApplyIndex);
+            this.gbIndex.Controls.Add(this.lblSearchGuide);
+            this.gbIndex.Controls.Add(this._txtSearchGuide);
+            this.gbIndex.Controls.Add(this.btnSearch);
+            this.gbIndex.Controls.Add(this.btnDelete);
+            this.gbIndex.Controls.Add(this.lblLocation);
+            this.gbIndex.Controls.Add(this._txtLocation);
+            this.gbIndex.Controls.Add(this.btnUpdateLocation);
+            this.gbIndex.Controls.Add(this._lblSearchResult);
+            this.gbIndex.Controls.Add(this.lblManualHint);
+            this.gbIndex.Controls.Add(this.lblManualGuide);
+            this.gbIndex.Controls.Add(this._txtManualGuide);
+            this.gbIndex.Controls.Add(this.lblManualKg);
+            this.gbIndex.Controls.Add(this._txtManualWeight);
+            this.gbIndex.Controls.Add(this.lblManualZip);
+            this.gbIndex.Controls.Add(this._txtManualZip);
+            this.gbIndex.Controls.Add(this._cmbManualService);
+            this.gbIndex.Controls.Add(this.btnInsertManual);
+            this.gbIndex.Controls.Add(this.lblDemo);
+            this.gbIndex.Controls.Add(this._txtDemoCount);
+            this.gbIndex.Controls.Add(this.btnGenerateDemo);
+
+            this.lblIndexKind.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblIndexKind.Location = new System.Drawing.Point(14, 30);
+            this.lblIndexKind.Size = new System.Drawing.Size(65, 22);
+            this.lblIndexKind.Text = "Índice";
+            this._cmbIndexKind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbIndexKind.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbIndexKind.Items.AddRange(new object[] { "Tabla hash (encadenamiento)", "Árbol binario de búsqueda" });
+            this._cmbIndexKind.Location = new System.Drawing.Point(82, 27);
+            this._cmbIndexKind.SelectedIndex = 0;
+            this._cmbIndexKind.Size = new System.Drawing.Size(222, 23);
+
+            this.btnApplyIndex.Location = new System.Drawing.Point(312, 25);
+            this.btnApplyIndex.Size = new System.Drawing.Size(84, 28);
+            this.btnApplyIndex.Text = "Aplicar";
+            this.btnApplyIndex.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnApplyIndex.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnApplyIndex.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnApplyIndex.FlatAppearance.BorderSize = 1;
+            this.btnApplyIndex.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnApplyIndex.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnApplyIndex.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnApplyIndex.UseVisualStyleBackColor = false;
+            this.btnApplyIndex.Click += new System.EventHandler(this.btnApplyIndex_Click);
+
+            this.lblSearchGuide.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSearchGuide.Location = new System.Drawing.Point(14, 66);
+            this.lblSearchGuide.Size = new System.Drawing.Size(65, 22);
+            this.lblSearchGuide.Text = "Guía";
+            this._txtSearchGuide.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtSearchGuide.Location = new System.Drawing.Point(82, 63);
+            this._txtSearchGuide.Size = new System.Drawing.Size(145, 23);
+
+            this.btnSearch.Location = new System.Drawing.Point(234, 61);
+            this.btnSearch.Size = new System.Drawing.Size(78, 28);
+            this.btnSearch.Text = "Buscar";
+            this.btnSearch.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSearch.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSearch.FlatAppearance.BorderSize = 0;
+            this.btnSearch.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSearch.ForeColor = System.Drawing.Color.White;
+            this.btnSearch.UseVisualStyleBackColor = false;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+
+            this.btnDelete.Location = new System.Drawing.Point(318, 61);
+            this.btnDelete.Size = new System.Drawing.Size(78, 28);
+            this.btnDelete.Text = "Eliminar";
+            this.btnDelete.BackColor = System.Drawing.Color.FromArgb(220, 38, 38);
+            this.btnDelete.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnDelete.FlatAppearance.BorderSize = 0;
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnDelete.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnDelete.ForeColor = System.Drawing.Color.White;
+            this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+
+            this.lblLocation.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblLocation.Location = new System.Drawing.Point(14, 102);
+            this.lblLocation.Size = new System.Drawing.Size(65, 22);
+            this.lblLocation.Text = "Ubicación";
+            this._txtLocation.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtLocation.Location = new System.Drawing.Point(82, 99);
+            this._txtLocation.Size = new System.Drawing.Size(165, 23);
+
+            this.btnUpdateLocation.Location = new System.Drawing.Point(254, 97);
+            this.btnUpdateLocation.Size = new System.Drawing.Size(142, 28);
+            this.btnUpdateLocation.Text = "Mover ubicación";
+            this.btnUpdateLocation.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnUpdateLocation.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUpdateLocation.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnUpdateLocation.FlatAppearance.BorderSize = 1;
+            this.btnUpdateLocation.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUpdateLocation.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnUpdateLocation.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnUpdateLocation.UseVisualStyleBackColor = false;
+            this.btnUpdateLocation.Click += new System.EventHandler(this.btnUpdateLocation_Click);
+
+            this._lblSearchResult.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this._lblSearchResult.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lblSearchResult.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblSearchResult.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this._lblSearchResult.Location = new System.Drawing.Point(14, 136);
+            this._lblSearchResult.Padding = new System.Windows.Forms.Padding(6);
+            this._lblSearchResult.Size = new System.Drawing.Size(382, 66);
+            this._lblSearchResult.Text = "Busca un número de guía para inspeccionar su estado, ubicación y comparaciones realizadas.";
+
+            this.lblManualHint.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this.lblManualHint.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblManualHint.Location = new System.Drawing.Point(14, 214);
+            this.lblManualHint.Size = new System.Drawing.Size(382, 20);
+            this.lblManualHint.Text = "Alta rápida de paquete individual (10 × 10 × 10 cm):";
+
+            this.lblManualGuide.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblManualGuide.Location = new System.Drawing.Point(14, 242);
+            this.lblManualGuide.Size = new System.Drawing.Size(42, 22);
+            this.lblManualGuide.Text = "Guía";
+            this._txtManualGuide.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtManualGuide.Location = new System.Drawing.Point(58, 239);
+            this._txtManualGuide.Size = new System.Drawing.Size(130, 23);
+
+            this.lblManualKg.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblManualKg.Location = new System.Drawing.Point(198, 242);
+            this.lblManualKg.Size = new System.Drawing.Size(38, 22);
+            this.lblManualKg.Text = "Peso";
+            this._txtManualWeight.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtManualWeight.Location = new System.Drawing.Point(240, 239);
+            this._txtManualWeight.Size = new System.Drawing.Size(55, 23);
+            this._txtManualWeight.Text = "2";
+
+            this.lblManualZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblManualZip.Location = new System.Drawing.Point(14, 276);
+            this.lblManualZip.Size = new System.Drawing.Size(42, 22);
+            this.lblManualZip.Text = "C.P.";
+            this._txtManualZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtManualZip.Location = new System.Drawing.Point(58, 273);
+            this._txtManualZip.Size = new System.Drawing.Size(75, 23);
+            this._txtManualZip.Text = "25000";
+
+            this._cmbManualService.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbManualService.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbManualService.Items.AddRange(new object[] { "Estándar", "Express" });
+            this._cmbManualService.Location = new System.Drawing.Point(142, 273);
+            this._cmbManualService.SelectedIndex = 0;
+            this._cmbManualService.Size = new System.Drawing.Size(110, 23);
+
+            this.btnInsertManual.Location = new System.Drawing.Point(262, 271);
+            this.btnInsertManual.Size = new System.Drawing.Size(134, 28);
+            this.btnInsertManual.Text = "Insertar paquete";
+            this.btnInsertManual.BackColor = System.Drawing.Color.FromArgb(5, 150, 105);
+            this.btnInsertManual.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnInsertManual.FlatAppearance.BorderSize = 0;
+            this.btnInsertManual.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnInsertManual.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnInsertManual.ForeColor = System.Drawing.Color.White;
+            this.btnInsertManual.UseVisualStyleBackColor = false;
+            this.btnInsertManual.Click += new System.EventHandler(this.btnInsertManual_Click);
+
+            this.lblDemo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblDemo.Location = new System.Drawing.Point(14, 332);
+            this.lblDemo.Size = new System.Drawing.Size(145, 22);
+            this.lblDemo.Text = "Generar lote de prueba:";
+            this._txtDemoCount.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtDemoCount.Location = new System.Drawing.Point(165, 329);
+            this._txtDemoCount.Size = new System.Drawing.Size(90, 23);
+            this._txtDemoCount.Text = "1000";
+
+            this.btnGenerateDemo.Location = new System.Drawing.Point(262, 327);
+            this.btnGenerateDemo.Size = new System.Drawing.Size(134, 28);
+            this.btnGenerateDemo.Text = "Generar lote";
+            this.btnGenerateDemo.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnGenerateDemo.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGenerateDemo.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnGenerateDemo.FlatAppearance.BorderSize = 1;
+            this.btnGenerateDemo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGenerateDemo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnGenerateDemo.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnGenerateDemo.UseVisualStyleBackColor = false;
+            this.btnGenerateDemo.Click += new System.EventHandler(this.btnGenerateDemo_Click);
+
+            this.gbSortBatch.BackColor = System.Drawing.Color.White;
+            this.gbSortBatch.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbSortBatch.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbSortBatch.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.gbSortBatch.Location = new System.Drawing.Point(4, 452);
+            this.gbSortBatch.Name = "gbSortBatch";
+            this.gbSortBatch.Size = new System.Drawing.Size(410, 226);
+            this.gbSortBatch.Text = "Clasificación y ordenamiento del inventario";
+            this.gbSortBatch.Controls.Add(this.lblSortCriterion);
+            this.gbSortBatch.Controls.Add(this._cmbSortCriterion);
+            this.gbSortBatch.Controls.Add(this.lblSortAlgorithm);
+            this.gbSortBatch.Controls.Add(this._cmbSortAlgorithm);
+            this.gbSortBatch.Controls.Add(this.btnSortCatalog);
+            this.gbSortBatch.Controls.Add(this._lblSortResult);
+
+            this.lblSortCriterion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSortCriterion.Location = new System.Drawing.Point(14, 30);
+            this.lblSortCriterion.Size = new System.Drawing.Size(72, 22);
+            this.lblSortCriterion.Text = "Criterio";
+            this._cmbSortCriterion.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbSortCriterion.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbSortCriterion.Items.AddRange(new object[] { "Peso (ascendente)", "Código postal (ascendente)", "Urgencia (Express primero)" });
+            this._cmbSortCriterion.Location = new System.Drawing.Point(92, 27);
+            this._cmbSortCriterion.SelectedIndex = 0;
+            this._cmbSortCriterion.Size = new System.Drawing.Size(304, 23);
+
+            this.lblSortAlgorithm.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSortAlgorithm.Location = new System.Drawing.Point(14, 64);
+            this.lblSortAlgorithm.Size = new System.Drawing.Size(72, 22);
+            this.lblSortAlgorithm.Text = "Algoritmo";
+            this._cmbSortAlgorithm.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbSortAlgorithm.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbSortAlgorithm.Items.AddRange(new object[] { "QuickSort", "MergeSort", "InsertionSort" });
+            this._cmbSortAlgorithm.Location = new System.Drawing.Point(92, 61);
+            this._cmbSortAlgorithm.SelectedIndex = 0;
+            this._cmbSortAlgorithm.Size = new System.Drawing.Size(165, 23);
+
+            this.btnSortCatalog.Location = new System.Drawing.Point(264, 59);
+            this.btnSortCatalog.Size = new System.Drawing.Size(132, 28);
+            this.btnSortCatalog.Text = "Ordenar catálogo";
+            this.btnSortCatalog.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSortCatalog.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSortCatalog.FlatAppearance.BorderSize = 0;
+            this.btnSortCatalog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSortCatalog.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSortCatalog.ForeColor = System.Drawing.Color.White;
+            this.btnSortCatalog.UseVisualStyleBackColor = false;
+            this.btnSortCatalog.Click += new System.EventHandler(this.btnSortCatalog_Click);
+
+            this._lblSortResult.BackColor = System.Drawing.Color.FromArgb(248, 250, 252);
+            this._lblSortResult.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lblSortResult.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblSortResult.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this._lblSortResult.Location = new System.Drawing.Point(14, 98);
+            this._lblSortResult.Padding = new System.Windows.Forms.Padding(6);
+            this._lblSortResult.Size = new System.Drawing.Size(382, 110);
+            this._lblSortResult.Text = "Selecciona un criterio y algoritmo para ordenar todo el inventario y visualizarlo en la pestaña «Inventario Ordenado».";
+
+            this.subTabsCatalog.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.subTabsCatalog.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.subTabsCatalog.Location = new System.Drawing.Point(424, 4);
+            this.subTabsCatalog.Name = "subTabsCatalog";
+            this.subTabsCatalog.SelectedIndex = 0;
+            this.subTabsCatalog.Size = new System.Drawing.Size(700, 674);
+            this.subTabsCatalog.Controls.Add(this.subTabInventory);
+            this.subTabsCatalog.Controls.Add(this.subTabSorted);
+
+            this.subTabInventory.BackColor = System.Drawing.Color.White;
+            this.subTabInventory.Name = "subTabInventory";
+            this.subTabInventory.Padding = new System.Windows.Forms.Padding(8);
+            this.subTabInventory.Text = "Inventario General";
+            this.subTabInventory.Controls.Add(this.gbInventory);
+            this.gbInventory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gbInventory.Location = new System.Drawing.Point(8, 8);
+            this.gbInventory.Name = "gbInventory";
+            this.gbInventory.Size = new System.Drawing.Size(676, 632);
+            this.gbInventory.Text = "";
+            this.gbInventory.Controls.Add(this._lblStructure);
+            this.gbInventory.Controls.Add(this._lblInventory);
+            this.gbInventory.Controls.Add(this.btnRefreshCatalog);
+            this.gbInventory.Controls.Add(this._lvInventory);
+
+            this._lblStructure.Font = new System.Drawing.Font("Segoe UI", 8.5F, System.Drawing.FontStyle.Bold);
+            this._lblStructure.ForeColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this._lblStructure.Location = new System.Drawing.Point(6, 6);
+            this._lblStructure.Size = new System.Drawing.Size(560, 18);
+
+            this._lblInventory.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblInventory.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblInventory.Location = new System.Drawing.Point(6, 26);
+            this._lblInventory.Size = new System.Drawing.Size(420, 18);
+
+            this.btnRefreshCatalog.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
+            this.btnRefreshCatalog.Location = new System.Drawing.Point(568, 10);
+            this.btnRefreshCatalog.Size = new System.Drawing.Size(102, 28);
+            this.btnRefreshCatalog.Text = "Actualizar";
+            this.btnRefreshCatalog.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnRefreshCatalog.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRefreshCatalog.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnRefreshCatalog.FlatAppearance.BorderSize = 1;
+            this.btnRefreshCatalog.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRefreshCatalog.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnRefreshCatalog.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnRefreshCatalog.UseVisualStyleBackColor = false;
+            this.btnRefreshCatalog.Click += new System.EventHandler(this.btnRefreshCatalog_Click);
+
+            this._lvInventory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvInventory.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvInventory.FullRowSelect = true;
+            this._lvInventory.GridLines = true;
+            this._lvInventory.HideSelection = false;
+            this._lvInventory.MultiSelect = false;
+            this._lvInventory.UseCompatibleStateImageBehavior = false;
+            this._lvInventory.View = System.Windows.Forms.View.Details;
+            this._lvInventory.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvInventory.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colInventory1, this.colInventory2, this.colInventory3, this.colInventory4, this.colInventory5, this.colInventory6, this.colInventory7 });
+            this._lvInventory.Location = new System.Drawing.Point(6, 50);
+            this._lvInventory.Size = new System.Drawing.Size(664, 576);
+            this.colInventory1.Text = "Guía";
+            this.colInventory1.Width = 105;
+            this.colInventory2.Text = "Peso (kg)";
+            this.colInventory2.Width = 72;
+            this.colInventory3.Text = "C.P. (zona)";
+            this.colInventory3.Width = 140;
+            this.colInventory4.Text = "Servicio";
+            this.colInventory4.Width = 75;
+            this.colInventory5.Text = "Estado";
+            this.colInventory5.Width = 85;
+            this.colInventory6.Text = "Pedido";
+            this.colInventory6.Width = 75;
+            this.colInventory7.Text = "Ubicación";
+            this.colInventory7.Width = 105;
+
+            this.subTabSorted.BackColor = System.Drawing.Color.White;
+            this.subTabSorted.Name = "subTabSorted";
+            this.subTabSorted.Padding = new System.Windows.Forms.Padding(8);
+            this.subTabSorted.Text = "Inventario Ordenado";
+            this.subTabSorted.Controls.Add(this._lvSortedCatalog);
+
+            this._lvSortedCatalog.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvSortedCatalog.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvSortedCatalog.FullRowSelect = true;
+            this._lvSortedCatalog.GridLines = true;
+            this._lvSortedCatalog.HideSelection = false;
+            this._lvSortedCatalog.MultiSelect = false;
+            this._lvSortedCatalog.UseCompatibleStateImageBehavior = false;
+            this._lvSortedCatalog.View = System.Windows.Forms.View.Details;
+            this._lvSortedCatalog.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._lvSortedCatalog.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colSorted1, this.colSorted2, this.colSorted3, this.colSorted4, this.colSorted5, this.colSorted6, this.colSorted7, this.colSorted8 });
+            this._lvSortedCatalog.Location = new System.Drawing.Point(8, 8);
+            this._lvSortedCatalog.Size = new System.Drawing.Size(676, 632);
+            this.colSorted1.Text = "#";
+            this.colSorted1.Width = 45;
+            this.colSorted2.Text = "Guía";
+            this.colSorted2.Width = 105;
+            this.colSorted3.Text = "Peso (kg)";
+            this.colSorted3.Width = 72;
+            this.colSorted4.Text = "C.P. (zona)";
+            this.colSorted4.Width = 135;
+            this.colSorted5.Text = "Servicio";
+            this.colSorted5.Width = 75;
+            this.colSorted6.Text = "Estado";
+            this.colSorted6.Width = 80;
+            this.colSorted7.Text = "Pedido";
+            this.colSorted7.Width = 72;
+            this.colSorted8.Text = "Ubicación";
+            this.colSorted8.Width = 95;
+
+            // =====================================================================
+            // TAB 4: RED Y UNIDADES
+            // =====================================================================
+            this.tabNetwork.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.tabNetwork.Name = "tabNetwork";
+            this.tabNetwork.Text = "Red y Unidades";
+            this.tabNetwork.Controls.Add(this.gbFleetList);
+            this.tabNetwork.Controls.Add(this.gbNodes);
+            this.tabNetwork.Controls.Add(this.gbFleetEditor);
+            this.tabNetwork.Controls.Add(this.gbRoad);
+            this.tabNetwork.Controls.Add(this.gbNode);
+
+            this.gbNode.BackColor = System.Drawing.Color.White;
+            this.gbNode.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbNode.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbNode.Location = new System.Drawing.Point(4, 4);
+            this.gbNode.Name = "gbNode";
+            this.gbNode.Size = new System.Drawing.Size(410, 185);
+            this.gbNode.Text = "Agregar nodo de cobertura";
+            this.gbNode.Controls.Add(this.lblNodeName);
+            this.gbNode.Controls.Add(this._txtNodeName);
+            this.gbNode.Controls.Add(this.lblNodeType);
+            this.gbNode.Controls.Add(this._cmbNodeType);
+            this.gbNode.Controls.Add(this.lblNodeZip);
+            this.gbNode.Controls.Add(this._txtNodeZip);
+            this.gbNode.Controls.Add(this.btnAddNode);
+
+            this.lblNodeName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNodeName.Location = new System.Drawing.Point(14, 30);
+            this.lblNodeName.Size = new System.Drawing.Size(65, 22);
+            this.lblNodeName.Text = "Nombre";
+            this._txtNodeName.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtNodeName.Location = new System.Drawing.Point(85, 27);
+            this._txtNodeName.Size = new System.Drawing.Size(308, 23);
+
+            this.lblNodeType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNodeType.Location = new System.Drawing.Point(14, 64);
+            this.lblNodeType.Size = new System.Drawing.Size(65, 22);
+            this.lblNodeType.Text = "Tipo";
+            this._cmbNodeType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbNodeType.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbNodeType.Items.AddRange(new object[] { "Almacén central", "Centro de acopio", "Domicilio de entrega" });
+            this._cmbNodeType.Location = new System.Drawing.Point(85, 61);
+            this._cmbNodeType.SelectedIndex = 0;
+            this._cmbNodeType.Size = new System.Drawing.Size(308, 23);
+
+            this.lblNodeZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNodeZip.Location = new System.Drawing.Point(14, 98);
+            this.lblNodeZip.Size = new System.Drawing.Size(65, 22);
+            this.lblNodeZip.Text = "C.P.";
+            this._txtNodeZip.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtNodeZip.Location = new System.Drawing.Point(85, 95);
+            this._txtNodeZip.Size = new System.Drawing.Size(120, 23);
+
+            this.btnAddNode.Location = new System.Drawing.Point(85, 134);
+            this.btnAddNode.Size = new System.Drawing.Size(308, 32);
+            this.btnAddNode.Text = "Agregar nodo";
+            this.btnAddNode.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnAddNode.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddNode.FlatAppearance.BorderSize = 0;
+            this.btnAddNode.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddNode.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddNode.ForeColor = System.Drawing.Color.White;
+            this.btnAddNode.UseVisualStyleBackColor = false;
+            this.btnAddNode.Click += new System.EventHandler(this.btnAddNode_Click);
+
+            this.gbRoad.BackColor = System.Drawing.Color.White;
+            this.gbRoad.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbRoad.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbRoad.Location = new System.Drawing.Point(4, 197);
+            this.gbRoad.Name = "gbRoad";
+            this.gbRoad.Size = new System.Drawing.Size(410, 220);
+            this.gbRoad.Text = "Agregar conexión vial";
+            this.gbRoad.Controls.Add(this.lblRoadFrom);
+            this.gbRoad.Controls.Add(this._cmbRoadFrom);
+            this.gbRoad.Controls.Add(this.lblRoadTo);
+            this.gbRoad.Controls.Add(this._cmbRoadTo);
+            this.gbRoad.Controls.Add(this.lblRoadKm);
+            this.gbRoad.Controls.Add(this._txtRoadKm);
+            this.gbRoad.Controls.Add(this._chkBidirectional);
+            this.gbRoad.Controls.Add(this.btnAddRoad);
+
+            this.lblRoadFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRoadFrom.Location = new System.Drawing.Point(14, 30);
+            this.lblRoadFrom.Size = new System.Drawing.Size(65, 22);
+            this.lblRoadFrom.Text = "Desde";
+            this._cmbRoadFrom.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRoadFrom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbRoadFrom.Location = new System.Drawing.Point(85, 27);
+            this._cmbRoadFrom.Size = new System.Drawing.Size(308, 23);
+
+            this.lblRoadTo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRoadTo.Location = new System.Drawing.Point(14, 64);
+            this.lblRoadTo.Size = new System.Drawing.Size(65, 22);
+            this.lblRoadTo.Text = "Hasta";
+            this._cmbRoadTo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this._cmbRoadTo.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._cmbRoadTo.Location = new System.Drawing.Point(85, 61);
+            this._cmbRoadTo.Size = new System.Drawing.Size(308, 23);
+
+            this.lblRoadKm.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblRoadKm.Location = new System.Drawing.Point(14, 98);
+            this.lblRoadKm.Size = new System.Drawing.Size(85, 22);
+            this.lblRoadKm.Text = "Distancia (km)";
+            this._txtRoadKm.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtRoadKm.Location = new System.Drawing.Point(105, 95);
+            this._txtRoadKm.Size = new System.Drawing.Size(90, 23);
+            this._txtRoadKm.Text = "10";
+
+            this._chkBidirectional.AutoSize = true;
+            this._chkBidirectional.Checked = true;
+            this._chkBidirectional.CheckState = System.Windows.Forms.CheckState.Checked;
+            this._chkBidirectional.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._chkBidirectional.Location = new System.Drawing.Point(85, 130);
+            this._chkBidirectional.Text = "Camino de doble sentido";
+
+            this.btnAddRoad.Location = new System.Drawing.Point(85, 168);
+            this.btnAddRoad.Size = new System.Drawing.Size(308, 32);
+            this.btnAddRoad.Text = "Agregar camino";
+            this.btnAddRoad.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnAddRoad.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddRoad.FlatAppearance.BorderSize = 0;
+            this.btnAddRoad.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddRoad.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddRoad.ForeColor = System.Drawing.Color.White;
+            this.btnAddRoad.UseVisualStyleBackColor = false;
+            this.btnAddRoad.Click += new System.EventHandler(this.btnAddRoad_Click);
+
+            this.gbFleetEditor.BackColor = System.Drawing.Color.White;
+            this.gbFleetEditor.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbFleetEditor.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbFleetEditor.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this.gbFleetEditor.Location = new System.Drawing.Point(4, 425);
+            this.gbFleetEditor.Name = "gbFleetEditor";
+            this.gbFleetEditor.Size = new System.Drawing.Size(410, 253);
+            this.gbFleetEditor.Text = "Registrar unidad de transporte";
+            this.gbFleetEditor.Controls.Add(this.lblPlate);
+            this.gbFleetEditor.Controls.Add(this._txtPlate);
+            this.gbFleetEditor.Controls.Add(this.lblVehicleDescription);
+            this.gbFleetEditor.Controls.Add(this._txtVehicleDescription);
+            this.gbFleetEditor.Controls.Add(this.lblVehicleCapacity);
+            this.gbFleetEditor.Controls.Add(this._txtVehicleCapacity);
+            this.gbFleetEditor.Controls.Add(this.lblVehicleVolume);
+            this.gbFleetEditor.Controls.Add(this._txtVehicleVolume);
+            this.gbFleetEditor.Controls.Add(this.btnAddVehicle);
+
+            this.lblPlate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPlate.Location = new System.Drawing.Point(14, 32);
+            this.lblPlate.Size = new System.Drawing.Size(85, 22);
+            this.lblPlate.Text = "Placa";
+            this._txtPlate.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtPlate.Location = new System.Drawing.Point(105, 29);
+            this._txtPlate.Size = new System.Drawing.Size(288, 23);
+
+            this.lblVehicleDescription.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblVehicleDescription.Location = new System.Drawing.Point(14, 68);
+            this.lblVehicleDescription.Size = new System.Drawing.Size(85, 22);
+            this.lblVehicleDescription.Text = "Descripción";
+            this._txtVehicleDescription.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtVehicleDescription.Location = new System.Drawing.Point(105, 65);
+            this._txtVehicleDescription.Size = new System.Drawing.Size(288, 23);
+
+            this.lblVehicleCapacity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblVehicleCapacity.Location = new System.Drawing.Point(14, 104);
+            this.lblVehicleCapacity.Size = new System.Drawing.Size(85, 22);
+            this.lblVehicleCapacity.Text = "Peso (kg)";
+            this._txtVehicleCapacity.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtVehicleCapacity.Location = new System.Drawing.Point(105, 101);
+            this._txtVehicleCapacity.Size = new System.Drawing.Size(85, 23);
+            this._txtVehicleCapacity.Text = "500";
+
+            this.lblVehicleVolume.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblVehicleVolume.Location = new System.Drawing.Point(200, 104);
+            this.lblVehicleVolume.Size = new System.Drawing.Size(92, 22);
+            this.lblVehicleVolume.Text = "Volumen (m³)";
+            this._txtVehicleVolume.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtVehicleVolume.Location = new System.Drawing.Point(298, 101);
+            this._txtVehicleVolume.Size = new System.Drawing.Size(95, 23);
+            this._txtVehicleVolume.Text = "2.5";
+
+            this.btnAddVehicle.Location = new System.Drawing.Point(105, 144);
+            this.btnAddVehicle.Size = new System.Drawing.Size(288, 32);
+            this.btnAddVehicle.Text = "Agregar vehículo a la flota";
+            this.btnAddVehicle.BackColor = System.Drawing.Color.FromArgb(5, 150, 105);
+            this.btnAddVehicle.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnAddVehicle.FlatAppearance.BorderSize = 0;
+            this.btnAddVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAddVehicle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnAddVehicle.ForeColor = System.Drawing.Color.White;
+            this.btnAddVehicle.UseVisualStyleBackColor = false;
+            this.btnAddVehicle.Click += new System.EventHandler(this.btnAddVehicle_Click);
+
+            this.gbNodes.BackColor = System.Drawing.Color.White;
+            this.gbNodes.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbNodes.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbNodes.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbNodes.Location = new System.Drawing.Point(424, 4);
+            this.gbNodes.Name = "gbNodes";
+            this.gbNodes.Size = new System.Drawing.Size(700, 413);
+            this.gbNodes.Text = "Nodos y conexiones activas de la red";
+            this.gbNodes.Controls.Add(this._lblNetworkInfo);
+            this.gbNodes.Controls.Add(this._lvNodes);
+
+            this._lblNetworkInfo.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblNetworkInfo.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblNetworkInfo.Location = new System.Drawing.Point(14, 24);
+            this._lblNetworkInfo.Size = new System.Drawing.Size(672, 20);
+
+            this._lvNodes.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvNodes.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvNodes.FullRowSelect = true;
+            this._lvNodes.GridLines = true;
+            this._lvNodes.HideSelection = false;
+            this._lvNodes.MultiSelect = false;
+            this._lvNodes.UseCompatibleStateImageBehavior = false;
+            this._lvNodes.View = System.Windows.Forms.View.Details;
+            this._lvNodes.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._lvNodes.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colNodes1, this.colNodes2, this.colNodes3, this.colNodes6, this.colNodes4, this.colNodes5 });
+            this._lvNodes.Location = new System.Drawing.Point(14, 48);
+            this._lvNodes.Size = new System.Drawing.Size(672, 352);
+            this.colNodes1.Text = "Código";
+            this.colNodes1.Width = 65;
+            this.colNodes2.Text = "Nombre";
+            this.colNodes2.Width = 140;
+            this.colNodes3.Text = "Tipo";
+            this.colNodes3.Width = 125;
+            this.colNodes6.Text = "C.P.";
+            this.colNodes6.Width = 65;
+            this.colNodes4.Text = "Salidas";
+            this.colNodes4.Width = 55;
+            this.colNodes5.Text = "Conexiones salientes";
+            this.colNodes5.Width = 215;
+
+            this.gbFleetList.BackColor = System.Drawing.Color.White;
+            this.gbFleetList.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbFleetList.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbFleetList.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this.gbFleetList.Location = new System.Drawing.Point(424, 425);
+            this.gbFleetList.Name = "gbFleetList";
+            this.gbFleetList.Size = new System.Drawing.Size(700, 253);
+            this.gbFleetList.Text = "Unidades registradas en la flota";
+            this.gbFleetList.Controls.Add(this._lvFleetEditor);
+
+            this._lvFleetEditor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvFleetEditor.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvFleetEditor.FullRowSelect = true;
+            this._lvFleetEditor.GridLines = true;
+            this._lvFleetEditor.HideSelection = false;
+            this._lvFleetEditor.MultiSelect = false;
+            this._lvFleetEditor.UseCompatibleStateImageBehavior = false;
+            this._lvFleetEditor.View = System.Windows.Forms.View.Details;
+            this._lvFleetEditor.Dock = System.Windows.Forms.DockStyle.Fill;
+            this._lvFleetEditor.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colFleetEditor1, this.colFleetEditor2, this.colFleetEditor3, this.colFleetEditor4, this.colFleetEditor5, this.colFleetEditor6, this.colFleetEditor7 });
+            this._lvFleetEditor.Location = new System.Drawing.Point(3, 19);
+            this._lvFleetEditor.Size = new System.Drawing.Size(694, 231);
+            this.colFleetEditor1.Text = "Placa";
+            this.colFleetEditor1.Width = 85;
+            this.colFleetEditor2.Text = "Descripción";
+            this.colFleetEditor2.Width = 175;
+            this.colFleetEditor3.Text = "Cap. (kg)";
+            this.colFleetEditor3.Width = 82;
+            this.colFleetEditor4.Text = "Carga (kg)";
+            this.colFleetEditor4.Width = 82;
+            this.colFleetEditor5.Text = "Cap. (m³)";
+            this.colFleetEditor5.Width = 82;
+            this.colFleetEditor6.Text = "Vol. (m³)";
+            this.colFleetEditor6.Width = 82;
+            this.colFleetEditor7.Text = "Pedidos";
+            this.colFleetEditor7.Width = 75;
+
+            // =====================================================================
+            // TAB 5: ANALISIS DE RENDIMIENTO (Busqueda + Ordenamiento)
+            // =====================================================================
+            this.tabSorting.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.tabSorting.Name = "tabSorting";
+            this.tabSorting.Text = "Análisis de Rendimiento";
+            this.tabSorting.Controls.Add(this.subTabsAnalytics);
+
+            this.subTabsAnalytics.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.subTabsAnalytics.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.subTabsAnalytics.Location = new System.Drawing.Point(0, 0);
+            this.subTabsAnalytics.Name = "subTabsAnalytics";
+            this.subTabsAnalytics.SelectedIndex = 0;
+            this.subTabsAnalytics.Size = new System.Drawing.Size(1132, 686);
+            this.subTabsAnalytics.Controls.Add(this.subTabSearchBench);
+            this.subTabsAnalytics.Controls.Add(this.subTabSortBench);
+
+            this.subTabSearchBench.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.subTabSearchBench.Name = "subTabSearchBench";
+            this.subTabSearchBench.Padding = new System.Windows.Forms.Padding(6);
+            this.subTabSearchBench.Text = "Rendimiento de Búsqueda (Secuencial vs ABB vs Hash)";
+            this.subTabSearchBench.Controls.Add(this.gbBench);
+
+            this.gbBench.BackColor = System.Drawing.Color.White;
+            this.gbBench.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbBench.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbBench.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gbBench.Location = new System.Drawing.Point(6, 6);
+            this.gbBench.Name = "gbBench";
+            this.gbBench.Size = new System.Drawing.Size(1112, 646);
+            this.gbBench.Text = "Benchmark de búsqueda por número de guía";
+            this.gbBench.Controls.Add(this.lblSearches);
+            this.gbBench.Controls.Add(this._txtSearches);
+            this.gbBench.Controls.Add(this._btnBenchmark);
+            this.gbBench.Controls.Add(this._lblBenchmark);
+            this.gbBench.Controls.Add(this._lvBenchmark);
+            this.gbBench.Controls.Add(this._chart);
+
+            this.lblSearches.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSearches.Location = new System.Drawing.Point(14, 32);
+            this.lblSearches.Size = new System.Drawing.Size(145, 22);
+            this.lblSearches.Text = "Búsquedas por tamaño:";
+            this._txtSearches.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtSearches.Location = new System.Drawing.Point(165, 29);
+            this._txtSearches.Size = new System.Drawing.Size(80, 23);
+            this._txtSearches.Text = "2000";
+
+            this._btnBenchmark.Location = new System.Drawing.Point(255, 27);
+            this._btnBenchmark.Size = new System.Drawing.Size(295, 28);
+            this._btnBenchmark.Text = "Ejecutar prueba (10,000 / 50,000 / 100,000)";
+            this._btnBenchmark.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this._btnBenchmark.Cursor = System.Windows.Forms.Cursors.Hand;
+            this._btnBenchmark.FlatAppearance.BorderSize = 0;
+            this._btnBenchmark.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this._btnBenchmark.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this._btnBenchmark.ForeColor = System.Drawing.Color.White;
+            this._btnBenchmark.UseVisualStyleBackColor = false;
+            this._btnBenchmark.Click += new System.EventHandler(this._btnBenchmark_Click);
+
+            this._lblBenchmark.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblBenchmark.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblBenchmark.Location = new System.Drawing.Point(14, 62);
+            this._lblBenchmark.Size = new System.Drawing.Size(1080, 20);
+            this._lblBenchmark.Text = "Compara tiempo promedio (µs) y comparaciones de clave en estructuras de búsqueda.";
+
+            this._lvBenchmark.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvBenchmark.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvBenchmark.FullRowSelect = true;
+            this._lvBenchmark.GridLines = true;
+            this._lvBenchmark.HideSelection = false;
+            this._lvBenchmark.MultiSelect = false;
+            this._lvBenchmark.UseCompatibleStateImageBehavior = false;
+            this._lvBenchmark.View = System.Windows.Forms.View.Details;
+            this._lvBenchmark.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this._lvBenchmark.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colBenchmark1, this.colBenchmark2, this.colBenchmark3, this.colBenchmark4, this.colBenchmark5, this.colBenchmark6, this.colBenchmark7, this.colBenchmark8, this.colBenchmark9, this.colBenchmark10, this.colBenchmark11 });
+            this._lvBenchmark.Location = new System.Drawing.Point(14, 90);
+            this._lvBenchmark.Size = new System.Drawing.Size(610, 540);
+            this.colBenchmark1.Text = "n";
+            this.colBenchmark1.Width = 65;
+            this.colBenchmark2.Text = "Sec (µs)";
+            this.colBenchmark2.Width = 62;
+            this.colBenchmark3.Text = "ABB (µs)";
+            this.colBenchmark3.Width = 62;
+            this.colBenchmark4.Text = "Hash (µs)";
+            this.colBenchmark4.Width = 62;
+            this.colBenchmark5.Text = "Sec comp";
+            this.colBenchmark5.Width = 65;
+            this.colBenchmark6.Text = "ABB comp";
+            this.colBenchmark6.Width = 62;
+            this.colBenchmark7.Text = "Hash comp";
+            this.colBenchmark7.Width = 62;
+            this.colBenchmark8.Text = "Ins ABB";
+            this.colBenchmark8.Width = 55;
+            this.colBenchmark9.Text = "Ins Hash";
+            this.colBenchmark9.Width = 55;
+            this.colBenchmark10.Text = "Alt ABB";
+            this.colBenchmark10.Width = 50;
+            this.colBenchmark11.Text = "Carga";
+            this.colBenchmark11.Width = 48;
+
+            this._chart.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._chart.Location = new System.Drawing.Point(634, 90);
+            this._chart.Size = new System.Drawing.Size(464, 540);
+
+            this.subTabSortBench.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.subTabSortBench.Name = "subTabSortBench";
+            this.subTabSortBench.Padding = new System.Windows.Forms.Padding(6);
+            this.subTabSortBench.Text = "Rendimiento de Ordenamiento (QuickSort vs MergeSort vs InsertionSort)";
+            this.subTabSortBench.Controls.Add(this.gbSortBench);
+
+            this.gbSortBench.BackColor = System.Drawing.Color.White;
+            this.gbSortBench.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.gbSortBench.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.gbSortBench.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gbSortBench.Location = new System.Drawing.Point(6, 6);
+            this.gbSortBench.Name = "gbSortBench";
+            this.gbSortBench.Size = new System.Drawing.Size(1112, 646);
+            this.gbSortBench.Text = "Benchmark de ordenamiento (usa el criterio elegido en Inventario y Catálogo)";
+            this.gbSortBench.Controls.Add(this.lblSortReps);
+            this.gbSortBench.Controls.Add(this._txtSortReps);
+            this.gbSortBench.Controls.Add(this._chkSortQuadratic);
+            this.gbSortBench.Controls.Add(this.btnSortBenchmark);
+            this.gbSortBench.Controls.Add(this.btnSortExport);
+            this.gbSortBench.Controls.Add(this._lblSortBenchmark);
+            this.gbSortBench.Controls.Add(this._lvSortBench);
+            this.gbSortBench.Controls.Add(this._sortChart);
+
+            this.lblSortReps.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblSortReps.Location = new System.Drawing.Point(14, 32);
+            this.lblSortReps.Size = new System.Drawing.Size(85, 22);
+            this.lblSortReps.Text = "Repeticiones:";
+            this._txtSortReps.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._txtSortReps.Location = new System.Drawing.Point(102, 29);
+            this._txtSortReps.Size = new System.Drawing.Size(52, 23);
+            this._txtSortReps.Text = "5";
+
+            this._chkSortQuadratic.AutoSize = true;
+            this._chkSortQuadratic.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._chkSortQuadratic.Location = new System.Drawing.Point(168, 31);
+            this._chkSortQuadratic.Text = "Incluir InsertionSort O(n²) (lento)";
+
+            this.btnSortBenchmark.Location = new System.Drawing.Point(390, 27);
+            this.btnSortBenchmark.Size = new System.Drawing.Size(295, 28);
+            this.btnSortBenchmark.Text = "Ejecutar prueba (10,000 / 50,000 / 100,000)";
+            this.btnSortBenchmark.BackColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSortBenchmark.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSortBenchmark.FlatAppearance.BorderSize = 0;
+            this.btnSortBenchmark.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSortBenchmark.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnSortBenchmark.ForeColor = System.Drawing.Color.White;
+            this.btnSortBenchmark.UseVisualStyleBackColor = false;
+            this.btnSortBenchmark.Click += new System.EventHandler(this.btnSortBenchmark_Click);
+
+            this.btnSortExport.Location = new System.Drawing.Point(695, 27);
+            this.btnSortExport.Size = new System.Drawing.Size(120, 28);
+            this.btnSortExport.Text = "Exportar CSV";
+            this.btnSortExport.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnSortExport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSortExport.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnSortExport.FlatAppearance.BorderSize = 1;
+            this.btnSortExport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSortExport.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.btnSortExport.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.btnSortExport.UseVisualStyleBackColor = false;
+            this.btnSortExport.Click += new System.EventHandler(this.btnSortExport_Click);
+
+            this._lblSortBenchmark.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this._lblSortBenchmark.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this._lblSortBenchmark.Location = new System.Drawing.Point(14, 62);
+            this._lblSortBenchmark.Size = new System.Drawing.Size(1080, 20);
+            this._lblSortBenchmark.Text = "Compara tiempo de ejecución (ms), comparaciones y profundidad de pila.";
+
+            this._lvSortBench.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this._lvSortBench.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._lvSortBench.FullRowSelect = true;
+            this._lvSortBench.GridLines = true;
+            this._lvSortBench.HideSelection = false;
+            this._lvSortBench.MultiSelect = false;
+            this._lvSortBench.UseCompatibleStateImageBehavior = false;
+            this._lvSortBench.View = System.Windows.Forms.View.Details;
+            this._lvSortBench.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left;
+            this._lvSortBench.Columns.AddRange(new System.Windows.Forms.ColumnHeader[] { this.colSortBench1, this.colSortBench2, this.colSortBench3, this.colSortBench4, this.colSortBench5, this.colSortBench6, this.colSortBench7, this.colSortBench8 });
+            this._lvSortBench.Location = new System.Drawing.Point(14, 90);
+            this._lvSortBench.Size = new System.Drawing.Size(610, 540);
+            this.colSortBench1.Text = "n";
+            this.colSortBench1.Width = 72;
+            this.colSortBench2.Text = "Quick (ms)";
+            this.colSortBench2.Width = 75;
+            this.colSortBench3.Text = "Merge (ms)";
+            this.colSortBench3.Width = 75;
+            this.colSortBench4.Text = "Insert. (ms)";
+            this.colSortBench4.Width = 75;
+            this.colSortBench5.Text = "Quick comp";
+            this.colSortBench5.Width = 82;
+            this.colSortBench6.Text = "Merge comp";
+            this.colSortBench6.Width = 82;
+            this.colSortBench7.Text = "Insert. comp";
+            this.colSortBench7.Width = 82;
+            this.colSortBench8.Text = "Prof. pila";
+            this.colSortBench8.Width = 65;
+
+            this._sortChart.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+            this._sortChart.Location = new System.Drawing.Point(634, 90);
+            this._sortChart.Size = new System.Drawing.Size(464, 540);
+
+            //
             // statusStrip
-            // 
-            statusStrip.BackColor = Color.White;
-            statusStrip.Items.AddRange(new ToolStripItem[] { _statusLabel });
-            statusStrip.Location = new Point(224, 727);
-            statusStrip.Name = "statusStrip";
-            statusStrip.Size = new Size(1146, 22);
-            statusStrip.TabIndex = 3;
-            // 
-            // _statusLabel
-            // 
-            _statusLabel.Font = new Font("Segoe UI", 9F);
-            _statusLabel.ForeColor = Color.FromArgb(30, 41, 59);
-            _statusLabel.Name = "_statusLabel";
-            _statusLabel.Size = new Size(35, 17);
-            _statusLabel.Text = "Listo.";
-            // 
+            //
+            this.statusStrip.BackColor = System.Drawing.Color.White;
+            this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] { this._statusLabel });
+            this.statusStrip.Location = new System.Drawing.Point(224, 776);
+            this.statusStrip.Name = "statusStrip";
+            this.statusStrip.Size = new System.Drawing.Size(1156, 24);
+            this.statusStrip.TabIndex = 3;
+
+            this._statusLabel.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this._statusLabel.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this._statusLabel.Name = "_statusLabel";
+            this._statusLabel.Size = new System.Drawing.Size(42, 19);
+            this._statusLabel.Text = "Listo.";
+
+            //
             // MainForm
-            // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(241, 245, 249);
-            ClientSize = new Size(1370, 749);
-            Controls.Add(pnlMainHost);
-            Controls.Add(statusStrip);
-            Controls.Add(pnlHeader);
-            Controls.Add(pnlSidebar);
-            Font = new Font("Segoe UI", 9F);
-            MinimumSize = new Size(1240, 734);
-            Name = "MainForm";
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "Logística Pro — Sistema Integral de Operaciones y Enrutamiento";
-            pnlSidebar.ResumeLayout(false);
-            pnlBrand.ResumeLayout(false);
-            pnlHeader.ResumeLayout(false);
-            pnlKpiCatalog.ResumeLayout(false);
-            pnlKpiFleet.ResumeLayout(false);
-            pnlKpiQueue.ResumeLayout(false);
-            pnlKpiBuffer.ResumeLayout(false);
-            pnlMainHost.ResumeLayout(false);
-            tabs.ResumeLayout(false);
-            tabReception.ResumeLayout(false);
-            gbBuffer.ResumeLayout(false);
-            gbBuffer.PerformLayout();
-            gbOrder.ResumeLayout(false);
-            gbOrder.PerformLayout();
-            gbCustomers.ResumeLayout(false);
-            gbCustomer.ResumeLayout(false);
-            gbCustomer.PerformLayout();
-            tabDispatch.ResumeLayout(false);
-            gbAudit.ResumeLayout(false);
-            gbDispatched.ResumeLayout(false);
-            gbFleetLoad.ResumeLayout(false);
-            gbQueue.ResumeLayout(false);
-            tabRoutes.ResumeLayout(false);
-            gbTrace.ResumeLayout(false);
-            gbDistances.ResumeLayout(false);
-            gbSheet.ResumeLayout(false);
-            gbSheet.PerformLayout();
-            gbMap.ResumeLayout(false);
-            gbRoute.ResumeLayout(false);
-            tabCatalog.ResumeLayout(false);
-            subTabsCatalog.ResumeLayout(false);
-            subTabInventory.ResumeLayout(false);
-            gbInventory.ResumeLayout(false);
-            subTabSorted.ResumeLayout(false);
-            gbSortBatch.ResumeLayout(false);
-            gbIndex.ResumeLayout(false);
-            gbIndex.PerformLayout();
-            tabNetwork.ResumeLayout(false);
-            gbFleetList.ResumeLayout(false);
-            gbNodes.ResumeLayout(false);
-            gbFleetEditor.ResumeLayout(false);
-            gbFleetEditor.PerformLayout();
-            gbRoad.ResumeLayout(false);
-            gbRoad.PerformLayout();
-            gbNode.ResumeLayout(false);
-            gbNode.PerformLayout();
-            tabSorting.ResumeLayout(false);
-            subTabsAnalytics.ResumeLayout(false);
-            subTabSearchBench.ResumeLayout(false);
-            gbBench.ResumeLayout(false);
-            gbBench.PerformLayout();
-            subTabSortBench.ResumeLayout(false);
-            gbSortBench.ResumeLayout(false);
-            gbSortBench.PerformLayout();
-            statusStrip.ResumeLayout(false);
-            statusStrip.PerformLayout();
-            ResumeLayout(false);
-            PerformLayout();
+            //
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.ClientSize = new System.Drawing.Size(1380, 800);
+            this.MinimumSize = new System.Drawing.Size(1240, 740);
+            this.Controls.Add(this.pnlMainHost);
+            this.Controls.Add(this.statusStrip);
+            this.Controls.Add(this.pnlHeader);
+            this.Controls.Add(this.pnlSidebar);
+            this.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.Name = "MainForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "Logística Pro — Sistema Integral de Operaciones y Enrutamiento";
+
+            this.pnlSidebar.ResumeLayout(false);
+            this.pnlBrand.ResumeLayout(false);
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlKpiBuffer.ResumeLayout(false);
+            this.pnlKpiQueue.ResumeLayout(false);
+            this.pnlKpiFleet.ResumeLayout(false);
+            this.pnlKpiCatalog.ResumeLayout(false);
+            this.pnlMainHost.ResumeLayout(false);
+            this.tabs.ResumeLayout(false);
+            this.tabReception.ResumeLayout(false);
+            this.gbCustomer.ResumeLayout(false);
+            this.gbCustomer.PerformLayout();
+            this.gbCustomers.ResumeLayout(false);
+            this.gbOrder.ResumeLayout(false);
+            this.gbOrder.PerformLayout();
+            this.gbBuffer.ResumeLayout(false);
+            this.gbBuffer.PerformLayout();
+            this.tabDispatch.ResumeLayout(false);
+            this.gbQueue.ResumeLayout(false);
+            this.gbFleetLoad.ResumeLayout(false);
+            this.gbDispatched.ResumeLayout(false);
+            this.gbAudit.ResumeLayout(false);
+            this.tabRoutes.ResumeLayout(false);
+            this.gbRoute.ResumeLayout(false);
+            this.gbMap.ResumeLayout(false);
+            this.gbSheet.ResumeLayout(false);
+            this.gbSheet.PerformLayout();
+            this.gbDistances.ResumeLayout(false);
+            this.gbTrace.ResumeLayout(false);
+            this.tabCatalog.ResumeLayout(false);
+            this.gbIndex.ResumeLayout(false);
+            this.gbIndex.PerformLayout();
+            this.gbSortBatch.ResumeLayout(false);
+            this.subTabsCatalog.ResumeLayout(false);
+            this.subTabInventory.ResumeLayout(false);
+            this.gbInventory.ResumeLayout(false);
+            this.subTabSorted.ResumeLayout(false);
+            this.tabNetwork.ResumeLayout(false);
+            this.gbNode.ResumeLayout(false);
+            this.gbNode.PerformLayout();
+            this.gbRoad.ResumeLayout(false);
+            this.gbRoad.PerformLayout();
+            this.gbFleetEditor.ResumeLayout(false);
+            this.gbFleetEditor.PerformLayout();
+            this.gbNodes.ResumeLayout(false);
+            this.gbFleetList.ResumeLayout(false);
+            this.tabSorting.ResumeLayout(false);
+            this.subTabsAnalytics.ResumeLayout(false);
+            this.subTabSearchBench.ResumeLayout(false);
+            this.gbBench.ResumeLayout(false);
+            this.gbBench.PerformLayout();
+            this.subTabSortBench.ResumeLayout(false);
+            this.gbSortBench.ResumeLayout(false);
+            this.gbSortBench.PerformLayout();
+            this.statusStrip.ResumeLayout(false);
+            this.statusStrip.PerformLayout();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         private System.Windows.Forms.Panel pnlSidebar;
@@ -3484,6 +2482,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.TextBox _txtZip;
         private System.Windows.Forms.Label lblService;
         private System.Windows.Forms.ComboBox _cmbService;
+        private System.Windows.Forms.ComboBox _cmbDispatchPolicy;
         private System.Windows.Forms.Button btnAddPackage;
         private System.Windows.Forms.ColumnHeader colDraft1;
         private System.Windows.Forms.ColumnHeader colDraft2;
@@ -3535,6 +2534,7 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colFleet4;
         private System.Windows.Forms.ColumnHeader colFleet5;
         private System.Windows.Forms.ColumnHeader colFleet6;
+        private System.Windows.Forms.ColumnHeader colFleet7;
         private System.Windows.Forms.ListView _lvFleet;
         private System.Windows.Forms.Label lblFleetNote;
         private System.Windows.Forms.GroupBox gbDispatched;
@@ -3648,12 +2648,16 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.TextBox _txtVehicleDescription;
         private System.Windows.Forms.Label lblVehicleCapacity;
         private System.Windows.Forms.TextBox _txtVehicleCapacity;
+        private System.Windows.Forms.Label lblVehicleVolume;
+        private System.Windows.Forms.TextBox _txtVehicleVolume;
         private System.Windows.Forms.Button btnAddVehicle;
         private System.Windows.Forms.ColumnHeader colFleetEditor1;
         private System.Windows.Forms.ColumnHeader colFleetEditor2;
         private System.Windows.Forms.ColumnHeader colFleetEditor3;
         private System.Windows.Forms.ColumnHeader colFleetEditor4;
         private System.Windows.Forms.ColumnHeader colFleetEditor5;
+        private System.Windows.Forms.ColumnHeader colFleetEditor6;
+        private System.Windows.Forms.ColumnHeader colFleetEditor7;
         private System.Windows.Forms.ListView _lvFleetEditor;
         private System.Windows.Forms.TabPage tabRoutes;
         private System.Windows.Forms.GroupBox gbRoute;

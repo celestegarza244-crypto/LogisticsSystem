@@ -42,6 +42,22 @@ public sealed class DispatchService
     public int QueuedCount => _queue.Count;
 
     /// <summary>Orders in dispatch order (express first, then FIFO).</summary>
+
+    public void SetPriorityMode(DispatchPriorityMode mode)
+    {
+        Order.DispatchMode = mode;
+        Order[] items = _queue.ToSortedArray();
+        while (!_queue.IsEmpty)
+        {
+            _queue.Dequeue();
+        }
+
+        foreach (Order item in items)
+        {
+            _queue.Enqueue(item);
+        }
+    }
+
     public Order[] GetQueueSnapshot() => _queue.ToSortedArray();
 
     /// <summary>Registers an order (reception buffer + audit) and optionally releases it to the queue.</summary>
@@ -85,11 +101,11 @@ public sealed class DispatchService
         }
 
         Order next = _queue.Peek();
-        Vehicle? vehicle = Fleet.FindBestFit(next.TotalWeightKg);
+        Vehicle? vehicle = Fleet.FindBestFit(next.TotalWeightKg, next.TotalVolumeM3);
         if (vehicle is null)
         {
             return new DispatchResult(DispatchOutcome.NoVehicleAvailable, next, null,
-                $"Ningún vehículo tiene {next.TotalWeightKg:0.##} kg disponibles para {next.Id}. El pedido permanece al inicio de la cola.");
+                $"Ningún vehículo tiene {next.TotalWeightKg:0.##} kg y {next.TotalVolumeM3:0.###} m³ disponibles para {next.Id}. El pedido permanece al inicio de la cola.");
         }
 
         _queue.Dequeue();
@@ -97,10 +113,10 @@ public sealed class DispatchService
         next.SetStatus(ShipmentStatus.Dispatched);
         ApplyLocations(next);
         Audit.Record(OperationType.Dispatch, next, ShipmentStatus.Queued, vehicle,
-            $"Pedido {next.Id} ({next.Service}) asignado al vehículo {vehicle.Plate}.");
+            $"Pedido {next.Id} ({next.Service}, {next.TotalWeightKg:0.##} kg, {next.TotalVolumeM3:0.###} m³) asignado a {vehicle.Plate}.");
 
         return new DispatchResult(DispatchOutcome.Dispatched, next, vehicle,
-            $"Pedido {next.Id} ({next.Service}, {next.TotalWeightKg:0.##} kg) asignado a {vehicle.Plate}.");
+            $"Pedido {next.Id} ({next.Service}, {next.TotalWeightKg:0.##} kg, {next.TotalVolumeM3:0.###} m³) asignado a {vehicle.Plate}.");
     }
 
     /// <summary>Cancels an order that has not been dispatched yet.</summary>

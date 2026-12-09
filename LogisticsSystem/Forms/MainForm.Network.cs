@@ -48,15 +48,20 @@ public partial class MainForm
     {
         if (!Ui.TryParseDouble(_txtVehicleCapacity.Text, out double capacity))
         {
-            throw new ArgumentException("La capacidad debe ser un número válido.");
+            throw new ArgumentException("La capacidad en kg debe ser un número válido.");
         }
 
-        Vehicle vehicle = new(_txtPlate.Text, _txtVehicleDescription.Text.Trim(), capacity);
+        if (!Ui.TryParseDouble(_txtVehicleVolume.Text, out double volumeM3) || volumeM3 <= 0)
+        {
+            throw new ArgumentException("La capacidad en m³ debe ser mayor que 0.");
+        }
+
+        Vehicle vehicle = new(_txtPlate.Text, _txtVehicleDescription.Text.Trim(), capacity, volumeM3);
         _fleet.Add(vehicle);
         _txtPlate.Clear();
         _txtVehicleDescription.Clear();
         RefreshAll();
-        SetStatus($"Vehículo {vehicle.Plate} agregado a la flota.");
+        SetStatus($"Vehículo {vehicle.Plate} ({capacity:0.##} kg, {volumeM3:0.##} m³) agregado a la flota.");
     }
 
     /// <summary>Opción del combo de zonas: el C.P. y el texto que se muestra.</summary>
@@ -155,7 +160,8 @@ public partial class MainForm
         {
             Vehicle v = vehicles[i];
             fleetRows[i] = Ui.Row(v, v.Plate, v.Description, v.CapacityKg.ToString("0.##"),
-                v.CurrentLoadKg.ToString("0.##"), v.AssignedOrderCount.ToString());
+                v.CurrentLoadKg.ToString("0.##"), v.CapacityM3.ToString("0.##"),
+                v.CurrentVolumeM3.ToString("0.###"), v.AssignedOrderCount.ToString());
         }
 
         Ui.Fill(_lvFleetEditor, fleetRows);

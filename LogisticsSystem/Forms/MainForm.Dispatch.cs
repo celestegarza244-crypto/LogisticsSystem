@@ -1,10 +1,28 @@
-﻿using LogisticsSystem.Models;
+using LogisticsSystem.Models;
 using LogisticsSystem.Services;
 
 namespace LogisticsSystem.Forms;
 
 public partial class MainForm
 {
+    private void SwitchDispatchPolicy()
+    {
+        if (_dispatch is null)
+        {
+            return;
+        }
+
+        DispatchPriorityMode mode = _cmbDispatchPolicy.SelectedIndex == 1
+            ? DispatchPriorityMode.ExpressThenFifo
+            : DispatchPriorityMode.ExpressThenLargestFirst;
+
+        _dispatch.SetPriorityMode(mode);
+        RefreshDispatch();
+        SetStatus(mode == DispatchPriorityMode.ExpressThenLargestFirst
+            ? "Política activa: Express primero, luego mayor volumen y peso."
+            : "Política activa: Express primero, luego orden de llegada (FIFO).");
+    }
+
     private void DispatchNext()
     {
         DispatchResult result = _dispatch.DispatchNext();
@@ -59,7 +77,7 @@ public partial class MainForm
         {
             Order o = queue[i];
             ListViewItem row = Ui.Row(o, (i + 1).ToString(), o.Id, o.Customer.Name, ServiceText(o.Service),
-                o.PackageCount.ToString(), o.TotalWeightKg.ToString("0.##"), o.ArrivalSequence.ToString(), DestinationText(o));
+                o.PackageCount.ToString(), o.TotalWeightKg.ToString("0.##"), o.TotalVolumeM3.ToString("0.###"), DestinationText(o));
             if (o.Service == ServiceType.Express)
             {
                 row.BackColor = Color.FromArgb(255, 241, 204);
@@ -69,7 +87,7 @@ public partial class MainForm
         }
 
         Ui.Fill(_lvQueue, queueRows);
-        _lblQueueInfo.Text = $"{queue.Length} pedido(s) en espera. Siguiente a despachar: " +
+        _lblQueueInfo.Text = $"{queue.Length} pedido(s) en espera. Siguiente: " +
                              (queue.Length > 0 ? queue[0].ToString() : "ninguno");
 
         Vehicle[] vehicles = _fleet.ToArray();
@@ -79,7 +97,8 @@ public partial class MainForm
         {
             Vehicle v = vehicles[i];
             fleetRows[i] = Ui.Row(v, v.Plate, v.Description, v.CapacityKg.ToString("0.##"),
-                v.CurrentLoadKg.ToString("0.##"), v.AvailableKg.ToString("0.##"), v.AssignedOrderCount.ToString());
+                v.AvailableKg.ToString("0.##"), v.CapacityM3.ToString("0.##"), v.AvailableM3.ToString("0.###"),
+                v.AssignedOrderCount.ToString());
             assignedCount += v.AssignedOrderCount;
         }
 

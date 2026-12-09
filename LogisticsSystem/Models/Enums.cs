@@ -57,3 +57,9 @@ public enum OperationType
     /// <summary>An order was cancelled.</summary>
     Cancellation
 }
+
+public enum DispatchPriorityMode
+{
+    ExpressThenFifo,
+    ExpressThenLargestFirst
+}

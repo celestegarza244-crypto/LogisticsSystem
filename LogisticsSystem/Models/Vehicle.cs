@@ -1,39 +1,40 @@
-﻿using LogisticsSystem.DataStructures;
+using LogisticsSystem.DataStructures;
 
 namespace LogisticsSystem.Models;
 
-/// <summary>A delivery vehicle with a weight capacity. Assigned orders are kept in a linked stack.</summary>
 public sealed class Vehicle
 {
     private readonly LinkedStack<Order> _orders = new();
 
-    /// <summary>Creates a vehicle.</summary>
-    public Vehicle(string plate, string description, double capacityKg)
+    public Vehicle(string plate, string description, double capacityKg, double capacityM3 = 0)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(plate);
         if (!double.IsFinite(capacityKg) || capacityKg <= 0)
         {
-            throw new ArgumentException("La capacidad debe ser mayor que 0 kg.", nameof(capacityKg));
+            throw new ArgumentException("La capacidad de peso debe ser mayor que 0 kg.", nameof(capacityKg));
+        }
+
+        if (!double.IsFinite(capacityM3) || capacityM3 < 0)
+        {
+            throw new ArgumentException("La capacidad de volumen no puede ser negativa.", nameof(capacityM3));
         }
 
         Plate = plate.Trim().ToUpperInvariant();
         Description = description?.Trim() ?? string.Empty;
         CapacityKg = capacityKg;
+        CapacityM3 = capacityM3 > 0 ? capacityM3 : Math.Round(capacityKg / 250.0, 2);
     }
 
-    /// <summary>License plate (unique).</summary>
     public string Plate { get; }
 
-    /// <summary>Description (type of vehicle).</summary>
     public string Description { get; }
 
-    /// <summary>Maximum load in kilograms.</summary>
     public double CapacityKg { get; }
 
-    /// <summary>Number of orders assigned (including delivered ones).</summary>
+    public double CapacityM3 { get; }
+
     public int AssignedOrderCount => _orders.Count;
 
-    /// <summary>Weight of the orders that are still on board (status Dispatched).</summary>
     public double CurrentLoadKg
     {
         get
@@ -51,26 +52,46 @@ public sealed class Vehicle
         }
     }
 
-    /// <summary>Remaining capacity in kilograms.</summary>
+    public double CurrentVolumeM3
+    {
+        get
+        {
+            double total = 0;
+            foreach (Order order in _orders.ToArray())
+            {
+                if (order.Status == ShipmentStatus.Dispatched)
+                {
+                    total += order.TotalVolumeM3;
+                }
+            }
+
+            return total;
+        }
+    }
+
     public double AvailableKg => CapacityKg - CurrentLoadKg;
 
-    /// <summary>True when an additional weight fits in the vehicle.</summary>
-    public bool CanLoad(double weightKg) => double.IsFinite(weightKg) && weightKg <= AvailableKg + 1e-9;
+    public double AvailableM3 => CapacityM3 - CurrentVolumeM3;
 
-    /// <summary>Assigns an order to the vehicle. Throws when the capacity would be exceeded.</summary>
+    public bool CanLoad(double weightKg, double volumeM3 = 0) =>
+        double.IsFinite(weightKg)
+        && double.IsFinite(volumeM3)
+        && weightKg <= AvailableKg + 1e-9
+        && volumeM3 <= AvailableM3 + 1e-9;
+
     public void Load(Order order)
     {
         ArgumentNullException.ThrowIfNull(order);
-        if (!CanLoad(order.TotalWeightKg))
+        if (!CanLoad(order.TotalWeightKg, order.TotalVolumeM3))
         {
             throw new InvalidOperationException(
-                $"El vehículo {Plate} solo tiene {AvailableKg:0.##} kg disponibles; el pedido pesa {order.TotalWeightKg:0.##} kg.");
+                $"El vehículo {Plate} solo dispone de {AvailableKg:0.##} kg y {AvailableM3:0.###} m³; " +
+                $"el pedido requiere {order.TotalWeightKg:0.##} kg y {order.TotalVolumeM3:0.###} m³.");
         }
 
         _orders.Push(order);
     }
 
-    /// <summary>Removes the last assigned order (LIFO). Used when a dispatch is reverted.</summary>
     public void Unload(Order order)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -82,9 +103,7 @@ public sealed class Vehicle
         _orders.Pop();
     }
 
-    /// <summary>Returns the assigned orders, newest first.</summary>
     public Order[] GetAssignedOrders() => _orders.ToArray();
 
-    /// <inheritdoc />
-    public override string ToString() => $"{Plate} ({CapacityKg:0.##} kg)";
+    public override string ToString() => $"{Plate} ({CapacityKg:0.##} kg / {CapacityM3:0.##} m³)";
 }

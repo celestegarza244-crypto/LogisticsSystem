@@ -101,8 +101,9 @@ public partial class MainForm
         for (int i = 0; i < drafts.Length; i++)
         {
             PackageDraft d = drafts[i];
-            rows[i] = Ui.Row(d, d.WeightKg.ToString("0.##"), d.LengthCm.ToString("0.##"), d.WidthCm.ToString("0.##"),
-                d.HeightCm.ToString("0.##"), _network.DescribeZip(d.DestinationZip), ServiceText(d.Service));
+            double volM3 = (d.LengthCm * d.WidthCm * d.HeightCm) / 1_000_000.0;
+            rows[i] = Ui.Row(d, d.WeightKg.ToString("0.##"), $"{d.LengthCm:0.##}×{d.WidthCm:0.##}×{d.HeightCm:0.##}",
+                volM3.ToString("0.####"), _network.DescribeZip(d.DestinationZip), ServiceText(d.Service));
         }
 
         Ui.Fill(_lvDraft, rows);

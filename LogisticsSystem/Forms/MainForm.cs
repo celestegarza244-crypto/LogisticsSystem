@@ -30,6 +30,7 @@ namespace LogisticsSystem.Forms
         {
             InitializeComponent();
             SetupNavigation();
+            Order.DispatchMode = DispatchPriorityMode.ExpressThenLargestFirst;
 
             _warehouse = new WarehouseService(_catalog, 10, _network);
             _dispatch = new DispatchService(_warehouse, _fleet);

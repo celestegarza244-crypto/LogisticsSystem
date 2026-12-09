@@ -2,7 +2,6 @@ using LogisticsSystem.DataStructures;
 
 namespace LogisticsSystem.Models;
 
-/// <summary>Fleet of vehicles stored in a singly linked list (dynamic memory).</summary>
 public sealed class VehicleFleet
 {
     private sealed class Node
@@ -16,10 +15,8 @@ public sealed class VehicleFleet
     private Node? _head;
     private Node? _tail;
 
-    /// <summary>Number of vehicles.</summary>
     public int Count { get; private set; }
 
-    /// <summary>Adds a vehicle at the tail in O(1). Plates must be unique.</summary>
     public void Add(Vehicle vehicle)
     {
         ArgumentNullException.ThrowIfNull(vehicle);
@@ -42,7 +39,6 @@ public sealed class VehicleFleet
         Count++;
     }
 
-    /// <summary>Finds a vehicle by plate, O(n).</summary>
     public Vehicle? FindByPlate(string plate)
     {
         ArgumentNullException.ThrowIfNull(plate);
@@ -58,29 +54,34 @@ public sealed class VehicleFleet
         return null;
     }
 
-    /// <summary>
-    /// Best-fit strategy: among the vehicles that can carry the weight, returns the one with the
-    /// smallest remaining capacity (keeps the large vehicles free). Returns null when none fits.
-    /// </summary>
-    public Vehicle? FindBestFit(double weightKg)
+    public Vehicle? FindBestFit(double weightKg, double volumeM3 = 0)
     {
         Vehicle? best = null;
-        double bestAvailable = double.MaxValue;
+        double bestTightness = double.MaxValue;
         for (Node? n = _head; n is not null; n = n.Next)
         {
             Vehicle candidate = n.Vehicle;
-            double available = candidate.AvailableKg;
-            if (candidate.CanLoad(weightKg) && available < bestAvailable)
+            if (!candidate.CanLoad(weightKg, volumeM3))
+            {
+                continue;
+            }
+
+            double remWeightRatio = (candidate.AvailableKg - weightKg) / candidate.CapacityKg;
+            double remVolumeRatio = candidate.CapacityM3 > 0
+                ? (candidate.AvailableM3 - volumeM3) / candidate.CapacityM3
+                : remWeightRatio;
+            double tightness = Math.Min(remWeightRatio, remVolumeRatio);
+
+            if (tightness < bestTightness)
             {
                 best = candidate;
-                bestAvailable = available;
+                bestTightness = tightness;
             }
         }
 
         return best;
     }
 
-    /// <summary>Largest capacity of the fleet (0 when it is empty).</summary>
     public double MaxCapacityKg
     {
         get
@@ -98,7 +99,6 @@ public sealed class VehicleFleet
         }
     }
 
-    /// <summary>Returns the vehicles in insertion order.</summary>
     public Vehicle[] ToArray()
     {
         Vehicle[] result = new Vehicle[Count];
