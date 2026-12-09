@@ -4,10 +4,10 @@ using LogisticsSystem.Abstractions;
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Unsorted list searched with a classic sequential scan, O(n). It is the baseline used by the
-/// benchmark to demonstrate the advantage of the BST and the hash table.
+/// Lista sin ordenar con búsqueda secuencial lineal O(n). Sirve como referencia base en el benchmark
+/// frente al ABB y la Tabla Hash.
 /// </summary>
-/// <typeparam name="TValue">Type of the stored values.</typeparam>
+/// <typeparam name="TValue">Tipo de los valores almacenados.</typeparam>
 public sealed class SequentialIndex<TValue> : IIndex<TValue>
 {
     private sealed class Entry
@@ -37,7 +37,7 @@ public sealed class SequentialIndex<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public void ResetComparisons() => _comparisons = 0;
 
-    /// <summary>Appends without checking for duplicates (O(1)); used to load large benchmark data sets.</summary>
+    /// <summary>Agrega sin verificar duplicados en O(1); se usa para cargar lotes grandes del benchmark.</summary>
     public void Append(string key, TValue value) => _items.Add(new Entry(key, value));
 
     /// <inheritdoc />

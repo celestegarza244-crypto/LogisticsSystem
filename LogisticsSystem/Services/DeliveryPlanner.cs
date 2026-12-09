@@ -5,17 +5,15 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// Builds the delivery route of a vehicle from what it really carries (Phase 3 load) over the logistics network
-/// (Phase 2 graph) using the shortest paths of Phase 5. Greedy nearest-zone-first order: from the current node it
-/// always drives to the closest pending zone. It is a heuristic (the optimal tour is NP-hard), but every leg is an
-/// exact Dijkstra shortest path.
+/// Construye la ruta de reparto de un vehículo según su carga actual usando Dijkstra (Fase 5).
+/// Aplica una heurística voraz (zona pendiente más cercana primero) con tramos mínimos exactos.
 /// </summary>
 public sealed class DeliveryPlanner
 {
     private readonly DistributionNetwork _network;
     private readonly IRouteFinder _router;
 
-    /// <summary>Creates a planner.</summary>
+    /// <summary>Crea un planificador de reparto.</summary>
     public DeliveryPlanner(DistributionNetwork network, IRouteFinder router)
     {
         ArgumentNullException.ThrowIfNull(network);
@@ -25,8 +23,8 @@ public sealed class DeliveryPlanner
     }
 
     /// <summary>
-    /// Plans the route of the orders that are on board (status Dispatched) of the vehicle.
-    /// Throws <see cref="InvalidOperationException"/> when the network has no central warehouse.
+    /// Planifica el recorrido de los pedidos a bordo (en tránsito) del vehículo.
+    /// Lanza <see cref="InvalidOperationException"/> si la red no tiene almacén central.
     /// </summary>
     public DeliveryPlan Plan(Vehicle vehicle)
     {
@@ -43,7 +41,7 @@ public sealed class DeliveryPlanner
         {
             if (order.Status != ShipmentStatus.Dispatched)
             {
-                continue;   // already delivered (or reverted): nothing to drive
+                continue;   // pedido ya entregado o revertido: no requiere recorrido
             }
 
             foreach (Package package in order.GetPackages())
@@ -80,7 +78,7 @@ public sealed class DeliveryPlanner
 
         while (pendingCount > 0)
         {
-            // One Dijkstra from the current node gives the distance to every pending zone.
+            // Un solo Dijkstra desde el nodo actual obtiene la distancia a todas las zonas pendientes
             RouteResult distances = _router.FindShortestPath(current, current, recordTrace: false);
             int best = -1;
             double bestKm = double.PositiveInfinity;
@@ -96,7 +94,7 @@ public sealed class DeliveryPlanner
 
             if (best < 0)
             {
-                // Every remaining zone is unreachable from here.
+                // Las zonas restantes son inalcanzables desde este punto
                 for (int i = 0; i < nodeCount; i++)
                 {
                     if (pending[i])

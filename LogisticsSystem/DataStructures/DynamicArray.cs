@@ -1,16 +1,16 @@
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Resizable array implemented from scratch. The capacity doubles when it is exhausted,
-/// so appending is O(1) amortized and the memory overhead is at most 2n slots.
+/// Arreglo dinámico implementado desde cero. Duplica su capacidad al llenarse para lograr
+/// inserción al final en O(1) amortizado.
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public sealed class DynamicArray<T>
 {
     private T[] _items;
     private int _count;
 
-    /// <summary>Creates an empty array with the given initial capacity.</summary>
+    /// <summary>Crea un arreglo vacío con la capacidad inicial indicada.</summary>
     public DynamicArray(int initialCapacity = 8)
     {
         if (initialCapacity <= 0)
@@ -21,13 +21,13 @@ public sealed class DynamicArray<T>
         _items = new T[initialCapacity];
     }
 
-    /// <summary>Number of stored elements.</summary>
+    /// <summary>Cantidad de elementos almacenados.</summary>
     public int Count => _count;
 
-    /// <summary>Number of allocated slots.</summary>
+    /// <summary>Cantidad de espacios reservados.</summary>
     public int Capacity => _items.Length;
 
-    /// <summary>Gets or sets the element at an index.</summary>
+    /// <summary>Obtiene o asigna el elemento en el índice indicado.</summary>
     public T this[int index]
     {
         get
@@ -42,7 +42,7 @@ public sealed class DynamicArray<T>
         }
     }
 
-    /// <summary>Appends an element at the end. O(1) amortized.</summary>
+    /// <summary>Agrega un elemento al final. O(1) amortizado.</summary>
     public void Add(T item)
     {
         if (_count == _items.Length)
@@ -54,7 +54,7 @@ public sealed class DynamicArray<T>
         _count++;
     }
 
-    /// <summary>Removes the element at an index shifting the following ones. O(n).</summary>
+    /// <summary>Elimina el elemento en el índice desplazando los siguientes. O(n).</summary>
     public void RemoveAt(int index)
     {
         CheckIndex(index);
@@ -64,10 +64,10 @@ public sealed class DynamicArray<T>
         }
 
         _count--;
-        _items[_count] = default!; // release the reference so it can be collected
+        _items[_count] = default!; // libera la referencia para el recolector de basura
     }
 
-    /// <summary>Removes every element.</summary>
+    /// <summary>Vacía todos los elementos.</summary>
     public void Clear()
     {
         for (int i = 0; i < _count; i++)
@@ -78,7 +78,7 @@ public sealed class DynamicArray<T>
         _count = 0;
     }
 
-    /// <summary>Returns a copy of the stored elements.</summary>
+    /// <summary>Devuelve una copia de los elementos almacenados.</summary>
     public T[] ToArray()
     {
         T[] copy = new T[_count];

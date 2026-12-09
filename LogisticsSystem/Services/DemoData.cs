@@ -5,27 +5,27 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// Loads fictitious demo data (vehicles, distribution network, customers and initial orders)
-/// from <c>Data/demo_data.json</c> using <see cref="JsonSerializer"/> and plain arrays (no native collections).
+/// Carga datos ficticios (flota, red de distribución, clientes y pedidos iniciales)
+/// desde <c>Data/demo_data.json</c> usando <see cref="JsonSerializer"/> y arreglos planos.
 /// </summary>
 public static class DemoData
 {
-    /// <summary>ZIP code of the central warehouse (Frontera).</summary>
+    /// <summary>Código postal del almacén central (Frontera).</summary>
     public const string WarehouseZip = "25600";
 
-    /// <summary>ZIP code of the collection center of Monclova.</summary>
+    /// <summary>Código postal del centro de acopio Monclova.</summary>
     public const string MonclovaCenterZip = "25700";
 
-    /// <summary>ZIP code of the collection center of Castaños.</summary>
+    /// <summary>Código postal del centro de acopio Castaños.</summary>
     public const string CastanosCenterZip = "25870";
 
-    /// <summary>Service zone "Col. Centro".</summary>
+    /// <summary>Zona de servicio "Col. Centro".</summary>
     public const string CentroZip = "25000";
 
-    /// <summary>Service zone "Col. Guadalupe".</summary>
+    /// <summary>Zona de servicio "Col. Guadalupe".</summary>
     public const string GuadalupeZip = "25750";
 
-    /// <summary>Service zone "Col. Hidalgo".</summary>
+    /// <summary>Zona de servicio "Col. Hidalgo".</summary>
     public const string HidalgoZip = "25871";
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -34,10 +34,10 @@ public static class DemoData
         Converters = { new JsonStringEnumConverter() }
     };
 
-    /// <summary>Default path of the JSON file with the preloaded company data.</summary>
+    /// <summary>Ruta predeterminada del archivo JSON con los datos de prueba.</summary>
     public static string DefaultJsonPath => Path.Combine(AppContext.BaseDirectory, "Data", "demo_data.json");
 
-    /// <summary>Loads demo customers, vehicles and logistics network from the JSON data file.</summary>
+    /// <summary>Carga vehículos, red logística y clientes desde el archivo JSON.</summary>
     public static void Seed(WarehouseService warehouse, VehicleFleet fleet, DistributionNetwork network, string? jsonPath = null)
     {
         ArgumentNullException.ThrowIfNull(warehouse);
@@ -65,7 +65,7 @@ public static class DemoData
             network.AddRoad(createdNodes[r.FromIndex].Index, createdNodes[r.ToIndex].Index, r.DistanceKm, r.TwoWay);
         }
 
-        // Customers are registered after the network because the warehouse validates that their ZIP is covered.
+        // Los clientes se registran después de la red porque el almacén valida cobertura por C.P.
         for (int i = 0; i < dataset.Customers.Length; i++)
         {
             CustomerDto c = dataset.Customers[i];
@@ -74,8 +74,8 @@ public static class DemoData
     }
 
     /// <summary>
-    /// Registers the sample orders defined in <c>Data/demo_data.json</c> for the seeded customers.
-    /// Does nothing when the required customers are not registered.
+    /// Registra los pedidos iniciales definidos en el JSON para los clientes cargados.
+    /// No hace nada si no existen clientes registrados.
     /// </summary>
     public static void SeedOrders(DispatchService dispatch, WarehouseService warehouse, string? jsonPath = null)
     {
@@ -109,8 +109,8 @@ public static class DemoData
     }
 
     /// <summary>
-    /// Random package for the warehouse stock: it always goes to a delivery zone of the network, and its size
-    /// grows with its weight (a heavy package is not a flat envelope).
+    /// Genera un paquete aleatorio para stock de bodega hacia una zona válida de la red,
+    /// con dimensiones proporcionales a su peso.
     /// </summary>
     public static PackageDraft RandomDraft(Random random, DistributionNode[] zones)
     {
@@ -130,7 +130,7 @@ public static class DemoData
         return new PackageDraft(weight, length, side, height, zip, service);
     }
 
-    /// <summary>Shelf code of a package in the warehouse: one aisle per zone (A, B, C...), then row and level.</summary>
+    /// <summary>Código de estante en bodega: un pasillo por zona (A, B, C...), fila y nivel.</summary>
     public static string ShelfFor(Random random, DistributionNode[] zones, string zip)
     {
         ArgumentNullException.ThrowIfNull(random);

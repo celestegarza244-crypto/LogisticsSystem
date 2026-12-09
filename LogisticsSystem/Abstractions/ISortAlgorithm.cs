@@ -1,19 +1,18 @@
 namespace LogisticsSystem.Abstractions;
 
 /// <summary>
-/// Abstract contract of an internal (in-memory) sorting algorithm (Phase 6).
-/// The ordering criterion is supplied as an <see cref="IComparer{T}"/>, so the same algorithm sorts
-/// packages by weight, ZIP code or urgency without changing its code.
+/// Contrato abstracto de un algoritmo de ordenamiento interno en memoria (Fase 6).
+/// Recibe el criterio mediante <see cref="IComparer{T}"/> para ordenar por peso, C.P. o urgencia sin cambiar el algoritmo.
 /// </summary>
 public interface ISortAlgorithm
 {
-    /// <summary>Short name of the algorithm.</summary>
+    /// <summary>Nombre corto del algoritmo.</summary>
     string Name { get; }
 
-    /// <summary>Theoretical time and space complexity, for reports.</summary>
+    /// <summary>Complejidad teórica de tiempo y espacio para reportes.</summary>
     string Complexity { get; }
 
-    /// <summary>Sorts the array in place in non-decreasing order according to the comparer.</summary>
-    /// <exception cref="ArgumentNullException">The array or the comparer is null.</exception>
+    /// <summary>Ordena el arreglo en orden no decreciente según el comparador.</summary>
+    /// <exception cref="ArgumentNullException">El arreglo o el comparador es nulo.</exception>
     void Sort<T>(T[] data, IComparer<T> comparer);
 }

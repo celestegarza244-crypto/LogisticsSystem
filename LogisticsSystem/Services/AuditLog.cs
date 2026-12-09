@@ -4,19 +4,19 @@ using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Transaction history of the system stored in a stack so the last operation can be reverted.</summary>
+/// <summary>Historial de operaciones guardado en una pila LIFO para poder revertir la última acción.</summary>
 public sealed class AuditLog
 {
     private readonly IStack<AuditEntry> _stack = new LinkedStack<AuditEntry>();
     private int _nextId = 1;
 
-    /// <summary>Number of operations that can still be reverted.</summary>
+    /// <summary>Cantidad de operaciones disponibles para revertir.</summary>
     public int Count => _stack.Count;
 
-    /// <summary>True when there is nothing to revert.</summary>
+    /// <summary>True cuando no hay operaciones registradas para revertir.</summary>
     public bool IsEmpty => _stack.IsEmpty;
 
-    /// <summary>Pushes a new transaction.</summary>
+    /// <summary>Apila una nueva operación de auditoría.</summary>
     public AuditEntry Record(OperationType type, Order order, ShipmentStatus previousStatus,
         Vehicle? vehicle, string description, Order[]? affectedOrders = null)
     {
@@ -26,12 +26,12 @@ public sealed class AuditLog
         return entry;
     }
 
-    /// <summary>Returns the last transaction without removing it.</summary>
+    /// <summary>Devuelve la última operación sin retirarla de la pila.</summary>
     public AuditEntry Peek() => _stack.Peek();
 
-    /// <summary>Removes and returns the last transaction.</summary>
+    /// <summary>Retira y devuelve la última operación registrada.</summary>
     public AuditEntry Pop() => _stack.Pop();
 
-    /// <summary>Returns the history in reverse chronological order (newest first).</summary>
+    /// <summary>Devuelve el historial de la operación más reciente a la más antigua.</summary>
     public AuditEntry[] GetHistoryNewestFirst() => _stack.ToArray();
 }

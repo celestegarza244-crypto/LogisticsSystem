@@ -1,41 +1,41 @@
 namespace LogisticsSystem.Abstractions;
 
 /// <summary>
-/// Abstract contract for the reception buffer that stores incoming elements in arrival order (FIFO).
+/// Contrato abstracto del buffer de recepción que almacena elementos en orden de llegada (FIFO).
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public interface IReceivingBuffer<T>
 {
-    /// <summary>Human readable kind of buffer ("Static" or "Dynamic").</summary>
+    /// <summary>Tipo legible del buffer ("Estático" o "Dinámico").</summary>
     string Kind { get; }
 
-    /// <summary>Number of elements currently stored.</summary>
+    /// <summary>Cantidad de elementos almacenados actualmente.</summary>
     int Count { get; }
 
-    /// <summary>Number of slots currently allocated.</summary>
+    /// <summary>Capacidad actual de espacios reservados.</summary>
     int Capacity { get; }
 
-    /// <summary>True when there are no elements.</summary>
+    /// <summary>True cuando no hay elementos.</summary>
     bool IsEmpty { get; }
 
-    /// <summary>True when no more elements can be accepted.</summary>
+    /// <summary>True cuando ya no puede aceptar más elementos.</summary>
     bool IsFull { get; }
 
-    /// <summary>Estimated bytes used by the backing array (references plus array header).</summary>
+    /// <summary>Memoria estimada en bytes del arreglo interno (referencias más encabezado).</summary>
     long EstimatedMemoryBytes { get; }
 
-    /// <summary>Adds an element at the tail. Returns false (overflow) when there is no room.</summary>
+    /// <summary>Agrega un elemento al final. Devuelve false (desbordamiento) si no hay espacio.</summary>
     bool TryEnqueue(T item);
 
-    /// <summary>Removes and returns the oldest element. Throws when empty.</summary>
+    /// <summary>Extrae y devuelve el elemento más antiguo. Lanza excepción si está vacío.</summary>
     T Dequeue();
 
-    /// <summary>Returns the oldest element without removing it. Throws when empty.</summary>
+    /// <summary>Devuelve el elemento más antiguo sin extraerlo. Lanza excepción si está vacío.</summary>
     T Peek();
 
-    /// <summary>Removes a specific element preserving the order of the rest. Returns false if absent.</summary>
+    /// <summary>Elimina un elemento específico conservando el orden del resto. Devuelve false si no existe.</summary>
     bool Remove(T item);
 
-    /// <summary>Returns a snapshot ordered from the oldest to the newest element.</summary>
+    /// <summary>Devuelve una copia ordenada del elemento más antiguo al más reciente.</summary>
     T[] ToArray();
 }

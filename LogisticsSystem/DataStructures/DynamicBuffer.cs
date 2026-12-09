@@ -1,17 +1,17 @@
 ﻿namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Reception buffer that doubles its array when it becomes full (amortized O(1) insertion)
-/// until a safety limit is reached. The limit prevents unbounded memory consumption.
+/// Buffer de recepción que duplica su arreglo al llenarse (O(1) amortizado)
+/// hasta alcanzar un límite máximo de seguridad.
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public sealed class DynamicBuffer<T> : CircularBuffer<T>
 {
     private readonly int _maxCapacity;
 
-    /// <summary>Creates a growable buffer.</summary>
-    /// <param name="initialCapacity">Starting number of slots.</param>
-    /// <param name="maxCapacity">Hard limit; once reached, new elements are rejected.</param>
+    /// <summary>Crea un buffer con capacidad expansible.</summary>
+    /// <param name="initialCapacity">Capacidad inicial de espacios.</param>
+    /// <param name="maxCapacity">Límite máximo; al alcanzarlo se rechazan nuevos elementos.</param>
     public DynamicBuffer(int initialCapacity = 4, int maxCapacity = 100_000) : base(initialCapacity)
     {
         if (maxCapacity < initialCapacity)
@@ -25,7 +25,7 @@ public sealed class DynamicBuffer<T> : CircularBuffer<T>
     /// <inheritdoc />
     public override string Kind => "Dinámico";
 
-    /// <summary>Hard limit of slots.</summary>
+    /// <summary>Límite máximo de espacios permitidos.</summary>
     public int MaxCapacity => _maxCapacity;
 
     /// <inheritdoc />

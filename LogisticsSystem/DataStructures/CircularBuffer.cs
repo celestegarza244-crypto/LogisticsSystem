@@ -4,10 +4,10 @@ using LogisticsSystem.Abstractions;
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Base class of the reception buffers: a FIFO queue stored in a circular array.
-/// Subclasses decide what happens when the array is full (reject or grow).
+/// Clase base de los buffers de recepción: cola FIFO sobre un arreglo circular.
+/// Las subclases definen qué ocurre al llenarse (rechazar o crecer).
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public abstract class CircularBuffer<T> : IReceivingBuffer<T>
 {
     private const int ArrayHeaderBytes = 24;
@@ -16,7 +16,7 @@ public abstract class CircularBuffer<T> : IReceivingBuffer<T>
     private int _head;
     private int _count;
 
-    /// <summary>Creates the buffer with an initial capacity.</summary>
+    /// <summary>Crea el buffer con una capacidad inicial.</summary>
     protected CircularBuffer(int capacity)
     {
         if (capacity <= 0)
@@ -45,7 +45,7 @@ public abstract class CircularBuffer<T> : IReceivingBuffer<T>
     /// <inheritdoc />
     public long EstimatedMemoryBytes => ArrayHeaderBytes + (long)_items.Length * Unsafe.SizeOf<T>();
 
-    /// <summary>Called when the array is full. Returns true when room was made.</summary>
+    /// <summary>Se invoca cuando el arreglo está lleno. Devuelve true si se liberó o amplió espacio.</summary>
     protected abstract bool MakeRoom();
 
     /// <inheritdoc />
@@ -56,6 +56,7 @@ public abstract class CircularBuffer<T> : IReceivingBuffer<T>
             return false;
         }
 
+        // Inserción circular O(1) con aritmética modular
         _items[(_head + _count) % _items.Length] = item;
         _count++;
         return true;
@@ -127,7 +128,7 @@ public abstract class CircularBuffer<T> : IReceivingBuffer<T>
         return result;
     }
 
-    /// <summary>Copies the elements into a new array of the given size, restarting the head at zero.</summary>
+    /// <summary>Copia los elementos a un arreglo nuevo del tamaño indicado, reiniciando el frente en cero.</summary>
     protected void Resize(int newCapacity)
     {
         T[] bigger = new T[newCapacity];

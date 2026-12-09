@@ -1,9 +1,9 @@
 ﻿namespace LogisticsSystem.Models;
 
-/// <summary>A physical package identified by a unique tracking number.</summary>
+/// <summary>Paquete físico identificado por un número de guía único.</summary>
 public sealed class Package
 {
-    /// <summary>Creates a package from validated data.</summary>
+    /// <summary>Crea un paquete a partir de un borrador validado.</summary>
     public Package(string trackingNumber, PackageDraft data, string? orderId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(trackingNumber);
@@ -22,36 +22,36 @@ public sealed class Package
         Location = "Sin asignar";
     }
 
-    /// <summary>Unique tracking number (key of the catalog).</summary>
+    /// <summary>Número de guía único (clave en el catálogo).</summary>
     public string TrackingNumber { get; }
 
-    /// <summary>Weight in kilograms.</summary>
+    /// <summary>Peso en kilogramos.</summary>
     public double WeightKg { get; }
 
-    /// <summary>Length in centimeters.</summary>
+    /// <summary>Largo en centímetros.</summary>
     public double LengthCm { get; }
 
-    /// <summary>Width in centimeters.</summary>
+    /// <summary>Ancho en centímetros.</summary>
     public double WidthCm { get; }
 
-    /// <summary>Height in centimeters.</summary>
+    /// <summary>Alto en centímetros.</summary>
     public double HeightCm { get; }
 
-    /// <summary>Destination ZIP code (5 digits).</summary>
+    /// <summary>Código postal de destino (5 dígitos).</summary>
     public string DestinationZip { get; }
 
-    /// <summary>Service level.</summary>
+    /// <summary>Nivel de servicio.</summary>
     public ServiceType Service { get; }
 
-    /// <summary>Identifier of the order that owns the package, or null for stand-alone inventory packages.</summary>
+    /// <summary>Identificador del pedido al que pertenece, o null si es stock de bodega.</summary>
     public string? OrderId { get; }
 
-    /// <summary>Current life-cycle state.</summary>
+    /// <summary>Estado actual del paquete.</summary>
     public ShipmentStatus Status { get; set; }
 
-    /// <summary>Position inside the warehouse (for example A-01-03).</summary>
+    /// <summary>Ubicación física en almacén (por ejemplo, A-01-03).</summary>
     public string Location { get; set; }
 
-    /// <summary>Volume in cubic centimeters.</summary>
+    /// <summary>Volumen en centímetros cúbicos.</summary>
     public double VolumeCm3 => LengthCm * WidthCm * HeightCm;
 }

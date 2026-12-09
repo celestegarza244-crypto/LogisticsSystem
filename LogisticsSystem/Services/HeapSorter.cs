@@ -3,8 +3,8 @@ using LogisticsSystem.Abstractions;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// HeapSort implemented from scratch over an array-backed binary max-heap: O(n log n) in every case
-/// (best, average and worst) and O(1) extra memory (in-place).
+/// HeapSort implementado desde cero sobre un montículo máximo en arreglo: O(n log n) en todos los casos
+/// y O(1) de memoria auxiliar (in-place).
 /// </summary>
 public sealed class HeapSorter : ISortAlgorithm
 {
@@ -26,13 +26,13 @@ public sealed class HeapSorter : ISortAlgorithm
             return;
         }
 
-        // Build max-heap bottom-up in O(n)
+        // Construcción del max-heap de abajo hacia arriba en O(n)
         for (int i = (n / 2) - 1; i >= 0; i--)
         {
             SiftDown(data, i, n, comparer);
         }
 
-        // Extract maximum element repeatedly and restore heap property in O(log n)
+        // Extrae el máximo al final y restaura el montículo en O(log n)
         for (int end = n - 1; end > 0; end--)
         {
             SortSupport.Swap(data, 0, end);

@@ -5,20 +5,20 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// Dispatch module: priority queue of orders, assignment to vehicles (load module) and revert of
-/// operations through the audit stack.
+/// Servicio de despacho: cola de prioridad de pedidos, asignación a vehículos y reversión
+/// de operaciones mediante la pila de auditoría.
 /// </summary>
 public sealed class DispatchService
 {
     private readonly WarehouseService _warehouse;
     private readonly IPriorityQueue<Order> _queue;
 
-    /// <summary>Creates the service.</summary>
-    /// <param name="warehouse">Reception buffer and catalog.</param>
-    /// <param name="fleet">Vehicles that receive the loads.</param>
+    /// <summary>Crea el servicio de despacho.</summary>
+    /// <param name="warehouse">Buffer de recepción y catálogo de paquetes.</param>
+    /// <param name="fleet">Flota de vehículos disponible.</param>
     /// <param name="queue">
-    /// Priority queue of orders waiting for dispatch (Dependency Inversion: any <see cref="IPriorityQueue{T}"/> works).
-    /// When null, a <see cref="BinaryHeapPriorityQueue{T}"/> is used.
+    /// Cola de prioridad de pedidos (cualquier <see cref="IPriorityQueue{T}"/>).
+    /// Si es null, usa <see cref="BinaryHeapPriorityQueue{T}"/>.
     /// </param>
     public DispatchService(WarehouseService warehouse, VehicleFleet fleet, IPriorityQueue<Order>? queue = null)
     {
@@ -29,19 +29,22 @@ public sealed class DispatchService
         _queue = queue ?? new BinaryHeapPriorityQueue<Order>();
     }
 
-    /// <summary>Fleet used to assign loads.</summary>
+    /// <summary>Flota utilizada para asignar cargas.</summary>
     public VehicleFleet Fleet { get; }
 
-    /// <summary>Audit stack.</summary>
+    /// <summary>Pila de auditoría de operaciones.</summary>
     public AuditLog Audit { get; } = new();
 
-    /// <summary>When true, new orders move from the reception buffer to the priority queue immediately.</summary>
+    /// <summary>Si es true, los pedidos nuevos pasan del buffer a la cola de prioridad de inmediato.</summary>
     public bool AutoRelease { get; set; } = true;
 
-    /// <summary>Number of orders waiting in the priority queue.</summary>
+    /// <summary>Si es true, valida al registrar que el pedido no supere la capacidad del vehículo más grande.</summary>
+    public bool EnforceFleetCapacityOnSubmit { get; set; }
+
+    /// <summary>Cantidad de pedidos esperando en la cola de prioridad.</summary>
     public int QueuedCount => _queue.Count;
 
-    /// <summary>Orders in dispatch order (express first, then FIFO).</summary>
+    /// <summary>Cambia la política de prioridad y reconstruye el montículo con el nuevo criterio.</summary>
 
     public void SetPriorityMode(DispatchPriorityMode mode)
     {
@@ -60,11 +63,27 @@ public sealed class DispatchService
 
     public Order[] GetQueueSnapshot() => _queue.ToSortedArray();
 
-    /// <summary>Registers an order (reception buffer + audit) and optionally releases it to the queue.</summary>
+    /// <summary>Registra un pedido (buffer + auditoría) y opcionalmente lo libera a la cola.</summary>
     public Order SubmitOrder(Customer customer, PackageDraft[] drafts)
     {
         ArgumentNullException.ThrowIfNull(customer);
         ArgumentNullException.ThrowIfNull(drafts);
+
+        // Validación de límite máximo de carga y espacio de la flota
+        if (EnforceFleetCapacityOnSubmit && drafts.Length > 0)
+        {
+            double totalKg = 0;
+            double totalM3 = 0;
+            for (int i = 0; i < drafts.Length; i++)
+            {
+                drafts[i].Validate();
+                totalKg += drafts[i].WeightKg;
+                totalM3 += (drafts[i].LengthCm * drafts[i].WidthCm * drafts[i].HeightCm) / 1_000_000.0;
+            }
+
+            Fleet.EnsureOrderFitsCapacity(totalKg, totalM3);
+        }
+
         Order order = _warehouse.CreateOrder(customer, drafts);
         Audit.Record(OperationType.OrderRegistered, order, ShipmentStatus.Received, null,
             $"Pedido {order.Id} registrado para {customer.Name} ({order.PackageCount} paquete(s), {order.Service}).");
@@ -77,7 +96,7 @@ public sealed class DispatchService
         return order;
     }
 
-    /// <summary>Moves every order of the reception buffer into the priority queue (FIFO order). Returns how many.</summary>
+    /// <summary>Pasa todos los pedidos del buffer de recepción a la cola de prioridad en orden FIFO.</summary>
     public int ReleaseAll()
     {
         Order[] waiting = _warehouse.Buffer.ToArray();
@@ -90,8 +109,8 @@ public sealed class DispatchService
     }
 
     /// <summary>
-    /// Takes the highest-priority order and assigns it to the best-fit vehicle.
-    /// The order is only removed from the queue when a vehicle can carry it.
+    /// Toma el pedido de mayor prioridad y lo asigna a la unidad con mejor ajuste (Best-Fit).
+    /// Solo lo extrae de la cola si existe un vehículo con capacidad suficiente.
     /// </summary>
     public DispatchResult DispatchNext()
     {
@@ -100,6 +119,7 @@ public sealed class DispatchService
             return new DispatchResult(DispatchOutcome.QueueEmpty, null, null, "No hay pedidos en espera de despacho.");
         }
 
+        // Consulta el pedido más prioritario sin extraerlo hasta confirmar cupo
         Order next = _queue.Peek();
         Vehicle? vehicle = Fleet.FindBestFit(next.TotalWeightKg, next.TotalVolumeM3);
         if (vehicle is null)
@@ -119,7 +139,7 @@ public sealed class DispatchService
             $"Pedido {next.Id} ({next.Service}, {next.TotalWeightKg:0.##} kg, {next.TotalVolumeM3:0.###} m³) asignado a {vehicle.Plate}.");
     }
 
-    /// <summary>Cancels an order that has not been dispatched yet.</summary>
+    /// <summary>Cancela un pedido que aún espera en el buffer o en la cola.</summary>
     public void Cancel(Order order)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -142,7 +162,7 @@ public sealed class DispatchService
         Audit.Record(OperationType.Cancellation, order, previous, null, $"Pedido {order.Id} cancelado.");
     }
 
-    /// <summary>Marks a dispatched order as delivered.</summary>
+    /// <summary>Marca un pedido en tránsito como entregado.</summary>
     public void MarkDelivered(Order order)
     {
         ArgumentNullException.ThrowIfNull(order);
@@ -158,8 +178,8 @@ public sealed class DispatchService
     }
 
     /// <summary>
-    /// Marks the dispatched orders of a vehicle as delivered and unloads them from the vehicle so the unit becomes
-    /// empty and ready for a new route. Returns how many orders were delivered.
+    /// Marca como entregados los pedidos en tránsito de una unidad y la descarga para dejarla disponible.
+    /// Devuelve la cantidad de pedidos entregados.
     /// </summary>
     public int CompleteVehicleDelivery(Vehicle vehicle, Order[]? ordersToDeliver = null)
     {
@@ -225,7 +245,7 @@ public sealed class DispatchService
         return delivered.Length;
     }
 
-    /// <summary>Reverts the last recorded operation (pop of the audit stack) and returns it.</summary>
+    /// <summary>Revierte la última operación registrada en la pila de auditoría y la devuelve.</summary>
     public AuditEntry Undo()
     {
         if (Audit.IsEmpty)
@@ -234,7 +254,7 @@ public sealed class DispatchService
         }
 
         AuditEntry entry = Audit.Peek();
-        Revert(entry);   // if it fails, the entry stays in the stack
+        Revert(entry);   // si falla, la entrada se mantiene en la pila
         Audit.Pop();
         return entry;
     }
@@ -285,7 +305,7 @@ public sealed class DispatchService
         }
     }
 
-    /// <summary>Undo of a registration: the order leaves the buffer or the queue and its packages leave the catalog.</summary>
+    /// <summary>Deshace un registro: retira el pedido del buffer o cola y elimina sus paquetes del catálogo.</summary>
     private void RevertRegistration(Order order)
     {
         if (order.Status == ShipmentStatus.Received)
@@ -310,7 +330,7 @@ public sealed class DispatchService
         ApplyLocations(order);
     }
 
-    /// <summary>Undo of a state change: queue -> buffer (release) or delivered -> dispatched.</summary>
+    /// <summary>Deshace un cambio de estado: cola a buffer o entregado a en tránsito.</summary>
     private void RevertStatusChange(AuditEntry entry)
     {
         Order order = entry.Order;
@@ -336,7 +356,7 @@ public sealed class DispatchService
         }
     }
 
-    /// <summary>Undo of a dispatch: the order leaves the vehicle (LIFO) and returns to the priority queue.</summary>
+    /// <summary>Deshace un despacho: descarga el pedido del vehículo (LIFO) y lo devuelve a la cola.</summary>
     private void RevertDispatch(AuditEntry entry)
     {
         if (entry.Vehicle is null)
@@ -350,7 +370,7 @@ public sealed class DispatchService
         _queue.Enqueue(entry.Order);
     }
 
-    /// <summary>Undo of a completed vehicle route: restores all delivered orders back to Dispatched and reloads the vehicle.</summary>
+    /// <summary>Deshace una entrega completada: vuelve los pedidos a tránsito y los recarga en la unidad.</summary>
     private void RevertRouteCompleted(AuditEntry entry)
     {
         if (entry.Vehicle is null)
@@ -367,7 +387,7 @@ public sealed class DispatchService
         }
     }
 
-    /// <summary>Undo of a cancellation: the order returns to the structure where it was waiting.</summary>
+    /// <summary>Deshace una cancelación devolviendo el pedido a la estructura donde esperaba.</summary>
     private void RevertCancellation(AuditEntry entry)
     {
         Order order = entry.Order;
@@ -388,8 +408,8 @@ public sealed class DispatchService
     }
 
     /// <summary>
-    /// Keeps the warehouse location of every package of the order consistent with its state, so the catalog
-    /// always says where the package physically is (reception, dispatch dock, inside a vehicle...).
+    /// Sincroniza la ubicación física de los paquetes del pedido con su estado actual
+    /// (recepción, andén, vehículo, entregado o cancelado).
     /// </summary>
     private void ApplyLocations(Order order)
     {
@@ -409,7 +429,7 @@ public sealed class DispatchService
         }
     }
 
-    /// <summary>Vehicle that carries the order (it is in the order stack of exactly one vehicle), or null.</summary>
+    /// <summary>Devuelve el vehículo que transporta el pedido, o null si no está cargado.</summary>
     private Vehicle? FindVehicleOf(Order order)
     {
         foreach (Vehicle vehicle in Fleet.ToArray())

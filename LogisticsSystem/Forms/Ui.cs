@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace LogisticsSystem.Forms;
 
-/// <summary>Small helpers that create the controls of the main form.</summary>
+/// <summary>Funciones auxiliares para construir filas, etiquetas y parseo en la interfaz.</summary>
 internal static class Ui
 {
     public static Label MakeLabel(string text, int x, int y, int width = 90) => new()

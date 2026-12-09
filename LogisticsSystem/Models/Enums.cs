@@ -1,63 +1,63 @@
 namespace LogisticsSystem.Models;
 
-/// <summary>Service level of a package. Express packages are dispatched before standard ones.</summary>
+/// <summary>Nivel de servicio de un paquete. Los envíos Express tienen prioridad sobre los Estándar.</summary>
 public enum ServiceType
 {
-    /// <summary>Regular delivery.</summary>
+    /// <summary>Envío regular.</summary>
     Standard = 0,
 
-    /// <summary>Priority delivery.</summary>
+    /// <summary>Envío prioritario.</summary>
     Express = 1
 }
 
-/// <summary>Life-cycle state of an order or of a package.</summary>
+/// <summary>Estado del ciclo de vida de un pedido o paquete.</summary>
 public enum ShipmentStatus
 {
-    /// <summary>Stored in the reception buffer.</summary>
+    /// <summary>Almacenado en el buffer de recepción.</summary>
     Received,
 
-    /// <summary>Waiting in the dispatch priority queue.</summary>
+    /// <summary>En espera dentro de la cola de prioridad.</summary>
     Queued,
 
-    /// <summary>Assigned to a vehicle and on its way.</summary>
+    /// <summary>Asignado a un vehículo en tránsito.</summary>
     Dispatched,
 
-    /// <summary>Delivered to the customer.</summary>
+    /// <summary>Entregado al cliente.</summary>
     Delivered,
 
-    /// <summary>Cancelled before dispatch.</summary>
+    /// <summary>Cancelado antes del despacho.</summary>
     Cancelled
 }
 
-/// <summary>Kind of vertex of the logistics network.</summary>
+/// <summary>Tipo de vértice en la red logística.</summary>
 public enum NodeType
 {
-    /// <summary>Main warehouse.</summary>
+    /// <summary>Almacén central.</summary>
     CentralWarehouse,
 
-    /// <summary>Intermediate collection center.</summary>
+    /// <summary>Centro de acopio intermedio.</summary>
     CollectionCenter,
 
-    /// <summary>Delivery address of a customer.</summary>
+    /// <summary>Domicilio o zona de entrega.</summary>
     DeliveryAddress
 }
 
-/// <summary>Kind of operation recorded in the audit stack.</summary>
+/// <summary>Tipo de operación registrada en la pila de auditoría.</summary>
 public enum OperationType
 {
-    /// <summary>A new order was registered.</summary>
+    /// <summary>Se registró un nuevo pedido.</summary>
     OrderRegistered,
 
-    /// <summary>The state of an order changed (released to queue, delivered...).</summary>
+    /// <summary>Cambió el estado de un pedido (liberado a cola, entregado...).</summary>
     StatusChange,
 
-    /// <summary>An order was assigned to a vehicle.</summary>
+    /// <summary>Un pedido fue asignado a un vehículo.</summary>
     Dispatch,
 
-    /// <summary>An order was cancelled.</summary>
+    /// <summary>Un pedido fue cancelado.</summary>
     Cancellation,
 
-    /// <summary>All reachable orders on a vehicle route were delivered and the vehicle was unloaded.</summary>
+    /// <summary>Se completó la entrega de una unidad y se vació su carga.</summary>
     RouteCompleted
 }
 

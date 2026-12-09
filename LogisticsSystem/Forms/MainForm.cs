@@ -34,7 +34,7 @@ namespace LogisticsSystem.Forms
             Order.DispatchMode = DispatchPriorityMode.ExpressThenLargestFirst;
 
             _warehouse = new WarehouseService(_catalog, 10, _network);
-            _dispatch = new DispatchService(_warehouse, _fleet);
+            _dispatch = new DispatchService(_warehouse, _fleet) { EnforceFleetCapacityOnSubmit = true };
             _router = new DijkstraRouter(_network);
             _planner = new DeliveryPlanner(_network, _router);
 
@@ -73,8 +73,10 @@ namespace LogisticsSystem.Forms
                 DijkstraRouter newRouter = new(newNetwork);
                 DeliveryPlanner newPlanner = new(newNetwork, newRouter);
 
+                // Carga de catálogo inicial desde JSON y activación del límite de flota para nuevos pedidos
                 DemoData.Seed(newWarehouse, newFleet, newNetwork, dialog.FileName);
                 DemoData.SeedOrders(newDispatch, newWarehouse, dialog.FileName);
+                newDispatch.EnforceFleetCapacityOnSubmit = true;
 
                 _catalog = newCatalog;
                 _fleet = newFleet;

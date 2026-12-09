@@ -1,11 +1,11 @@
 ﻿namespace LogisticsSystem.Models;
 
-/// <summary>A vertex of the logistics network (warehouse, collection center or delivery address).</summary>
+/// <summary>Vértice de la red logística (almacén central, centro de acopio o domicilio de entrega).</summary>
 public sealed class DistributionNode
 {
     private RoadEdge? _firstEdge;
 
-    /// <summary>Creates a node.</summary>
+    /// <summary>Crea un nodo de la red.</summary>
     public DistributionNode(int index, string name, NodeType type, string zipCode = "")
     {
         Index = index;
@@ -16,30 +16,30 @@ public sealed class DistributionNode
     }
 
     /// <summary>
-    /// ZIP code (5 digits) served by the node, or an empty text when it has none. Delivery nodes use it as the
-    /// service zone: a package whose destination ZIP equals this code is delivered at this node.
+    /// Código postal (5 dígitos) atendido por el nodo, o vacío si no tiene. Los nodos de entrega lo usan
+    /// como clave de zona para emparejar paquetes y clientes.
     /// </summary>
     public string ZipCode { get; }
 
-    /// <summary>Zero-based position of the node in the network (usable as matrix or array index).</summary>
+    /// <summary>Índice base cero del nodo en la red (usable en arreglos).</summary>
     public int Index { get; }
 
-    /// <summary>Short code (N01, N02...).</summary>
+    /// <summary>Código corto del nodo (N01, N02...).</summary>
     public string Code { get; }
 
-    /// <summary>Descriptive name.</summary>
+    /// <summary>Nombre descriptivo del nodo.</summary>
     public string Name { get; }
 
-    /// <summary>Kind of vertex.</summary>
+    /// <summary>Tipo de nodo en la red.</summary>
     public NodeType Type { get; }
 
-    /// <summary>Number of outgoing roads.</summary>
+    /// <summary>Cantidad de carreteras salientes.</summary>
     public int EdgeCount { get; private set; }
 
-    /// <summary>Head of the adjacency list.</summary>
+    /// <summary>Inicio de la lista de adyacencia.</summary>
     public RoadEdge? FirstEdge => _firstEdge;
 
-    /// <summary>True when there is already a road from this node to <paramref name="target"/>.</summary>
+    /// <summary>True si ya existe una carretera desde este nodo hacia <paramref name="target"/>.</summary>
     public bool HasEdgeTo(DistributionNode target)
     {
         for (RoadEdge? e = _firstEdge; e is not null; e = e.Next)
@@ -53,7 +53,7 @@ public sealed class DistributionNode
         return false;
     }
 
-    /// <summary>Adds an outgoing road in O(1) by inserting it at the head of the list.</summary>
+    /// <summary>Agrega una carretera saliente en O(1) al inicio de la lista de adyacencia.</summary>
     public void AddEdge(DistributionNode target, double distanceKm)
     {
         ArgumentNullException.ThrowIfNull(target);
@@ -62,7 +62,7 @@ public sealed class DistributionNode
             throw new ArgumentException("Un nodo no puede tener un camino hacia sí mismo.");
         }
 
-        // "!(x > 0)" also rejects NaN, and IsFinite rejects +/-Infinity: both break Dijkstra's precondition.
+        // Rechaza valores <= 0, NaN e infinito para respetar la precondición de Dijkstra
         if (!double.IsFinite(distanceKm) || distanceKm <= 0)
         {
             throw new ArgumentException("La distancia debe ser un número finito mayor que 0 km.");
@@ -77,7 +77,7 @@ public sealed class DistributionNode
         EdgeCount++;
     }
 
-    /// <summary>Returns the outgoing roads in the order of the list.</summary>
+    /// <summary>Devuelve las carreteras salientes en el orden de la lista.</summary>
     public RoadEdge[] GetEdges()
     {
         RoadEdge[] edges = new RoadEdge[EdgeCount];
@@ -94,7 +94,7 @@ public sealed class DistributionNode
     /// <inheritdoc />
     public override string ToString() => $"{Code} {Name}";
 
-    /// <summary>True when the text is exactly 5 digits.</summary>
+    /// <summary>True si el texto tiene exactamente 5 dígitos numéricos.</summary>
     public static bool IsValidZip(string? zip)
     {
         if (zip is null || zip.Length != 5)

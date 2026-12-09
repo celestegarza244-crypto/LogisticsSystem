@@ -2,18 +2,18 @@ using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Possible outcomes of a dispatch attempt.</summary>
+/// <summary>Posibles resultados al intentar despachar un pedido.</summary>
 public enum DispatchOutcome
 {
-    /// <summary>The order was assigned to a vehicle.</summary>
+    /// <summary>El pedido fue asignado a una unidad.</summary>
     Dispatched,
 
-    /// <summary>There are no orders waiting.</summary>
+    /// <summary>No hay pedidos esperando en la cola.</summary>
     QueueEmpty,
 
-    /// <summary>The next order does not fit in any vehicle; it stays at the head of the queue.</summary>
+    /// <summary>El pedido no cabe en ninguna unidad; permanece al frente de la cola.</summary>
     NoVehicleAvailable
 }
 
-/// <summary>Result of <see cref="DispatchService.DispatchNext"/>.</summary>
+/// <summary>Resultado devuelto por <see cref="DispatchService.DispatchNext"/>.</summary>
 public sealed record DispatchResult(DispatchOutcome Outcome, Order? Order, Vehicle? Vehicle, string Message);

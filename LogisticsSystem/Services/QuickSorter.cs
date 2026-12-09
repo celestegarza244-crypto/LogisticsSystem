@@ -3,14 +3,9 @@ using LogisticsSystem.Abstractions;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// QuickSort written from scratch (Phase 6). Three measures avoid the quadratic worst case in practice:
-/// <list type="number">
-/// <item>the pivot is the median of three (first, middle, last element);</item>
-/// <item>the recursion goes into the SMALLER partition and the larger one is processed by the loop,
-/// so the call stack never exceeds O(log n) frames;</item>
-/// <item>partitions of 16 elements or fewer are finished with insertion sort.</item>
-/// </list>
-/// It is not stable, so package comparers break ties by tracking number to obtain a total order.
+/// QuickSort implementado desde cero (Fase 6) con tres optimizaciones contra el peor caso:
+/// pivote por mediana de tres, recursión solo en la partición menor (pila O(log n))
+/// y corte a inserción en subarreglos de 16 elementos o menos.
 /// </summary>
 public sealed class QuickSorter : ISortAlgorithm
 {
@@ -22,7 +17,7 @@ public sealed class QuickSorter : ISortAlgorithm
     /// <inheritdoc />
     public string Complexity => "O(n log n) promedio, O(n²) peor caso, O(log n) de pila";
 
-    /// <summary>Deepest recursion reached by the last call to <see cref="Sort{T}"/> (instance is not thread-safe).</summary>
+    /// <summary>Profundidad máxima de recursión alcanzada en la última llamada a <see cref="Sort{T}"/>.</summary>
     public int MaxDepth { get; private set; }
 
     /// <inheritdoc />
@@ -47,8 +42,8 @@ public sealed class QuickSorter : ISortAlgorithm
             int p = Partition(items, low, high, comparer);
             if (p - low < high - p)
             {
-                SortRange(items, low, p - 1, comparer, depth + 1);   // recursion on the smaller part
-                low = p + 1;                                          // loop on the larger one
+                SortRange(items, low, p - 1, comparer, depth + 1);   // recursión solo en la partición menor para acotar la pila
+                low = p + 1;                                          // la partición mayor continúa en el ciclo
             }
             else
             {
@@ -60,7 +55,7 @@ public sealed class QuickSorter : ISortAlgorithm
         SortSupport.InsertionSortRange(items, low, high, comparer);
     }
 
-    /// <summary>Hoare-style partition with median-of-three pivot. Returns the final position of the pivot.</summary>
+    /// <summary>Partición tipo Hoare con pivote mediana de tres. Devuelve el índice final del pivote.</summary>
     private static int Partition<T>(T[] items, int low, int high, IComparer<T> comparer)
     {
         int middle = low + (high - low) / 2;
@@ -79,7 +74,7 @@ public sealed class QuickSorter : ISortAlgorithm
             SortSupport.Swap(items, high, middle);
         }
 
-        // Now items[low] <= items[middle] <= items[high]: both ends act as sentinels for the scans.
+        // Con mediana de tres, ambos extremos actúan como centinelas para el recorrido
         SortSupport.Swap(items, middle, high - 1);
         T pivot = items[high - 1];
 

@@ -2,7 +2,7 @@ using LogisticsSystem.Abstractions;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Merge sort (reference algorithm): O(n log n) in every case, stable, O(n) of extra memory.</summary>
+/// <summary>MergeSort de referencia: O(n log n) en todos los casos, estable y O(n) de memoria auxiliar.</summary>
 public sealed class MergeSorter : ISortAlgorithm
 {
     /// <inheritdoc />
@@ -38,7 +38,7 @@ public sealed class MergeSorter : ISortAlgorithm
 
         if (comparer.Compare(items[middle], items[middle + 1]) <= 0)
         {
-            return;   // both halves are already in order
+            return;   // ambas mitades ya quedaron ordenadas
         }
 
         for (int k = low; k <= high; k++)

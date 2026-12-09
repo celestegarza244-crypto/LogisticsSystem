@@ -37,7 +37,12 @@ public partial class MainForm
         ServiceType service = _cmbService.SelectedIndex == 1 ? ServiceType.Express : ServiceType.Standard;
         PackageDraft draft = new(weight, length, width, height, _txtZip.Text.Trim(), service);
         draft.Validate();
-        _warehouse.EnsureCovered(draft.DestinationZip);   // only zones that the network delivers to
+        _warehouse.EnsureCovered(draft.DestinationZip);   // solo zonas cubiertas por la red
+
+        // Verifica que el acumulado del borrador no supere el vehículo con mayor carga y espacio
+        (double totalKg, double totalM3) = CalculateDraftTotals(draft);
+        _fleet.EnsureOrderFitsCapacity(totalKg, totalM3);
+
         _drafts.Add(draft);
         RefreshDraft();
         SetStatus($"Paquete para {_network.DescribeZip(draft.DestinationZip)} agregado al borrador ({_drafts.Count} en total).");
@@ -59,6 +64,13 @@ public partial class MainForm
         if (_cmbOrderCustomer.SelectedItem is not Customer customer)
         {
             throw new InvalidOperationException("Primero selecciona un cliente (registra uno si la lista está vacía).");
+        }
+
+        // Revalida contra la capacidad máxima de la flota antes de crear el pedido
+        if (_drafts.Count > 0)
+        {
+            (double totalKg, double totalM3) = CalculateDraftTotals();
+            _fleet.EnsureOrderFitsCapacity(totalKg, totalM3);
         }
 
         _dispatch.AutoRelease = _chkAutoRelease.Checked;
@@ -94,6 +106,26 @@ public partial class MainForm
         SetStatus($"{released} pedido(s) liberado(s) a la cola de prioridad.");
     }
 
+    private (double WeightKg, double VolumeM3) CalculateDraftTotals(PackageDraft? extra = null)
+    {
+        double totalKg = 0;
+        double totalM3 = 0;
+        for (int i = 0; i < _drafts.Count; i++)
+        {
+            PackageDraft d = _drafts[i];
+            totalKg += d.WeightKg;
+            totalM3 += (d.LengthCm * d.WidthCm * d.HeightCm) / 1_000_000.0;
+        }
+
+        if (extra is not null)
+        {
+            totalKg += extra.WeightKg;
+            totalM3 += (extra.LengthCm * extra.WidthCm * extra.HeightCm) / 1_000_000.0;
+        }
+
+        return (totalKg, totalM3);
+    }
+
     private void RefreshDraft()
     {
         PackageDraft[] drafts = _drafts.ToArray();
@@ -121,7 +153,7 @@ public partial class MainForm
 
         Ui.Fill(_lvCustomers, rows);
 
-        // Rebuilding the combo must not overwrite the C.P. that the operator is typing in the draft.
+        // Al reconstruir el combo no se sobrescribe el C.P. que el operador está capturando
         _refreshingCustomers = true;
         try
         {
@@ -141,7 +173,7 @@ public partial class MainForm
                 _cmbOrderCustomer.SelectedIndex = 0;
                 if (selected is null)
                 {
-                    FillZipFromCustomer(force: true);   // first load: start with the zone of the first customer
+                    FillZipFromCustomer(force: true);   // primera carga: inicia con la zona del primer cliente
                 }
             }
         }

@@ -1,13 +1,12 @@
 ﻿namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Reception buffer with a fixed capacity. Memory use is constant and predictable,
-/// and an overflow is reported as soon as the array is full.
+/// Buffer de recepción de capacidad fija. Usa memoria constante y reporta desbordamiento al llenarse.
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public sealed class StaticBuffer<T> : CircularBuffer<T>
 {
-    /// <summary>Creates a buffer that can never hold more than <paramref name="capacity"/> elements.</summary>
+    /// <summary>Crea un buffer con un límite fijo de <paramref name="capacity"/> elementos.</summary>
     public StaticBuffer(int capacity) : base(capacity) { }
 
     /// <inheritdoc />

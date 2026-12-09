@@ -1,29 +1,29 @@
 namespace LogisticsSystem.Abstractions;
 
 /// <summary>
-/// Abstract contract for a LIFO (last in, first out) stack.
+/// Contrato abstracto de una pila LIFO (último en entrar, primero en salir).
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public interface IStack<T>
 {
-    /// <summary>Number of elements currently stored.</summary>
+    /// <summary>Cantidad de elementos almacenados actualmente.</summary>
     int Count { get; }
 
-    /// <summary>True when the stack holds no elements.</summary>
+    /// <summary>True cuando la pila está vacía.</summary>
     bool IsEmpty { get; }
 
-    /// <summary>Places an element on top of the stack.</summary>
+    /// <summary>Coloca un elemento en el tope de la pila.</summary>
     void Push(T item);
 
-    /// <summary>Removes and returns the top element. Throws when the stack is empty.</summary>
+    /// <summary>Extrae y devuelve el elemento del tope. Lanza excepción si la pila está vacía.</summary>
     T Pop();
 
-    /// <summary>Returns the top element without removing it. Throws when the stack is empty.</summary>
+    /// <summary>Devuelve el elemento del tope sin extraerlo. Lanza excepción si la pila está vacía.</summary>
     T Peek();
 
-    /// <summary>Removes every element.</summary>
+    /// <summary>Vacía todos los elementos de la pila.</summary>
     void Clear();
 
-    /// <summary>Returns a snapshot of the elements ordered from the top to the bottom.</summary>
+    /// <summary>Devuelve una copia de los elementos ordenados del tope hacia la base.</summary>
     T[] ToArray();
 }

@@ -3,39 +3,39 @@ using System.Diagnostics.CodeAnalysis;
 namespace LogisticsSystem.Abstractions;
 
 /// <summary>
-/// Abstract contract for a key/value index whose keys are strings (for example, tracking numbers).
-/// Implementations: binary search tree, chained hash table and sequential list.
+/// Contrato abstracto de un índice clave/valor con claves de texto (por ejemplo, números de guía).
+/// Implementaciones: árbol binario de búsqueda, tabla hash encadenada y lista secuencial.
 /// </summary>
-/// <typeparam name="TValue">Type of the stored values.</typeparam>
+/// <typeparam name="TValue">Tipo de los valores almacenados.</typeparam>
 public interface IIndex<TValue>
 {
-    /// <summary>Descriptive name of the underlying structure.</summary>
+    /// <summary>Nombre descriptivo de la estructura interna.</summary>
     string Name { get; }
 
-    /// <summary>Number of stored entries.</summary>
+    /// <summary>Cantidad de registros almacenados.</summary>
     int Count { get; }
 
-    /// <summary>Number of key comparisons performed since the last reset (empirical complexity metric).</summary>
+    /// <summary>Comparaciones de clave realizadas desde el último reinicio (métrica empírica).</summary>
     long Comparisons { get; }
 
-    /// <summary>Sets the comparison counter back to zero.</summary>
+    /// <summary>Reinicia el contador de comparaciones a cero.</summary>
     void ResetComparisons();
 
     /// <summary>
-    /// Inserts a new entry. Throws <c>DuplicateKeyException</c> when the key already exists and
-    /// <see cref="ArgumentNullException"/> when the key is null.
+    /// Inserta un nuevo registro. Lanza <c>DuplicateKeyException</c> si la clave ya existe y
+    /// <see cref="ArgumentNullException"/> si es nula.
     /// </summary>
     void Insert(string key, TValue value);
 
-    /// <summary>Looks up a key. Throws <see cref="ArgumentNullException"/> when the key is null.</summary>
+    /// <summary>Busca una clave. Lanza <see cref="ArgumentNullException"/> si la clave es nula.</summary>
     bool TryGet(string key, [MaybeNullWhen(false)] out TValue value);
 
     /// <summary>
-    /// Removes the entry with the given key. Returns false when it does not exist.
-    /// Throws <see cref="ArgumentNullException"/> when the key is null.
+    /// Elimina el registro de la clave indicada. Devuelve false si no existe.
+    /// Lanza <see cref="ArgumentNullException"/> si la clave es nula.
     /// </summary>
     bool Remove(string key);
 
-    /// <summary>Returns every stored value (order depends on the structure).</summary>
+    /// <summary>Devuelve todos los valores almacenados (el orden depende de la estructura).</summary>
     TValue[] ToArray();
 }

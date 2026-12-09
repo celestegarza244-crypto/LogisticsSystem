@@ -4,7 +4,7 @@ using LogisticsSystem.DataStructures;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Measurements obtained for one data-set size.</summary>
+/// <summary>Mediciones de búsqueda obtenidas para un tamaño de lote.</summary>
 public sealed record SearchBenchmarkResult(
     int Size,
     int Searches,
@@ -20,12 +20,12 @@ public sealed record SearchBenchmarkResult(
     double HashLoadFactor);
 
 /// <summary>
-/// Compares the average cost of a successful search in a sequential list, a BST and a hash table.
-/// Times are measured with <see cref="Stopwatch"/> on a single thread; "Micros" means microseconds per search.
+/// Compara el costo promedio de búsqueda entre lista secuencial, ABB y Tabla Hash.
+/// Mide tiempos con <see cref="Stopwatch"/> en microsegundos por búsqueda.
 /// </summary>
 public static class SearchBenchmark
 {
-    /// <summary>Runs the benchmark for one size with random, unique tracking numbers.</summary>
+    /// <summary>Ejecuta el benchmark para un tamaño dado con números de guía únicos y aleatorios.</summary>
     public static SearchBenchmarkResult Run(int size, int searches, int seed = 2026)
     {
         Random random = new(seed);
@@ -49,7 +49,7 @@ public static class SearchBenchmark
             probes[i] = keys[random.Next(size)];
         }
 
-        // Warm-up so that the JIT compilation does not distort the first measurement.
+        // Calentamiento previo para que el JIT no altere la primera medición
         Measure(sequential, probes, 1, out _);
         Measure(bst, probes, 5, out _);
         Measure(hash, probes, 5, out _);
@@ -71,7 +71,7 @@ public static class SearchBenchmark
             permutation[i] = i;
         }
 
-        for (int i = size - 1; i > 0; i--)   // Fisher-Yates shuffle
+        for (int i = size - 1; i > 0; i--)   // Mezcla aleatoria Fisher-Yates
         {
             int j = random.Next(i + 1);
             (permutation[i], permutation[j]) = (permutation[j], permutation[i]);

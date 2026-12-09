@@ -5,7 +5,7 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// Reception and warehouse logic: customers, creation of orders, reception buffer and inventory.
+/// Lógica de recepción y almacén: alta de clientes, creación de pedidos, buffer circular e inventario.
 /// </summary>
 public sealed class WarehouseService
 {
@@ -16,12 +16,11 @@ public sealed class WarehouseService
     private int _orderSequence;
     private long _arrivalSequence;
 
-    /// <summary>Creates the service with a static buffer of the given capacity.</summary>
-    /// <param name="catalog">Index of packages.</param>
-    /// <param name="staticBufferCapacity">Capacity of the initial reception buffer.</param>
+    /// <summary>Crea el servicio con un buffer estático de la capacidad indicada.</summary>
+    /// <param name="catalog">Índice del catálogo de paquetes.</param>
+    /// <param name="staticBufferCapacity">Capacidad inicial del buffer de recepción.</param>
     /// <param name="network">
-    /// Logistics network. When it is given, customers and packages must belong to a delivery zone of the network
-    /// (a ZIP code that the company covers). When it is null no coverage check is made.
+    /// Red logística para validar cobertura por C.P.; si es null no se valida cobertura.
     /// </param>
     public WarehouseService(PackageCatalog catalog, int staticBufferCapacity = 10, DistributionNetwork? network = null)
     {
@@ -30,15 +29,15 @@ public sealed class WarehouseService
         Buffer = new StaticBuffer<Order>(staticBufferCapacity);
     }
 
-    /// <summary>Network used to validate the coverage of destination ZIP codes (null: no validation).</summary>
+    /// <summary>Red utilizada para validar cobertura de códigos postales (null: sin validación).</summary>
     public DistributionNetwork? Network { get; }
 
-    /// <summary>Location text of a package that has just arrived at the warehouse.</summary>
+    /// <summary>Ubicación inicial de un paquete recién recibido en almacén.</summary>
     public const string ReceptionLocation = "Recepción";
 
     /// <summary>
-    /// Throws <see cref="ArgumentException"/> when the network does not cover the ZIP code
-    /// (no delivery node owns it). Does nothing when the service has no network.
+    /// Lanza <see cref="ArgumentException"/> si la red no cubre el código postal indicado.
+    /// No hace nada si el servicio no tiene red asignada.
     /// </summary>
     public void EnsureCovered(string zipCode)
     {
@@ -49,7 +48,7 @@ public sealed class WarehouseService
         }
     }
 
-    /// <summary>Lists the covered ZIP codes with their zone name, for error and help messages.</summary>
+    /// <summary>Lista los códigos postales con cobertura y su nombre de zona para mensajes de aviso.</summary>
     public string DescribeCoverage()
     {
         if (Network is null)
@@ -72,13 +71,13 @@ public sealed class WarehouseService
         return string.Join(", ", parts);
     }
 
-    /// <summary>Catalog where every package of every order is indexed.</summary>
+    /// <summary>Catálogo donde se indexan todos los paquetes registrados.</summary>
     public PackageCatalog Catalog { get; }
 
-    /// <summary>Reception buffer (static or dynamic).</summary>
+    /// <summary>Buffer de recepción activo (estático o dinámico).</summary>
     public IReceivingBuffer<Order> Buffer { get; private set; }
 
-    /// <summary>Registers a customer and assigns it an identifier.</summary>
+    /// <summary>Registra un cliente y le asigna un identificador consecutivo.</summary>
     public Customer RegisterCustomer(string name, string phone, string address, string zipCode = "")
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -99,7 +98,7 @@ public sealed class WarehouseService
         string zip = zipCode?.Trim() ?? string.Empty;
         if (Network is not null)
         {
-            // With a network the customer must live in a covered zone, otherwise its orders could never be delivered.
+            // Con red activa, el cliente debe vivir en una zona con cobertura de entrega
             if (zip.Length == 0)
             {
                 throw new ArgumentException("Elige la zona (C.P.) del cliente.");
@@ -115,16 +114,16 @@ public sealed class WarehouseService
         return customer;
     }
 
-    /// <summary>Finds a customer by identifier (hash lookup, O(1) on average).</summary>
+    /// <summary>Busca un cliente por identificador mediante tabla hash en O(1) promedio.</summary>
     public Customer? FindCustomer(string id) =>
         _customerIndex.TryGet(id, out Customer? customer) ? customer : null;
 
-    /// <summary>Returns all customers in registration order.</summary>
+    /// <summary>Devuelve todos los clientes en orden de registro.</summary>
     public Customer[] GetCustomers() => _customerList.ToArray();
 
     /// <summary>
-    /// Creates an order with its packages, stores it in the reception buffer and indexes the packages
-    /// in the catalog. Nothing is registered when the buffer overflows.
+    /// Crea un pedido con sus paquetes, lo guarda en el buffer de recepción e indexa sus guías.
+    /// Si el buffer se desborda, no registra nada.
     /// </summary>
     public Order CreateOrder(Customer customer, PackageDraft[] drafts)
     {
@@ -172,7 +171,7 @@ public sealed class WarehouseService
     }
 
     /// <summary>
-    /// Replaces the reception buffer. Only allowed while the current buffer is empty so that no order is lost.
+    /// Reemplaza el buffer de recepción (solo se permite cuando está vacío para no perder pedidos).
     /// </summary>
     public bool ConfigureBuffer(bool dynamicMode, int capacity)
     {
@@ -187,10 +186,10 @@ public sealed class WarehouseService
         return true;
     }
 
-    /// <summary>Inventory of packages stored in the warehouse (every indexed package).</summary>
+    /// <summary>Inventario completo de paquetes indexados en el almacén.</summary>
     public Package[] GetInventory() => Catalog.GetAll();
 
-    /// <summary>Generates a unique tracking number: "MX" followed by 10 random digits.</summary>
+    /// <summary>Genera un número de guía único con formato "MX" seguido de 10 dígitos aleatorios.</summary>
     public string GenerateTrackingNumber()
     {
         while (true)

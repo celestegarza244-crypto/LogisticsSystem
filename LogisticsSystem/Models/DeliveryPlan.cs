@@ -1,9 +1,9 @@
 ﻿namespace LogisticsSystem.Models;
 
-/// <summary>One stop of a delivery route: a delivery node with the orders and packages that are dropped there.</summary>
+/// <summary>Parada de una ruta de reparto: nodo de entrega con los pedidos y paquetes que se bajan ahí.</summary>
 public sealed class DeliveryStop
 {
-    /// <summary>Creates a stop.</summary>
+    /// <summary>Crea una parada de reparto.</summary>
     public DeliveryStop(DistributionNode node, Order[] orders, Package[] packages)
     {
         ArgumentNullException.ThrowIfNull(node);
@@ -14,16 +14,16 @@ public sealed class DeliveryStop
         Packages = (Package[])packages.Clone();
     }
 
-    /// <summary>Delivery node (service zone) of the stop.</summary>
+    /// <summary>Nodo de entrega (zona de servicio) de la parada.</summary>
     public DistributionNode Node { get; }
 
-    /// <summary>Distinct orders that have at least one package at this stop.</summary>
+    /// <summary>Pedidos distintos con al menos un paquete en esta parada.</summary>
     public Order[] Orders { get; }
 
-    /// <summary>Packages delivered at this stop.</summary>
+    /// <summary>Paquetes entregados en esta parada.</summary>
     public Package[] Packages { get; }
 
-    /// <summary>Total weight delivered at this stop.</summary>
+    /// <summary>Peso total entregado en esta parada.</summary>
     public double WeightKg
     {
         get
@@ -40,12 +40,12 @@ public sealed class DeliveryStop
 }
 
 /// <summary>
-/// Delivery route of a vehicle: it leaves the central warehouse, visits the zones of the orders it carries
-/// (nearest zone first, distances from Dijkstra) and returns to the warehouse.
+/// Plan de reparto de un vehículo: sale del almacén central, visita las zonas de sus pedidos
+/// (zona más cercana primero con Dijkstra) y regresa al almacén.
 /// </summary>
 public sealed class DeliveryPlan
 {
-    /// <summary>Creates a plan.</summary>
+    /// <summary>Crea un plan de reparto.</summary>
     public DeliveryPlan(
         Vehicle vehicle,
         DistributionNode depot,
@@ -64,31 +64,31 @@ public sealed class DeliveryPlan
         PackagesWithoutZone = (Package[])packagesWithoutZone.Clone();
     }
 
-    /// <summary>Vehicle that drives the route.</summary>
+    /// <summary>Vehículo que realiza el recorrido.</summary>
     public Vehicle Vehicle { get; }
 
-    /// <summary>Departure and arrival point (central warehouse).</summary>
+    /// <summary>Punto de salida y regreso (almacén central).</summary>
     public DistributionNode Depot { get; }
 
-    /// <summary>Reachable stops in visiting order.</summary>
+    /// <summary>Paradas alcanzables en orden de visita.</summary>
     public DeliveryStop[] Stops { get; }
 
     /// <summary>
-    /// Shortest paths in driving order: warehouse to the first stop, between consecutive stops and, last,
-    /// from the last stop back to the warehouse.
+    /// Rutas más cortas en orden de recorrido: del almacén a la primera parada, entre paradas consecutivas
+    /// y de regreso al almacén.
     /// </summary>
     public RouteResult[] Segments { get; }
 
-    /// <summary>Stops whose zone cannot be reached by road from where the vehicle is (disconnected network).</summary>
+    /// <summary>Paradas cuya zona no tiene camino conectado desde la posición del vehículo.</summary>
     public DeliveryStop[] UnreachableStops { get; }
 
-    /// <summary>Packages whose destination ZIP code does not belong to any node of the network.</summary>
+    /// <summary>Paquetes cuyo C.P. destino no pertenece a ningún nodo de la red.</summary>
     public Package[] PackagesWithoutZone { get; }
 
-    /// <summary>True when there is something to deliver along a route.</summary>
+    /// <summary>True cuando existe al menos una parada entregable en la ruta.</summary>
     public bool HasRoute => Stops.Length > 0;
 
-    /// <summary>Total distance of all segments in km.</summary>
+    /// <summary>Distancia total de todos los tramos en kilómetros.</summary>
     public double TotalKm
     {
         get

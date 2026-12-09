@@ -4,11 +4,10 @@ using LogisticsSystem.Abstractions;
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Binary search tree (BST) keyed by string (ordinal comparison). All operations are iterative,
-/// so a degenerate tree cannot overflow the call stack. Average cost is O(log n); the worst case
-/// (keys inserted in sorted order) degrades to O(n).
+/// Árbol Binario de Búsqueda (ABB) con claves de texto (comparación ordinal). Todas sus operaciones son
+/// iterativas para evitar desbordamiento de pila. Promedio O(log n); peor caso ordenado O(n).
 /// </summary>
-/// <typeparam name="TValue">Type of the stored values.</typeparam>
+/// <typeparam name="TValue">Tipo de los valores almacenados.</typeparam>
 public sealed class BinarySearchTree<TValue> : IIndex<TValue>
 {
     private sealed class Node
@@ -41,7 +40,7 @@ public sealed class BinarySearchTree<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public void ResetComparisons() => _comparisons = 0;
 
-    /// <summary>Height of the tree (number of levels). O(n).</summary>
+    /// <summary>Altura del árbol (número de niveles). O(n).</summary>
     public int Height
     {
         get
@@ -172,8 +171,7 @@ public sealed class BinarySearchTree<TValue> : IIndex<TValue>
 
         if (current.Left is not null && current.Right is not null)
         {
-            // Two children: copy the in-order successor (minimum of the right subtree) into this node
-            // and then remove the successor node, which has at most one child.
+            // Dos hijos: reemplaza por el sucesor in-order (mínimo del subárbol derecho) y elimina ese nodo
             Node successorParent = current;
             Node successor = current.Right;
             while (successor.Left is not null)
@@ -202,13 +200,13 @@ public sealed class BinarySearchTree<TValue> : IIndex<TValue>
             parent.Right = child;
         }
 
-        current.Left = null;   // unlink the removed node
+        current.Left = null;   // desvincula el nodo eliminado
         current.Right = null;
         _count--;
         return true;
     }
 
-    /// <summary>Returns the values ordered by key (iterative in-order traversal).</summary>
+    /// <summary>Devuelve los valores ordenados por clave mediante recorrido in-order iterativo.</summary>
     public TValue[] ToArray()
     {
         TValue[] result = new TValue[_count];

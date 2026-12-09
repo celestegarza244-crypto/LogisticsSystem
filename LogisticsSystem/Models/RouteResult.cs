@@ -1,12 +1,12 @@
 namespace LogisticsSystem.Models;
 
-/// <summary>Outcome of a shortest-path query: distances from the origin, the route and the optional trace.</summary>
+/// <summary>Resultado de una consulta de ruta más corta: distancias desde el origen, camino y traza opcional.</summary>
 public sealed class RouteResult
 {
     private readonly double[] _distances;
     private readonly int[] _previous;
 
-    /// <summary>Creates a result. Arrays are copied so the result is immutable.</summary>
+    /// <summary>Crea un resultado copiando los arreglos para mantenerlo inmutable.</summary>
     public RouteResult(
         DistributionNode origin,
         DistributionNode destination,
@@ -23,34 +23,34 @@ public sealed class RouteResult
         Trace = trace;
     }
 
-    /// <summary>Origin node.</summary>
+    /// <summary>Nodo origen.</summary>
     public DistributionNode Origin { get; }
 
-    /// <summary>Destination node.</summary>
+    /// <summary>Nodo destino.</summary>
     public DistributionNode Destination { get; }
 
-    /// <summary>True when the destination can be reached from the origin.</summary>
+    /// <summary>True cuando existe un camino desde el origen hasta el destino.</summary>
     public bool Found => Path.Length > 0;
 
-    /// <summary>Total distance of the route in km (infinity when there is no route).</summary>
+    /// <summary>Distancia total de la ruta en km (infinito si no hay camino).</summary>
     public double TotalKm => _distances[Destination.Index];
 
-    /// <summary>Nodes of the route from origin to destination (empty when there is no route).</summary>
+    /// <summary>Nodos de la ruta del origen al destino (vacío si no hay camino).</summary>
     public DistributionNode[] Path { get; }
 
-    /// <summary>Step-by-step trace of the algorithm (empty when it was not requested).</summary>
+    /// <summary>Traza paso a paso del algoritmo (vacía si no se solicitó).</summary>
     public DijkstraStep[] Trace { get; }
 
-    /// <summary>Number of nodes of the network the distances refer to.</summary>
+    /// <summary>Cantidad de nodos de la red considerados en las distancias.</summary>
     public int NodeCount => _distances.Length;
 
-    /// <summary>Minimum distance from the origin to the node with the given index (infinity if unreachable).</summary>
+    /// <summary>Distancia mínima del origen al nodo indicado (infinito si es inalcanzable).</summary>
     public double DistanceTo(int nodeIndex) => _distances[nodeIndex];
 
-    /// <summary>Index of the node that precedes the given node in its shortest path, or -1.</summary>
+    /// <summary>Índice del nodo predecesor en la ruta mínima, o -1 si no tiene.</summary>
     public int PreviousOf(int nodeIndex) => _previous[nodeIndex];
 
-    /// <summary>True when the node belongs to the route.</summary>
+    /// <summary>True cuando el nodo forma parte de la ruta encontrada.</summary>
     public bool PathContains(int nodeIndex)
     {
         foreach (DistributionNode node in Path)

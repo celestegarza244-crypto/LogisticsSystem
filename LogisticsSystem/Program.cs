@@ -4,7 +4,7 @@ namespace LogisticsSystem;
 
 internal static class Program
 {
-    /// <summary>Application entry point.</summary>
+    /// <summary>Punto de entrada principal de la aplicación.</summary>
     [STAThread]
     private static void Main()
     {

@@ -1,9 +1,9 @@
 namespace LogisticsSystem.Models;
 
-/// <summary>One transaction stored in the audit stack; it contains what is needed to revert it.</summary>
+/// <summary>Registro guardado en la pila de auditoría con los datos necesarios para revertir una operación.</summary>
 public sealed class AuditEntry
 {
-    /// <summary>Creates an audit entry.</summary>
+    /// <summary>Crea una entrada de auditoría.</summary>
     public AuditEntry(int id, OperationType type, Order order, ShipmentStatus previousStatus,
         Vehicle? vehicle, string description, Order[]? affectedOrders = null)
     {
@@ -17,27 +17,27 @@ public sealed class AuditEntry
         Timestamp = DateTime.Now;
     }
 
-    /// <summary>Sequential number of the entry.</summary>
+    /// <summary>Número consecutivo de la operación.</summary>
     public int Id { get; }
 
-    /// <summary>Kind of operation.</summary>
+    /// <summary>Tipo de operación registrada.</summary>
     public OperationType Type { get; }
 
-    /// <summary>Primary order affected by the operation.</summary>
+    /// <summary>Pedido principal afectado por la operación.</summary>
     public Order Order { get; }
 
-    /// <summary>All orders affected when an operation spans a vehicle delivery batch.</summary>
+    /// <summary>Todos los pedidos afectados cuando se completa la entrega de una unidad.</summary>
     public Order[] AffectedOrders { get; }
 
-    /// <summary>State of the order before the operation (used to restore it).</summary>
+    /// <summary>Estado del pedido antes de la operación (para restaurarlo al deshacer).</summary>
     public ShipmentStatus PreviousStatus { get; }
 
-    /// <summary>Vehicle involved (for dispatches and completed routes).</summary>
+    /// <summary>Vehículo involucrado en despachos o entregas completadas.</summary>
     public Vehicle? Vehicle { get; }
 
-    /// <summary>Human readable description.</summary>
+    /// <summary>Descripción legible de la operación.</summary>
     public string Description { get; }
 
-    /// <summary>Moment in which the operation happened.</summary>
+    /// <summary>Fecha y hora en que ocurrió la operación.</summary>
     public DateTime Timestamp { get; }
 }

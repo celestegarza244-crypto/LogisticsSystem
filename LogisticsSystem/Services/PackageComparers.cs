@@ -2,26 +2,25 @@ using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Criterion used to classify batches of packages.</summary>
+/// <summary>Criterio para ordenar lotes de paquetes.</summary>
 public enum SortCriterion
 {
-    /// <summary>Ascending weight.</summary>
+    /// <summary>Peso ascendente.</summary>
     Weight,
 
-    /// <summary>Ascending destination ZIP code.</summary>
+    /// <summary>Código postal de destino ascendente.</summary>
     ZipCode,
 
-    /// <summary>Express packages first, then by ZIP code.</summary>
+    /// <summary>Paquetes Express primero y luego por código postal.</summary>
     Urgency
 }
 
 /// <summary>
-/// Comparers of packages. All of them break ties by tracking number (unique), so the order is total
-/// and the result does not depend on whether the algorithm is stable.
+/// Comparadores de paquetes con desempate por número de guía único para garantizar un orden total.
 /// </summary>
 public static class PackageComparers
 {
-    /// <summary>Returns the comparer of a criterion.</summary>
+    /// <summary>Devuelve el comparador correspondiente al criterio elegido.</summary>
     public static IComparer<Package> For(SortCriterion criterion) => criterion switch
     {
         SortCriterion.Weight => new ByWeight(),
@@ -30,7 +29,7 @@ public static class PackageComparers
         _ => throw new ArgumentOutOfRangeException(nameof(criterion))
     };
 
-    /// <summary>Text shown to the user for each criterion.</summary>
+    /// <summary>Descripción legible de cada criterio para la interfaz.</summary>
     public static string Describe(SortCriterion criterion) => criterion switch
     {
         SortCriterion.Weight => "peso",
@@ -52,7 +51,7 @@ public static class PackageComparers
     {
         public int Compare(Package? x, Package? y)
         {
-            int result = string.CompareOrdinal(x!.DestinationZip, y!.DestinationZip);   // 5 digits: ordinal = numeric
+            int result = string.CompareOrdinal(x!.DestinationZip, y!.DestinationZip);   // 5 dígitos: orden ordinal equivale al numérico
             return result != 0 ? result : string.CompareOrdinal(x.TrackingNumber, y.TrackingNumber);
         }
     }
@@ -61,7 +60,7 @@ public static class PackageComparers
     {
         public int Compare(Package? x, Package? y)
         {
-            int result = y!.Service.CompareTo(x!.Service);   // Express (1) before Standard (0)
+            int result = y!.Service.CompareTo(x!.Service);   // Express (1) antes que Estándar (0)
             if (result != 0)
             {
                 return result;

@@ -3,10 +3,10 @@
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// LIFO stack built on a singly linked list (dynamic memory). It never overflows and
-/// every operation is O(1) except <see cref="ToArray"/> and <see cref="Clear"/> which are O(n).
+/// Pila LIFO implementada sobre una lista simplemente enlazada.
+/// Todas sus operaciones son O(1) excepto <see cref="ToArray"/> y <see cref="Clear"/> que son O(n).
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public sealed class LinkedStack<T> : IStack<T>
 {
     private sealed class Node
@@ -48,8 +48,8 @@ public sealed class LinkedStack<T> : IStack<T>
         Node removed = _top;
         T value = removed.Value;
         _top = removed.Next;
-        removed.Next = null;          // unlink the node so it can be collected
-        removed.Value = default!;     // drop the reference to the payload
+        removed.Next = null;          // desvincula el nodo para liberar memoria
+        removed.Value = default!;     // suelta la referencia al dato almacenado
         _count--;
         return value;
     }

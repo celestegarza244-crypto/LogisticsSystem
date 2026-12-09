@@ -103,17 +103,17 @@ public sealed class Vehicle
         _orders.Pop();
     }
 
-    /// <summary>Removes the specified delivered orders from the vehicle load stack so the vehicle becomes free.</summary>
+    /// <summary>Retira de la pila de carga los pedidos entregados para liberar espacio en la unidad.</summary>
     public void RemoveDeliveredOrders(Order[] deliveredOrders)
     {
         ArgumentNullException.ThrowIfNull(deliveredOrders);
-        Order[] current = _orders.ToArray(); // top to bottom
+        Order[] current = _orders.ToArray(); // del tope hacia la base
         while (!_orders.IsEmpty)
         {
             _orders.Pop();
         }
 
-        // Re-push in reverse (bottom to top) any orders that were not part of the delivered batch
+        // Reapila de abajo hacia arriba los pedidos que no formaron parte de la entrega
         for (int i = current.Length - 1; i >= 0; i--)
         {
             bool wasDelivered = false;
@@ -133,7 +133,7 @@ public sealed class Vehicle
         }
     }
 
-    /// <summary>Restores a batch of orders back onto the vehicle load stack (used when undoing a completed route).</summary>
+    /// <summary>Restaura un lote de pedidos en la pila de carga al deshacer una entrega completada.</summary>
     public void RestoreOrders(Order[] ordersTopToBottom)
     {
         ArgumentNullException.ThrowIfNull(ordersTopToBottom);

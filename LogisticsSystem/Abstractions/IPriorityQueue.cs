@@ -1,33 +1,33 @@
 namespace LogisticsSystem.Abstractions;
 
 /// <summary>
-/// Abstract contract for a priority queue. The element that compares as "smaller"
-/// (<see cref="IComparable{T}.CompareTo"/> &lt; 0) is the first one to leave the queue.
+/// Contrato abstracto de una cola de prioridad. El elemento considerado "menor"
+/// (<see cref="IComparable{T}.CompareTo"/> &lt; 0) sale primero.
 /// </summary>
-/// <typeparam name="T">Type of the stored elements.</typeparam>
+/// <typeparam name="T">Tipo de los elementos almacenados.</typeparam>
 public interface IPriorityQueue<T> where T : IComparable<T>
 {
-    /// <summary>Number of elements currently stored.</summary>
+    /// <summary>Cantidad de elementos almacenados actualmente.</summary>
     int Count { get; }
 
-    /// <summary>True when the queue holds no elements.</summary>
+    /// <summary>True cuando la cola no tiene elementos.</summary>
     bool IsEmpty { get; }
 
-    /// <summary>Inserts an element.</summary>
+    /// <summary>Inserta un elemento en la cola.</summary>
     void Enqueue(T item);
 
-    /// <summary>Removes and returns the element with the highest priority. Throws when empty.</summary>
+    /// <summary>Extrae y devuelve el elemento de mayor prioridad. Lanza excepción si está vacía.</summary>
     T Dequeue();
 
-    /// <summary>Returns the element with the highest priority without removing it. Throws when empty.</summary>
+    /// <summary>Devuelve el elemento de mayor prioridad sin extraerlo. Lanza excepción si está vacía.</summary>
     T Peek();
 
-    /// <summary>Removes a specific element (used by cancellations and by undo). Returns false if it is not present.</summary>
+    /// <summary>Elimina un elemento específico (usado en cancelaciones y deshacer). Devuelve false si no existe.</summary>
     bool Remove(T item);
 
-    /// <summary>Removes every element.</summary>
+    /// <summary>Vacía todos los elementos de la cola.</summary>
     void Clear();
 
-    /// <summary>Returns a snapshot of all elements in dispatch order (highest priority first) without altering the queue.</summary>
+    /// <summary>Devuelve una copia en orden de despacho (mayor prioridad primero) sin alterar la cola.</summary>
     T[] ToSortedArray();
 }

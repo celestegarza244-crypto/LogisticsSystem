@@ -1,9 +1,9 @@
 namespace LogisticsSystem.Models;
 
-/// <summary>A customer that requests shipments.</summary>
+/// <summary>Cliente que solicita envíos de paquetería.</summary>
 public sealed class Customer
 {
-    /// <summary>Creates a customer.</summary>
+    /// <summary>Crea un cliente.</summary>
     public Customer(string id, string name, string phone, string address, string zipCode = "")
     {
         Id = id;
@@ -13,19 +13,19 @@ public sealed class Customer
         ZipCode = zipCode ?? string.Empty;
     }
 
-    /// <summary>Unique identifier (for example C-001).</summary>
+    /// <summary>Identificador único (por ejemplo, C-001).</summary>
     public string Id { get; }
 
-    /// <summary>Full name.</summary>
+    /// <summary>Nombre completo.</summary>
     public string Name { get; }
 
-    /// <summary>Contact phone.</summary>
+    /// <summary>Teléfono de contacto.</summary>
     public string Phone { get; }
 
-    /// <summary>Delivery address.</summary>
+    /// <summary>Dirección de entrega.</summary>
     public string Address { get; }
 
-    /// <summary>ZIP code of the customer's address (the service zone where its packages are delivered by default).</summary>
+    /// <summary>Código postal del domicilio (zona de servicio predeterminada para sus envíos).</summary>
     public string ZipCode { get; }
 
     /// <inheritdoc />

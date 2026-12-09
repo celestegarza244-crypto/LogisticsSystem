@@ -4,20 +4,20 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// Weighted graph of the logistics network (adjacency lists). Phase 2 provides the vertices and edges;
-/// the shortest-path algorithm lives in <see cref="DijkstraRouter"/> (Phase 5) and reads this graph.
+/// Grafo ponderado de la red logística mediante listas de adyacencia (Fase 2).
+/// Sirve como base para el cálculo de rutas óptimas en <see cref="DijkstraRouter"/> (Fase 5).
 /// </summary>
 public sealed class DistributionNetwork
 {
     private readonly DynamicArray<DistributionNode> _nodes = new();
 
-    /// <summary>Number of vertices.</summary>
+    /// <summary>Cantidad de nodos en la red.</summary>
     public int NodeCount => _nodes.Count;
 
-    /// <summary>Number of directed edges.</summary>
+    /// <summary>Cantidad de aristas dirigidas.</summary>
     public int EdgeCount { get; private set; }
 
-    /// <summary>Adds a vertex and returns it.</summary>
+    /// <summary>Agrega un nodo a la red y lo devuelve.</summary>
     public DistributionNode AddNode(string name, NodeType type, string zipCode = "")
     {
         if (string.IsNullOrWhiteSpace(name))
@@ -45,7 +45,7 @@ public sealed class DistributionNetwork
         return node;
     }
 
-    /// <summary>Finds the node that owns a ZIP code (linear search), or null when no node has it.</summary>
+    /// <summary>Busca el nodo asociado a un código postal, o null si ninguno lo tiene.</summary>
     public DistributionNode? FindByZip(string? zipCode)
     {
         if (string.IsNullOrWhiteSpace(zipCode))
@@ -65,14 +65,14 @@ public sealed class DistributionNetwork
         return null;
     }
 
-    /// <summary>True when the ZIP code belongs to a delivery node, i.e. the company delivers there.</summary>
+    /// <summary>True si el código postal corresponde a un nodo de entrega con cobertura.</summary>
     public bool HasCoverage(string? zipCode)
     {
         DistributionNode? node = FindByZip(zipCode);
         return node is not null && node.Type == NodeType.DeliveryAddress;
     }
 
-    /// <summary>First central warehouse of the network (the departure point of every delivery route), or null.</summary>
+    /// <summary>Primer almacén central de la red (punto de partida de reparto), o null.</summary>
     public DistributionNode? FindCentralWarehouse()
     {
         for (int i = 0; i < _nodes.Count; i++)
@@ -86,7 +86,7 @@ public sealed class DistributionNetwork
         return null;
     }
 
-    /// <summary>Delivery nodes (the service zones the company covers), in creation order.</summary>
+    /// <summary>Nodos de entrega (zonas con cobertura) en orden de alta.</summary>
     public DistributionNode[] GetDeliveryZones()
     {
         int count = 0;
@@ -112,7 +112,7 @@ public sealed class DistributionNetwork
         return zones;
     }
 
-    /// <summary>Name of the zone of a ZIP code without the "Entrega - " prefix ("Col. Centro"), or the ZIP code itself when no node owns it.</summary>
+    /// <summary>Nombre corto de la zona sin el prefijo "Entrega - ", o el mismo C.P. si no existe nodo.</summary>
     public string ZoneName(string? zipCode)
     {
         DistributionNode? node = FindByZip(zipCode);
@@ -126,20 +126,20 @@ public sealed class DistributionNetwork
         return name.StartsWith(prefix, StringComparison.Ordinal) ? name.Substring(prefix.Length) : name;
     }
 
-    /// <summary>Short text for a ZIP code: "25000 (Col. Centro)" when a node owns it, otherwise just the ZIP code.</summary>
+    /// <summary>Texto descriptivo del C.P., por ejemplo "25000 (Col. Centro)".</summary>
     public string DescribeZip(string? zipCode)
     {
         DistributionNode? node = FindByZip(zipCode);
         return node is null ? zipCode ?? string.Empty : $"{node.ZipCode} ({ZoneName(zipCode)})";
     }
 
-    /// <summary>Gets a vertex by its zero-based index.</summary>
+    /// <summary>Obtiene un nodo por su índice base cero.</summary>
     public DistributionNode GetNode(int index) => _nodes[index];
 
-    /// <summary>Returns all vertices.</summary>
+    /// <summary>Devuelve todos los nodos de la red.</summary>
     public DistributionNode[] GetNodes() => _nodes.ToArray();
 
-    /// <summary>Adds a road between two nodes; optionally in both directions.</summary>
+    /// <summary>Agrega una carretera entre dos nodos, de forma unidireccional o en doble sentido.</summary>
     public void AddRoad(int fromIndex, int toIndex, double distanceKm, bool bidirectional)
     {
         DistributionNode from = _nodes[fromIndex];

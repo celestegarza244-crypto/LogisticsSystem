@@ -79,7 +79,7 @@ public partial class MainForm
             throw new ArgumentException("La cantidad debe ser un entero entre 1 y 100,000.");
         }
 
-        // The stock only goes to zones that the network delivers to; each zone has its own aisle in the warehouse.
+        // El lote solo usa zonas cubiertas por la red y asigna un pasillo de bodega por zona
         DistributionNode[] zones = _network.GetDeliveryZones();
         if (zones.Length == 0)
         {
@@ -131,7 +131,7 @@ public partial class MainForm
                 results[i] = await Task.Run(() => SearchBenchmark.Run(size, searches));
                 if (IsDisposed)
                 {
-                    return;   // the window was closed while the benchmark was running
+                    return;   // la ventana se cerró mientras corría la prueba
                 }
 
                 SearchBenchmarkResult r = results[i];

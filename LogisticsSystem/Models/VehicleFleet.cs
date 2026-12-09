@@ -17,6 +17,7 @@ public sealed class VehicleFleet
 
     public int Count { get; private set; }
 
+    // Alta de unidad en lista enlazada sin duplicar placa
     public void Add(Vehicle vehicle)
     {
         ArgumentNullException.ThrowIfNull(vehicle);
@@ -54,6 +55,7 @@ public sealed class VehicleFleet
         return null;
     }
 
+    // Selección Best-Fit: elige la unidad donde quepa el pedido dejando el menor espacio libre
     public Vehicle? FindBestFit(double weightKg, double volumeM3 = 0)
     {
         Vehicle? best = null;
@@ -96,6 +98,55 @@ public sealed class VehicleFleet
             }
 
             return max;
+        }
+    }
+
+    public double MaxCapacityM3
+    {
+        get
+        {
+            double max = 0;
+            for (Node? n = _head; n is not null; n = n.Next)
+            {
+                if (n.Vehicle.CapacityM3 > max)
+                {
+                    max = n.Vehicle.CapacityM3;
+                }
+            }
+
+            return max;
+        }
+    }
+
+    // Verifica si al menos un vehículo de la flota soporta el peso y volumen totales del pedido
+    public bool CanAnyVehicleCarry(double totalWeightKg, double totalVolumeM3)
+    {
+        for (Node? n = _head; n is not null; n = n.Next)
+        {
+            Vehicle v = n.Vehicle;
+            if (totalWeightKg <= v.CapacityKg + 1e-9 && totalVolumeM3 <= v.CapacityM3 + 1e-9)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Bloquea pedidos que superen la capacidad máxima de peso o volumen de la flota
+    public void EnsureOrderFitsCapacity(double totalWeightKg, double totalVolumeM3)
+    {
+        if (Count == 0)
+        {
+            throw new InvalidOperationException(
+                "No hay vehículos registrados en la flota. Agrega al menos una unidad en «Red y Unidades» antes de crear pedidos.");
+        }
+
+        if (!CanAnyVehicleCarry(totalWeightKg, totalVolumeM3))
+        {
+            throw new InvalidOperationException(
+                $"El pedido ({totalWeightKg:0.##} kg y {totalVolumeM3:0.###} m³) supera la capacidad máxima de la flota " +
+                $"(máximo {MaxCapacityKg:0.##} kg y {MaxCapacityM3:0.##} m³ en un solo vehículo).");
         }
     }
 

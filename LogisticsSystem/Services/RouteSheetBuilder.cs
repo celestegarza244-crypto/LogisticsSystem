@@ -3,13 +3,13 @@ using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Builds the driver's route sheet (hoja de ruta) from a <see cref="RouteResult"/>.</summary>
+/// <summary>Genera la hoja de ruta del conductor a partir de un <see cref="RouteResult"/>.</summary>
 public static class RouteSheetBuilder
 {
-    /// <summary>Average speed used to estimate the travel time (the network only stores distances).</summary>
+    /// <summary>Velocidad promedio (km/h) usada para estimar el tiempo de recorrido.</summary>
     public const double AverageSpeedKmh = 40;
 
-    /// <summary>Splits the route into road segments with their cumulative distance. Empty when there is no route.</summary>
+    /// <summary>Divide la ruta en tramos con su distancia acumulada. Vacío si no existe camino.</summary>
     public static RouteLeg[] BuildLegs(RouteResult route)
     {
         ArgumentNullException.ThrowIfNull(route);
@@ -32,13 +32,13 @@ public static class RouteSheetBuilder
         return legs;
     }
 
-    /// <summary>Estimated travel time in minutes at <see cref="AverageSpeedKmh"/>.</summary>
+    /// <summary>Tiempo estimado de viaje en minutos a <see cref="AverageSpeedKmh"/>.</summary>
     public static double EstimateMinutes(double totalKm) => totalKm / AverageSpeedKmh * 60.0;
 
-    /// <summary>Formats the route sheet as plain text (monospaced font recommended).</summary>
-    /// <param name="route">Result of the shortest-path query.</param>
-    /// <param name="vehicle">Vehicle that will drive the route, or null when none was chosen.</param>
-    /// <param name="generatedAt">Timestamp printed in the header.</param>
+    /// <summary>Formatea la hoja de ruta en texto plano (recomendado en fuente monoespaciada).</summary>
+    /// <param name="route">Resultado de la ruta más corta.</param>
+    /// <param name="vehicle">Vehículo asignado, o null si no se eligió ninguno.</param>
+    /// <param name="generatedAt">Fecha y hora impresa en el encabezado.</param>
     public static string Build(RouteResult route, Vehicle? vehicle, DateTime generatedAt)
     {
         ArgumentNullException.ThrowIfNull(route);
@@ -89,8 +89,8 @@ public static class RouteSheetBuilder
     }
 
     /// <summary>
-    /// Formats the driver's sheet of a whole delivery route: stops in visiting order with the orders and packages
-    /// to hand over at each one, the road path of every leg and the totals.
+    /// Formatea la hoja de ruta completa de un reparto: paradas en orden de visita con pedidos,
+    /// paquetes a entregar, tramos recorridos y totales.
     /// </summary>
     public static string BuildDeliverySheet(DeliveryPlan plan, DateTime generatedAt)
     {

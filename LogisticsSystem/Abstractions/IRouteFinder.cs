@@ -3,17 +3,17 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Abstractions;
 
 /// <summary>
-/// Abstract contract of a shortest-path algorithm over the logistics network (Phase 5).
+/// Contrato abstracto de un algoritmo de ruta más corta sobre la red logística (Fase 5).
 /// </summary>
 public interface IRouteFinder
 {
     /// <summary>
-    /// Computes the minimum-distance route between two nodes.
-    /// Throws <see cref="ArgumentOutOfRangeException"/> when an index is not a node of the network.
-    /// When there is no road path the result has <see cref="RouteResult.Found"/> = false (it does not throw).
+    /// Calcula la ruta de distancia mínima entre dos nodos.
+    /// Lanza <see cref="ArgumentOutOfRangeException"/> si algún índice no existe en la red.
+    /// Si no hay camino conectado, devuelve <see cref="RouteResult.Found"/> = false sin lanzar excepción.
     /// </summary>
-    /// <param name="originIndex">Zero-based index of the origin node.</param>
-    /// <param name="destinationIndex">Zero-based index of the destination node.</param>
-    /// <param name="recordTrace">When true the step-by-step trace of the algorithm is stored in the result.</param>
+    /// <param name="originIndex">Índice base cero del nodo origen.</param>
+    /// <param name="destinationIndex">Índice base cero del nodo destino.</param>
+    /// <param name="recordTrace">Si es true, guarda la traza paso a paso del algoritmo en el resultado.</param>
     RouteResult FindShortestPath(int originIndex, int destinationIndex, bool recordTrace = true);
 }

@@ -4,12 +4,10 @@ using LogisticsSystem.Abstractions;
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Hash table with separate chaining (collisions are resolved with a linked list per bucket).
-/// The hash function is a custom djb2-style polynomial hash (it does not depend on string.GetHashCode).
-/// The table doubles (to the next prime) when the load factor exceeds 0.75, so search, insertion and
-/// deletion are O(1) on average.
+/// Tabla Hash con encadenamiento separado (listas enlazadas por cubeta) y función hash djb2 propia.
+/// Hace rehash automático al siguiente primo cuando el factor de carga supera 0.75, logrando O(1) promedio.
 /// </summary>
-/// <typeparam name="TValue">Type of the stored values.</typeparam>
+/// <typeparam name="TValue">Tipo de los valores almacenados.</typeparam>
 public sealed class ChainedHashTable<TValue> : IIndex<TValue>
 {
     private const double MaxLoadFactor = 0.75;
@@ -32,7 +30,7 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
     private int _count;
     private long _comparisons;
 
-    /// <summary>Creates a table with at least <paramref name="initialBuckets"/> buckets (rounded up to a prime).</summary>
+    /// <summary>Crea una tabla con al menos <paramref name="initialBuckets"/> cubetas (redondeado al siguiente primo).</summary>
     public ChainedHashTable(int initialBuckets = 101)
     {
         if (initialBuckets <= 0)
@@ -55,13 +53,13 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
     /// <inheritdoc />
     public void ResetComparisons() => _comparisons = 0;
 
-    /// <summary>Number of buckets.</summary>
+    /// <summary>Cantidad de cubetas.</summary>
     public int BucketCount => _buckets.Length;
 
-    /// <summary>Load factor = stored entries / buckets.</summary>
+    /// <summary>Factor de carga = registros almacenados / cubetas.</summary>
     public double LoadFactor => (double)_count / _buckets.Length;
 
-    /// <summary>Number of entries that share a bucket with another entry (count minus occupied buckets).</summary>
+    /// <summary>Cantidad de colisiones (registros que comparten cubeta con otro).</summary>
     public int CollisionCount
     {
         get
@@ -79,7 +77,7 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
         }
     }
 
-    /// <summary>Length of the longest chain.</summary>
+    /// <summary>Longitud de la cadena más larga.</summary>
     public int LongestChain
     {
         get
@@ -103,7 +101,7 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
         }
     }
 
-    /// <summary>Hash function: h = h * 33 xor c, starting at 5381, reduced modulo the bucket count.</summary>
+    /// <summary>Función hash djb2: h = h * 33 xor c iniciando en 5381, módulo el total de cubetas.</summary>
     public static int ComputeBucket(string key, int bucketCount)
     {
         unchecked
@@ -123,6 +121,7 @@ public sealed class ChainedHashTable<TValue> : IIndex<TValue>
     {
         ArgumentNullException.ThrowIfNull(key);
 
+        // Rehash automático al superar el factor de carga máximo (0.75)
         if ((double)(_count + 1) / _buckets.Length > MaxLoadFactor)
         {
             Rehash();

@@ -1,6 +1,6 @@
 ﻿namespace LogisticsSystem.Models;
 
-/// <summary>Data entered by the operator before a package receives its tracking number.</summary>
+/// <summary>Datos capturados del paquete antes de asignarle su número de guía.</summary>
 public sealed record PackageDraft(
     double WeightKg,
     double LengthCm,
@@ -9,7 +9,7 @@ public sealed record PackageDraft(
     string DestinationZip,
     ServiceType Service)
 {
-    /// <summary>Throws <see cref="ArgumentException"/> when a field is invalid.</summary>
+    /// <summary>Lanza <see cref="ArgumentException"/> si algún campo es inválido.</summary>
     public void Validate()
     {
         if (!double.IsFinite(WeightKg) || WeightKg <= 0 || WeightKg > 1000)

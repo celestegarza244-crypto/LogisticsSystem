@@ -3,16 +3,16 @@
 namespace LogisticsSystem.DataStructures;
 
 /// <summary>
-/// Priority queue implemented as a binary min-heap stored in an array.
-/// Enqueue and Dequeue are O(log n), Peek is O(1) and Remove(item) is O(n) (search) plus O(log n).
+/// Cola de prioridad implementada con un montículo binario mínimo sobre arreglo.
+/// Enqueue y Dequeue cuestan O(log n), Peek O(1) y Remove O(n) + O(log n).
 /// </summary>
-/// <typeparam name="T">Type of the stored elements; the "smallest" element leaves first.</typeparam>
+/// <typeparam name="T">Tipo de elementos; el "menor" sale primero.</typeparam>
 public sealed class BinaryHeapPriorityQueue<T> : IPriorityQueue<T> where T : IComparable<T>
 {
     private T[] _heap;
     private int _count;
 
-    /// <summary>Creates an empty queue.</summary>
+    /// <summary>Crea una cola de prioridad vacía.</summary>
     public BinaryHeapPriorityQueue(int initialCapacity = 16)
     {
         if (initialCapacity <= 0)
@@ -126,7 +126,7 @@ public sealed class BinaryHeapPriorityQueue<T> : IPriorityQueue<T> where T : ICo
     /// <inheritdoc />
     public T[] ToSortedArray()
     {
-        // Work on a copy so the real heap is not altered: heap-sort style extraction, O(n log n).
+        // Copia auxiliar para extraer ordenado en O(n log n) sin alterar el montículo real
         BinaryHeapPriorityQueue<T> copy = new(Math.Max(_count, 1))
         {
             _heap = (T[])_heap.Clone(),

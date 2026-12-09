@@ -1,9 +1,9 @@
 namespace LogisticsSystem.Models;
 
-/// <summary>One road segment of a route sheet (from one stop to the next).</summary>
+/// <summary>Tramo de carretera dentro de una hoja de ruta (entre dos nodos consecutivos).</summary>
 public sealed class RouteLeg
 {
-    /// <summary>Creates a leg.</summary>
+    /// <summary>Crea un tramo de ruta.</summary>
     public RouteLeg(DistributionNode from, DistributionNode to, double legKm, double cumulativeKm)
     {
         From = from;
@@ -12,15 +12,15 @@ public sealed class RouteLeg
         CumulativeKm = cumulativeKm;
     }
 
-    /// <summary>Start of the segment.</summary>
+    /// <summary>Nodo de inicio del tramo.</summary>
     public DistributionNode From { get; }
 
-    /// <summary>End of the segment.</summary>
+    /// <summary>Nodo final del tramo.</summary>
     public DistributionNode To { get; }
 
-    /// <summary>Length of the segment in km.</summary>
+    /// <summary>Distancia del tramo en kilómetros.</summary>
     public double LegKm { get; }
 
-    /// <summary>Kilometers driven from the origin up to the end of this segment.</summary>
+    /// <summary>Kilómetros acumulados desde el origen hasta el final del tramo.</summary>
     public double CumulativeKm { get; }
 }

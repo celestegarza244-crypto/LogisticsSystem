@@ -6,10 +6,10 @@ using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Services;
 
-/// <summary>Time and comparisons measured for one algorithm and one size.</summary>
+/// <summary>Tiempo y comparaciones medidos para un algoritmo y tamaño de lote.</summary>
 public sealed record SortMeasure(string Algorithm, double Milliseconds, long Comparisons);
 
-/// <summary>Measurements obtained for one batch size.</summary>
+/// <summary>Resultados de ordenamiento obtenidos para un tamaño de lote.</summary>
 public sealed record SortBenchmarkResult(
     int Size,
     int Repetitions,
@@ -20,15 +20,15 @@ public sealed record SortBenchmarkResult(
     int QuickMaxDepth);
 
 /// <summary>
-/// Automated benchmark of the sorting algorithms over batches of real <see cref="Package"/> objects.
-/// Compares QuickSort, MergeSort and HeapSort (all O(n log n)).
+/// Benchmark automatizado de ordenamiento sobre lotes de objetos <see cref="Package"/>.
+/// Compara QuickSort, MergeSort y HeapSort (todos O(n log n)).
 /// </summary>
 public static class SortBenchmark
 {
-    /// <summary>Sizes required by the project guide.</summary>
+    /// <summary>Tamaños oficiales de prueba (10,000, 50,000 y 100,000).</summary>
     public static readonly int[] OfficialSizes = { 10_000, 50_000, 100_000 };
 
-    /// <summary>Runs QuickSort, MergeSort and (optionally) HeapSort for one size.</summary>
+    /// <summary>Ejecuta QuickSort, MergeSort y HeapSort para un tamaño de lote.</summary>
     public static SortBenchmarkResult Run(int size, int repetitions, bool includeHeapSort,
         SortCriterion criterion, int seed = 2026)
     {
@@ -54,7 +54,7 @@ public static class SortBenchmark
         return new SortBenchmarkResult(size, repetitions, criterion, quickMeasure, mergeMeasure, heapMeasure, quickDepth);
     }
 
-    /// <summary>Generates a reproducible batch: weight 0.5-30 kg, random 5-digit ZIP, 25 % Express.</summary>
+    /// <summary>Genera un lote reproducible: peso 0.5-30 kg, C.P. de 5 dígitos y 25 % Express.</summary>
     public static Package[] GeneratePackages(int size, Random random)
     {
         Package[] packages = new Package[size];
@@ -70,7 +70,7 @@ public static class SortBenchmark
         return packages;
     }
 
-    /// <summary>Formats the results as CSV (one row per algorithm and size) to build charts in a spreadsheet.</summary>
+    /// <summary>Exporta los resultados en formato CSV (una fila por algoritmo y tamaño).</summary>
     public static string ToCsv(SortBenchmarkResult[] results)
     {
         StringBuilder csv = new();

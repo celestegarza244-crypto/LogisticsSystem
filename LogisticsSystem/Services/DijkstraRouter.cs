@@ -5,17 +5,14 @@ using LogisticsSystem.Models;
 namespace LogisticsSystem.Services;
 
 /// <summary>
-/// Dijkstra's shortest-path algorithm over the <see cref="DistributionNetwork"/> (adjacency lists).
-/// The priority queue is our own <see cref="BinaryHeapPriorityQueue{T}"/> with lazy deletion: when a distance
-/// improves, a new entry is enqueued and the obsolete one is discarded when it leaves the heap.
-/// Time O((V + E) log V), space O(V + E). Edge weights are always positive (checked by
-/// <see cref="DistributionNode.AddEdge"/>), which is the precondition of the algorithm.
+/// Algoritmo de Dijkstra sobre <see cref="DistributionNetwork"/> (listas de adyacencia) usando nuestro
+/// <see cref="BinaryHeapPriorityQueue{T}"/> con eliminación perezosa. Tiempo O((V + E) log V), espacio O(V + E).
 /// </summary>
 public sealed class DijkstraRouter : IRouteFinder
 {
     private readonly DistributionNetwork _network;
 
-    /// <summary>Creates a router bound to a network. Roads added later are taken into account by the next query.</summary>
+    /// <summary>Crea un calculador de rutas enlazado a la red logística.</summary>
     public DijkstraRouter(DistributionNetwork network)
     {
         ArgumentNullException.ThrowIfNull(network);
@@ -57,7 +54,7 @@ public sealed class DijkstraRouter : IRouteFinder
             int u = current.NodeIndex;
             if (settled[u])
             {
-                continue; // obsolete entry: the node was already settled with a shorter distance
+                continue; // entrada obsoleta: el nodo ya se cerró con una distancia menor
             }
 
             settled[u] = true;
@@ -69,7 +66,7 @@ public sealed class DijkstraRouter : IRouteFinder
                 int v = edge.Target.Index;
                 if (settled[v])
                 {
-                    continue; // its distance is already final
+                    continue; // su distancia mínima ya es definitiva
                 }
 
                 double candidate = distances[u] + edge.DistanceKm;
@@ -99,7 +96,7 @@ public sealed class DijkstraRouter : IRouteFinder
             distances, previous, path, trace.ToArray());
     }
 
-    /// <summary>Lists the live entries of the queue (obsolete ones are skipped) for the trace table.</summary>
+    /// <summary>Lista las entradas vigentes de la cola (omitiendo obsoletas) para la tabla de traza.</summary>
     private string DescribeQueue(BinaryHeapPriorityQueue<QueueEntry> queue, double[] distances, bool[] settled)
     {
         QueueEntry[] sorted = queue.ToSortedArray();
@@ -115,7 +112,7 @@ public sealed class DijkstraRouter : IRouteFinder
         return live.Count == 0 ? "(vacía)" : string.Join(", ", live.ToArray());
     }
 
-    /// <summary>Entry of the priority queue: a node and the distance with which it was enqueued.</summary>
+    /// <summary>Entrada de la cola de prioridad: nodo y distancia acumulada al encolarlo.</summary>
     private readonly struct QueueEntry : IComparable<QueueEntry>
     {
         public QueueEntry(int nodeIndex, double distanceKm)

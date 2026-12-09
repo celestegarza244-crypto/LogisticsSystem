@@ -698,4 +698,25 @@ public class DispatchServiceTests
         Assert.Equal(OperationType.Dispatch, history[0].Type);
         Assert.Equal(OperationType.OrderRegistered, history[1].Type);
     }
+
+    [Fact]
+    public void SubmitOrder_WhenEnforceFleetCapacityEnabled_RejectsOrdersAboveLargestVehicle()
+    {
+        DispatchFixture f = new(vehicleCapacities: new[] { 100.0, 400.0 });
+        f.Dispatch.EnforceFleetCapacityOnSubmit = true;
+
+        // Excede el peso máximo (400 kg)
+        Assert.Throws<InvalidOperationException>(() =>
+            f.Dispatch.SubmitOrder(f.Customer, new[] { TestData.Draft(450.0) }));
+
+        // Excede el volumen máximo (400 / 250 = 1.6 m³)
+        PackageDraft hugeBox = new(20.0, 200, 150, 100, "25000", ServiceType.Standard); // 3.0 m³
+        Assert.Throws<InvalidOperationException>(() =>
+            f.Dispatch.SubmitOrder(f.Customer, new[] { hugeBox }));
+
+        // Un pedido dentro del límite sí se acepta
+        Order ok = f.Dispatch.SubmitOrder(f.Customer, new[] { TestData.Draft(250.0) });
+        Assert.Equal(250.0, ok.TotalWeightKg);
+        Assert.Equal(1.6, f.Fleet.MaxCapacityM3, 2);
+    }
 }
