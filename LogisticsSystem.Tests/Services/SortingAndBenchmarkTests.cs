@@ -9,13 +9,13 @@ public class SortAlgorithmTests
     {
         "quick" => new QuickSorter(),
         "merge" => new MergeSorter(),
-        _ => new InsertionSorter()
+        _ => new HeapSorter()
     };
 
     [Theory]
     [InlineData("quick")]
     [InlineData("merge")]
-    [InlineData("insertion")]
+    [InlineData("heap")]
     public void EmptyAndSingleElementArrays_AreLeftUntouched(string name)
     {
         ISortAlgorithm sorter = Create(name);
@@ -32,7 +32,7 @@ public class SortAlgorithmTests
     [Theory]
     [InlineData("quick")]
     [InlineData("merge")]
-    [InlineData("insertion")]
+    [InlineData("heap")]
     public void NullArrayOrNullComparer_ThrowsArgumentNullException(string name)
     {
         ISortAlgorithm sorter = Create(name);
@@ -44,7 +44,7 @@ public class SortAlgorithmTests
     [Theory]
     [InlineData("quick")]
     [InlineData("merge")]
-    [InlineData("insertion")]
+    [InlineData("heap")]
     public void EverySizeAroundTheInsertionThreshold_IsSortedCorrectly(string name)
     {
         ISortAlgorithm sorter = Create(name);
@@ -54,7 +54,7 @@ public class SortAlgorithmTests
         {
             int[] data = Enumerable.Range(0, size).Select(_ => random.Next(0, 50)).ToArray();
             int[] expected = (int[])data.Clone();
-            Array.Sort(expected);   // oracle used only inside the tests
+            Array.Sort(expected);
 
             sorter.Sort(data, Comparer<int>.Default);
 
@@ -65,7 +65,7 @@ public class SortAlgorithmTests
     [Theory]
     [InlineData("quick")]
     [InlineData("merge")]
-    [InlineData("insertion")]
+    [InlineData("heap")]
     public void SortedReversedAndConstantInputs_AreHandled(string name)
     {
         ISortAlgorithm sorter = Create(name);
@@ -89,6 +89,7 @@ public class SortAlgorithmTests
     [Theory]
     [InlineData("quick")]
     [InlineData("merge")]
+    [InlineData("heap")]
     public void LargeRandomArray_MatchesTheOracle(string name)
     {
         ISortAlgorithm sorter = Create(name);
@@ -120,7 +121,7 @@ public class SortAlgorithmTests
     {
         int[] data = { 3, 9, 1, 7, 5 };
 
-        new QuickSorter().Sort(data, Comparer<int>.Create((a, b) => b.CompareTo(a)));
+        new HeapSorter().Sort(data, Comparer<int>.Create((a, b) => b.CompareTo(a)));
 
         Assert.Equal(new[] { 9, 7, 5, 3, 1 }, data);
     }
@@ -146,7 +147,7 @@ public class SortAlgorithmTests
         sorter.Sort(data, Comparer<int>.Default);
 
         Assert.True(SortSupport.IsSorted(data, Comparer<int>.Default));
-        Assert.InRange(sorter.MaxDepth, 1, 25);   // the stack never grows near n
+        Assert.InRange(sorter.MaxDepth, 1, 25);
     }
 
     [Fact]
@@ -164,15 +165,17 @@ public class SortAlgorithmTests
     }
 
     [Fact]
-    public void InsertionSort_IsQuadraticOnReversedInput()
+    public void HeapSort_StaysNLogN_EvenOnReversedInput()
     {
-        const int n = 1000;
+        const int n = 10_000;
         int[] data = Enumerable.Range(0, n).Reverse().ToArray();
         CountingComparer<int> counter = new(Comparer<int>.Default);
 
-        new InsertionSorter().Sort(data, counter);
+        new HeapSorter().Sort(data, counter);
 
-        Assert.True(counter.Count >= (long)n * (n - 1) / 2);
+        double nLogN = n * Math.Log2(n);
+        Assert.True(SortSupport.IsSorted(data, Comparer<int>.Default));
+        Assert.InRange((double)counter.Count, nLogN * 0.5, nLogN * 2.5);
     }
 
     [Fact]
@@ -180,7 +183,8 @@ public class SortAlgorithmTests
     {
         Assert.Equal("QuickSort", new QuickSorter().Name);
         Assert.Contains("O(n log n)", new MergeSorter().Complexity);
-        Assert.Contains("O(n²)", new InsertionSorter().Complexity);
+        Assert.Equal("HeapSort", new HeapSorter().Name);
+        Assert.Contains("O(n log n)", new HeapSorter().Complexity);
     }
 
     [Fact]
@@ -201,7 +205,7 @@ public class SortAlgorithmTests
         int[] data = { 5, 4, 3, 2, 1 };
 
         Assert.False(SortSupport.IsSorted(data, Comparer<int>.Default));
-        SortSupport.InsertionSortRange(data, 1, 3, Comparer<int>.Default);   // only the middle part
+        SortSupport.InsertionSortRange(data, 1, 3, Comparer<int>.Default);
         Assert.Equal(new[] { 5, 2, 3, 4, 1 }, data);
         SortSupport.Swap(data, 0, 4);
         Assert.Equal(new[] { 1, 2, 3, 4, 5 }, data);
@@ -262,24 +266,23 @@ public class PackageSortingTests
     [InlineData(SortCriterion.Weight)]
     [InlineData(SortCriterion.ZipCode)]
     [InlineData(SortCriterion.Urgency)]
-    public void CPO08_QuickSortAndMergeSort_ProduceTheSameArray(SortCriterion criterion)
+    public void CPO08_QuickSortMergeSortAndHeapSort_ProduceTheSameArray(SortCriterion criterion)
     {
         Package[] source = Batch(4000);
         Package[] viaQuick = (Package[])source.Clone();
         Package[] viaMerge = (Package[])source.Clone();
-        Package[] viaInsertion = source.Take(800).ToArray();
+        Package[] viaHeap = (Package[])source.Clone();
         IComparer<Package> comparer = PackageComparers.For(criterion);
 
         new QuickSorter().Sort(viaQuick, comparer);
         new MergeSorter().Sort(viaMerge, comparer);
-        new InsertionSorter().Sort(viaInsertion, comparer);
+        new HeapSorter().Sort(viaHeap, comparer);
 
         for (int i = 0; i < source.Length; i++)
         {
-            Assert.Same(viaMerge[i], viaQuick[i]);   // the order is total, so both must agree element by element
+            Assert.Same(viaMerge[i], viaQuick[i]);
+            Assert.Same(viaHeap[i], viaQuick[i]);
         }
-
-        Assert.True(SortSupport.IsSorted(viaInsertion, comparer));
     }
 
     [Fact]
@@ -325,24 +328,24 @@ public class BenchmarkTests
     [Fact]
     public void SortBenchmark_Run_MeasuresEveryAlgorithm()
     {
-        SortBenchmarkResult result = SortBenchmark.Run(400, 2, includeQuadratic: true, SortCriterion.Weight);
+        SortBenchmarkResult result = SortBenchmark.Run(400, 2, includeHeapSort: true, SortCriterion.Weight);
 
         Assert.Equal(400, result.Size);
         Assert.Equal(2, result.Repetitions);
-        Assert.NotNull(result.Insertion);
+        Assert.NotNull(result.Heap);
         Assert.True(result.Quick.Comparisons > 0);
         Assert.True(result.Merge.Comparisons > 0);
-        Assert.True(result.Insertion!.Comparisons > result.Quick.Comparisons);
+        Assert.True(result.Heap!.Comparisons > 0);
         Assert.True(result.QuickMaxDepth >= 1);
         Assert.True(result.Quick.Milliseconds >= 0);
     }
 
     [Fact]
-    public void SortBenchmark_WithoutQuadratic_LeavesInsertionEmpty()
+    public void SortBenchmark_WithoutHeap_LeavesHeapEmpty()
     {
-        SortBenchmarkResult result = SortBenchmark.Run(300, 1, includeQuadratic: false, SortCriterion.ZipCode);
+        SortBenchmarkResult result = SortBenchmark.Run(300, 1, includeHeapSort: false, SortCriterion.ZipCode);
 
-        Assert.Null(result.Insertion);
+        Assert.Null(result.Heap);
     }
 
     [Theory]
@@ -359,17 +362,18 @@ public class BenchmarkTests
     {
         SortBenchmarkResult[] results =
         {
-            SortBenchmark.Run(300, 1, includeQuadratic: true, SortCriterion.Weight),
-            SortBenchmark.Run(600, 1, includeQuadratic: false, SortCriterion.Weight)
+            SortBenchmark.Run(300, 1, includeHeapSort: true, SortCriterion.Weight),
+            SortBenchmark.Run(600, 1, includeHeapSort: false, SortCriterion.Weight)
         };
 
         string[] lines = SortBenchmark.ToCsv(results)
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Select(l => l.TrimEnd('\r'))
+            .Select(l => l.TrimEnd('\n'))
             .ToArray();
 
+
         Assert.Equal("Algoritmo,N,Criterio,Repeticiones,TiempoMs,Comparaciones", lines[0]);
-        Assert.Equal(1 + 3 + 2, lines.Length);   // header + 3 algorithms + 2 algorithms
+        Assert.Equal(1 + 3 + 2, lines.Length);
         Assert.All(lines, l => Assert.Equal(6, l.Split(',').Length));
     }
 
@@ -382,7 +386,7 @@ public class BenchmarkTests
         Assert.True(result.SequentialComparisons > 10 * result.BstComparisons);
         Assert.True(result.SequentialComparisons > 10 * result.HashComparisons);
         Assert.True(result.HashComparisons < 5);
-        Assert.True(result.BstHeight >= 11);   // at least log2(2000)
+        Assert.True(result.BstHeight >= 11);
         Assert.True(result.HashLoadFactor > 0 && result.HashLoadFactor <= 0.75);
     }
 }

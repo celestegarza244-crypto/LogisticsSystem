@@ -9,7 +9,6 @@ namespace LogisticsSystem.Forms;
 public partial class MainForm
 {
     private const int SortedDisplayLimit = 300;
-    private const int InsertionSortCatalogLimit = 30_000;
 
     private SortBenchmarkResult[] _sortResults = Array.Empty<SortBenchmarkResult>();
 
@@ -23,7 +22,7 @@ public partial class MainForm
     private ISortAlgorithm CreateSelectedSorter() => _cmbSortAlgorithm.SelectedIndex switch
     {
         1 => new MergeSorter(),
-        2 => new InsertionSorter(),
+        2 => new HeapSorter(),
         _ => new QuickSorter()
     };
 
@@ -37,12 +36,6 @@ public partial class MainForm
         }
 
         ISortAlgorithm sorter = CreateSelectedSorter();
-        if (sorter is InsertionSorter && packages.Length > InsertionSortCatalogLimit)
-        {
-            throw new InvalidOperationException(
-                $"InsertionSort es O(n²): con más de {InsertionSortCatalogLimit:N0} paquetes la ventana se congelaría. Usa QuickSort o MergeSort.");
-        }
-
         SortCriterion criterion = SelectedSortCriterion;
         IComparer<Package> comparer = PackageComparers.For(criterion);
 
@@ -75,7 +68,7 @@ public partial class MainForm
         SetStatus($"Catálogo ordenado con {sorter.Name}.");
     }
 
-    /// <summary>Mide QuickSort, MergeSort e InsertionSort con 10,000, 50,000 y 100,000 paquetes.</summary>
+    /// <summary>Mide QuickSort, MergeSort y HeapSort con 10,000, 50,000 y 100,000 paquetes.</summary>
     private async Task RunSortBenchmarkAsync()
     {
         if (!int.TryParse(_txtSortReps.Text, out int repetitions) || repetitions < 1 || repetitions > 20)
@@ -85,7 +78,7 @@ public partial class MainForm
             return;
         }
 
-        bool includeQuadratic = _chkSortQuadratic.Checked;
+        bool includeHeapSort = _chkSortQuadratic.Checked;
         SortCriterion criterion = SelectedSortCriterion;
         int[] sizes = SortBenchmark.OfficialSizes;
         SortBenchmarkResult[] results = new SortBenchmarkResult[sizes.Length];
@@ -104,18 +97,18 @@ public partial class MainForm
                 int size = sizes[i];
                 _lblSortBenchmark.Text = $"Ejecutando n = {size:N0} ...";
                 SetStatus($"Prueba de ordenamiento en ejecución para n = {size:N0}.");
-                results[i] = await Task.Run(() => SortBenchmark.Run(size, repetitions, includeQuadratic, criterion));
+                results[i] = await Task.Run(() => SortBenchmark.Run(size, repetitions, includeHeapSort, criterion));
                 if (IsDisposed)
                 {
-                    return;   // the window was closed while the benchmark was running
+                    return;
                 }
 
                 SortBenchmarkResult r = results[i];
-                string insertionMs = r.Insertion is null ? "-" : r.Insertion.Milliseconds.ToString("N1");
-                string insertionCmp = r.Insertion is null ? "-" : r.Insertion.Comparisons.ToString("N0");
+                string heapMs = r.Heap is null ? "-" : r.Heap.Milliseconds.ToString("N2");
+                string heapCmp = r.Heap is null ? "-" : r.Heap.Comparisons.ToString("N0");
                 _lvSortBench.Items.Add(Ui.Row(r, r.Size.ToString("N0"), r.Quick.Milliseconds.ToString("N2"),
-                    r.Merge.Milliseconds.ToString("N2"), insertionMs, r.Quick.Comparisons.ToString("N0"),
-                    r.Merge.Comparisons.ToString("N0"), insertionCmp, r.QuickMaxDepth.ToString()));
+                    r.Merge.Milliseconds.ToString("N2"), heapMs, r.Quick.Comparisons.ToString("N0"),
+                    r.Merge.Comparisons.ToString("N0"), heapCmp, r.QuickMaxDepth.ToString()));
                 _sortChart.SetResults(results[..(i + 1)]);
             }
 

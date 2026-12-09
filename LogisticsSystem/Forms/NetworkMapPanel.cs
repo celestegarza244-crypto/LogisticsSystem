@@ -159,9 +159,9 @@ public class NetworkMapPanel : Panel
         }
 
         DistributionNode node = _nodes[hit];
-        string zone = node.ZipCode.Length == 0 ? string.Empty : $"\nC.P. {node.ZipCode}";
+        string zone = node.ZipCode.Length == 0 ? string.Empty : $"C.P. {node.ZipCode}";
         string stopInfo = GetStopOrderText(hit);
-        _tip.Show($"{node.Code} - {node.Name}\n{TypeText(node.Type)}{zone}{stopInfo}", this, e.X + 14, e.Y + 14);
+        _tip.Show($"{node.Code} - {node.Name}{TypeText(node.Type)}{zone}{stopInfo}", this, e.X + 14, e.Y + 14);
     }
 
     protected override void OnMouseLeave(EventArgs e)
@@ -308,7 +308,6 @@ public class NetworkMapPanel : Panel
                 : -Math.PI / 2 + 2.0 * Math.PI * k / count;
         }
 
-        // Ordenar por ángulo deseado y separar los domicilios que comparten el mismo centro de acopio
         int[] order = new int[count];
         for (int i = 0; i < count; i++)
         {
@@ -748,7 +747,7 @@ public class NetworkMapPanel : Panel
     private string GetStopOrderText(int nodeIndex)
     {
         string badge = GetStopBadgeText(nodeIndex);
-        return badge.Length == 0 ? string.Empty : $"\nParada de entrega #{badge}";
+        return badge.Length == 0 ? string.Empty : $"Parada de entrega #{badge}";
     }
 
     private static string ShortName(string name)

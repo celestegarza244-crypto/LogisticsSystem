@@ -156,6 +156,7 @@ public sealed class DispatchService
         Audit.Record(OperationType.StatusChange, order, ShipmentStatus.Dispatched, null,
             $"Pedido {order.Id} entregado.");
     }
+
     /// <summary>
     /// Marks the dispatched orders of a vehicle as delivered and unloads them from the vehicle so the unit becomes
     /// empty and ready for a new route. Returns how many orders were delivered.
@@ -223,7 +224,6 @@ public sealed class DispatchService
 
         return delivered.Length;
     }
-
 
     /// <summary>Reverts the last recorded operation (pop of the audit stack) and returns it.</summary>
     public AuditEntry Undo()

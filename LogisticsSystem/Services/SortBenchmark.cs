@@ -16,27 +16,20 @@ public sealed record SortBenchmarkResult(
     SortCriterion Criterion,
     SortMeasure Quick,
     SortMeasure Merge,
-    SortMeasure? Insertion,
+    SortMeasure? Heap,
     int QuickMaxDepth);
 
 /// <summary>
 /// Automated benchmark of the sorting algorithms over batches of real <see cref="Package"/> objects.
-/// Times are wall-clock milliseconds measured with <see cref="Stopwatch"/> on a single thread
-/// (so they equal CPU time); the median of several repetitions is reported. Comparisons are counted in a
-/// separate run and do not depend on the machine.
+/// Compares QuickSort, MergeSort and HeapSort (all O(n log n)).
 /// </summary>
 public static class SortBenchmark
 {
     /// <summary>Sizes required by the project guide.</summary>
     public static readonly int[] OfficialSizes = { 10_000, 50_000, 100_000 };
 
-    /// <summary>Runs QuickSort, MergeSort and (optionally) InsertionSort for one size.</summary>
-    /// <param name="size">Number of packages in the batch.</param>
-    /// <param name="repetitions">Timed repetitions for the O(n log n) algorithms (InsertionSort uses one).</param>
-    /// <param name="includeQuadratic">Whether to measure the O(n²) baseline (takes seconds with 100,000).</param>
-    /// <param name="criterion">Ordering criterion.</param>
-    /// <param name="seed">Random seed: the same seed produces the same batch.</param>
-    public static SortBenchmarkResult Run(int size, int repetitions, bool includeQuadratic,
+    /// <summary>Runs QuickSort, MergeSort and (optionally) HeapSort for one size.</summary>
+    public static SortBenchmarkResult Run(int size, int repetitions, bool includeHeapSort,
         SortCriterion criterion, int seed = 2026)
     {
         if (size < 1)
@@ -56,9 +49,9 @@ public static class SortBenchmark
         SortMeasure quickMeasure = Measure(quick, source, comparer, repetitions);
         int quickDepth = quick.MaxDepth;
         SortMeasure mergeMeasure = Measure(new MergeSorter(), source, comparer, repetitions);
-        SortMeasure? insertionMeasure = includeQuadratic ? Measure(new InsertionSorter(), source, comparer, 1) : null;
+        SortMeasure? heapMeasure = includeHeapSort ? Measure(new HeapSorter(), source, comparer, repetitions) : null;
 
-        return new SortBenchmarkResult(size, repetitions, criterion, quickMeasure, mergeMeasure, insertionMeasure, quickDepth);
+        return new SortBenchmarkResult(size, repetitions, criterion, quickMeasure, mergeMeasure, heapMeasure, quickDepth);
     }
 
     /// <summary>Generates a reproducible batch: weight 0.5-30 kg, random 5-digit ZIP, 25 % Express.</summary>
@@ -86,9 +79,9 @@ public static class SortBenchmark
         {
             AppendRow(csv, r, r.Quick);
             AppendRow(csv, r, r.Merge);
-            if (r.Insertion is not null)
+            if (r.Heap is not null)
             {
-                AppendRow(csv, r, r.Insertion);
+                AppendRow(csv, r, r.Heap);
             }
         }
 
@@ -107,7 +100,6 @@ public static class SortBenchmark
 
     private static SortMeasure Measure(ISortAlgorithm algorithm, Package[] source, IComparer<Package> comparer, int repetitions)
     {
-        // Warm-up on a small copy so that the JIT compilation does not distort the first measurement.
         Package[] warmUp = new Package[Math.Min(source.Length, 2000)];
         Array.Copy(source, warmUp, warmUp.Length);
         algorithm.Sort(warmUp, comparer);
@@ -120,7 +112,7 @@ public static class SortBenchmark
             algorithm.Sort(copy, comparer);
             times[r] = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
 
-            if (!SortSupport.IsSorted(copy, comparer))   // outside the timed section
+            if (!SortSupport.IsSorted(copy, comparer))
             {
                 throw new InvalidOperationException($"Sort integrity check failed: {algorithm.Name} left the batch unsorted.");
             }
@@ -134,7 +126,7 @@ public static class SortBenchmark
     private static double Median(double[] values)
     {
         double[] sorted = (double[])values.Clone();
-        for (int i = 1; i < sorted.Length; i++)   // insertion sort: only a few repetitions
+        for (int i = 1; i < sorted.Length; i++)
         {
             double current = sorted[i];
             int j = i - 1;

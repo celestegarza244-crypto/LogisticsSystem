@@ -2283,7 +2283,7 @@ namespace LogisticsSystem.Forms
             // 
             _cmbSortAlgorithm.DropDownStyle = ComboBoxStyle.DropDownList;
             _cmbSortAlgorithm.Font = new Font("Segoe UI", 9F);
-            _cmbSortAlgorithm.Items.AddRange(new object[] { "QuickSort", "MergeSort", "InsertionSort" });
+            _cmbSortAlgorithm.Items.AddRange(new object[] { "QuickSort", "MergeSort", "HeapSort" });
             _cmbSortAlgorithm.Location = new Point(92, 61);
             _cmbSortAlgorithm.Name = "_cmbSortAlgorithm";
             _cmbSortAlgorithm.Size = new Size(165, 23);
@@ -3160,7 +3160,7 @@ namespace LogisticsSystem.Forms
             _lvBenchmark.Location = new Point(14, 90);
             _lvBenchmark.MultiSelect = false;
             _lvBenchmark.Name = "_lvBenchmark";
-            _lvBenchmark.Size = new Size(610, 577);
+            _lvBenchmark.Size = new Size(476, 534);
             _lvBenchmark.TabIndex = 4;
             _lvBenchmark.UseCompatibleStateImageBehavior = false;
             _lvBenchmark.View = View.Details;
@@ -3168,66 +3168,66 @@ namespace LogisticsSystem.Forms
             // colBenchmark1
             // 
             colBenchmark1.Text = "n";
-            colBenchmark1.Width = 65;
+            colBenchmark1.Width = 58;
             // 
             // colBenchmark2
             // 
             colBenchmark2.Text = "Sec (µs)";
-            colBenchmark2.Width = 62;
+            colBenchmark2.Width = 56;
             // 
             // colBenchmark3
             // 
             colBenchmark3.Text = "ABB (µs)";
-            colBenchmark3.Width = 62;
+            colBenchmark3.Width = 56;
             // 
             // colBenchmark4
             // 
             colBenchmark4.Text = "Hash (µs)";
-            colBenchmark4.Width = 62;
+            colBenchmark4.Width = 58;
             // 
             // colBenchmark5
             // 
             colBenchmark5.Text = "Sec comp";
-            colBenchmark5.Width = 65;
+            colBenchmark5.Width = 58;
             // 
             // colBenchmark6
             // 
             colBenchmark6.Text = "ABB comp";
-            colBenchmark6.Width = 62;
+            colBenchmark6.Width = 56;
             // 
             // colBenchmark7
             // 
             colBenchmark7.Text = "Hash comp";
-            colBenchmark7.Width = 62;
+            colBenchmark7.Width = 58;
             // 
             // colBenchmark8
             // 
             colBenchmark8.Text = "Ins ABB";
-            colBenchmark8.Width = 55;
+            colBenchmark8.Width = 50;
             // 
             // colBenchmark9
             // 
             colBenchmark9.Text = "Ins Hash";
-            colBenchmark9.Width = 55;
+            colBenchmark9.Width = 52;
             // 
             // colBenchmark10
             // 
             colBenchmark10.Text = "Alt ABB";
-            colBenchmark10.Width = 50;
+            colBenchmark10.Width = 48;
             // 
             // colBenchmark11
             // 
             colBenchmark11.Text = "Carga";
-            colBenchmark11.Width = 48;
+            colBenchmark11.Width = 46;
             // 
             // _chart
             // 
             _chart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             _chart.BackColor = Color.White;
             _chart.BorderStyle = BorderStyle.FixedSingle;
-            _chart.Location = new Point(634, 90);
+            _chart.Location = new Point(498, 90);
             _chart.Name = "_chart";
-            _chart.Size = new Size(924, 577);
+            _chart.Size = new Size(592, 534);
             _chart.TabIndex = 5;
             // 
             // subTabSortBench
@@ -3239,7 +3239,7 @@ namespace LogisticsSystem.Forms
             subTabSortBench.Padding = new Padding(6);
             subTabSortBench.Size = new Size(1124, 656);
             subTabSortBench.TabIndex = 1;
-            subTabSortBench.Text = "Rendimiento de Ordenamiento (QuickSort vs MergeSort vs InsertionSort)";
+            subTabSortBench.Text = "Rendimiento de Ordenamiento (QuickSort vs MergeSort vs HeapSort)";
             // 
             // gbSortBench
             // 
@@ -3288,7 +3288,9 @@ namespace LogisticsSystem.Forms
             _chkSortQuadratic.Name = "_chkSortQuadratic";
             _chkSortQuadratic.Size = new Size(198, 19);
             _chkSortQuadratic.TabIndex = 2;
-            _chkSortQuadratic.Text = "Incluir InsertionSort O(n²) (lento)";
+            _chkSortQuadratic.Checked = true;
+            _chkSortQuadratic.CheckState = CheckState.Checked;
+            _chkSortQuadratic.Text = "Incluir HeapSort O(n log n)";
             // 
             // btnSortBenchmark
             // 
@@ -3343,7 +3345,7 @@ namespace LogisticsSystem.Forms
             _lvSortBench.Location = new Point(14, 90);
             _lvSortBench.MultiSelect = false;
             _lvSortBench.Name = "_lvSortBench";
-            _lvSortBench.Size = new Size(610, 538);
+            _lvSortBench.Size = new Size(476, 534);
             _lvSortBench.TabIndex = 6;
             _lvSortBench.UseCompatibleStateImageBehavior = false;
             _lvSortBench.View = View.Details;
@@ -3351,51 +3353,51 @@ namespace LogisticsSystem.Forms
             // colSortBench1
             // 
             colSortBench1.Text = "n";
-            colSortBench1.Width = 72;
+            colSortBench1.Width = 62;
             // 
             // colSortBench2
             // 
             colSortBench2.Text = "Quick (ms)";
-            colSortBench2.Width = 75;
+            colSortBench2.Width = 62;
             // 
             // colSortBench3
             // 
             colSortBench3.Text = "Merge (ms)";
-            colSortBench3.Width = 75;
+            colSortBench3.Width = 64;
             // 
             // colSortBench4
             // 
-            colSortBench4.Text = "Insert. (ms)";
-            colSortBench4.Width = 75;
+            colSortBench4.Text = "Heap (ms)";
+            colSortBench4.Width = 62;
             // 
             // colSortBench5
             // 
             colSortBench5.Text = "Quick comp";
-            colSortBench5.Width = 82;
+            colSortBench5.Width = 68;
             // 
             // colSortBench6
             // 
             colSortBench6.Text = "Merge comp";
-            colSortBench6.Width = 82;
+            colSortBench6.Width = 68;
             // 
             // colSortBench7
             // 
-            colSortBench7.Text = "Insert. comp";
-            colSortBench7.Width = 82;
+            colSortBench7.Text = "Heap comp";
+            colSortBench7.Width = 66;
             // 
             // colSortBench8
             // 
             colSortBench8.Text = "Prof. pila";
-            colSortBench8.Width = 65;
+            colSortBench8.Width = 54;
             // 
             // _sortChart
             // 
             _sortChart.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             _sortChart.BackColor = Color.White;
             _sortChart.BorderStyle = BorderStyle.FixedSingle;
-            _sortChart.Location = new Point(634, 90);
+            _sortChart.Location = new Point(498, 90);
             _sortChart.Name = "_sortChart";
-            _sortChart.Size = new Size(464, 538);
+            _sortChart.Size = new Size(592, 534);
             _sortChart.TabIndex = 7;
             // 
             // statusStrip
