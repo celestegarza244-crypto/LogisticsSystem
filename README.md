@@ -22,9 +22,17 @@ Aplicación de escritorio (Windows Forms, C# sobre .NET 10) para administrar env
 
 Las estructuras de datos y los algoritmos de la lógica del sistema están implementados desde cero, sin `List`, `Stack`, `Queue`, `Dictionary` ni `PriorityQueue`.
 
-```
-
 La aplicación no usa paquetes de terceros. El proyecto de pruebas usa xUnit y coverlet.
+
+### Requisitos y ejecución
+
+Windows y SDK de .NET 10.
+
+```bash
+dotnet build LogisticsSystem.sln
+dotnet run --project LogisticsSystem
+dotnet test LogisticsSystem.sln
+```
 
 ## 2. Uso de la aplicación
 
@@ -170,9 +178,7 @@ Estructura basada en IEEE 830.
 
 ```mermaid
 flowchart LR
-    R([Recepcionista])
-    D([Despachador])
-    T([Transportista])
+    O([Operador])
     subgraph Sistema
       U1((Registrar cliente))
       U2((Crear pedido))
@@ -182,14 +188,13 @@ flowchart LR
       U6((Calcular ruta))
       U7((Confirmar entrega))
     end
-    R --- U1
-    R --- U2
-    R --- U5
-    D --- U3
-    D --- U4
-    D --- U6
-    T --- U6
-    T --- U7
+    O --- U1
+    O --- U2
+    O --- U3
+    O --- U4
+    O --- U5
+    O --- U6
+    O --- U7
 ```
 
 ### Especificación de escenarios principales
@@ -243,21 +248,21 @@ classDiagram
 
 ## 9. Plan de pruebas
 
-La suite en `LogisticsSystem.Tests/` contiene 226 métodos de prueba (`Fact`/`Theory`), unitarios y de integración.
+La suite en `LogisticsSystem.Tests/` contiene 226 métodos de prueba (`Fact`/`Theory`), unitarios y de integración, que generan 311 casos. Resultado reportado en configuración Release (.NET SDK 10.0.402, Windows x64): **311 aprobadas, 0 fallidas**.
 
 | ID | Tipo | Caso | Resultado esperado | Resultado obtenido |
 |---|---|---|---|---|
-| CP-01 | Unitaria | `Pop` en pila vacía | `EmptyStructureException` | Pendiente |
-| CP-02 | Unitaria | `Dequeue` en cola vacía | `EmptyStructureException` | Pendiente |
-| CP-03 | Unitaria | Buffer estático lleno | Rechaza el elemento sin fallar | Pendiente |
-| CP-04 | Unitaria | Colisiones en tabla hash | Se encadenan y se pueden eliminar | Pendiente |
-| CP-05 | Unitaria | Claves ordenadas en ABB | Degenera sin desbordamiento | Pendiente |
-| CP-06 | Unitaria | Ruta N01 → N05 | N01 → N02 → N05, 15.3 km | 15.3 km (traza ejecutada) |
-| CP-07 | Unitaria | Nodo aislado (grafo no conexo) | Informa que no hay ruta | Pendiente |
-| CP-08 | Unitaria | Ciclo en predecesores | Excepción controlada | Pendiente |
-| CP-09 | Integración | Pedido, despacho, ruta, entrega y deshacer | Estados consistentes | Pendiente |
-| CP-10 | Integración | Zona sin cobertura | Pedido rechazado y nada registrado | Pendiente |
-| CP-11 | Estrés | Muchos pedidos por todo el flujo | Sin errores | Pendiente |
+| CP-01 | Unitaria | `Pop` en pila vacía | `EmptyStructureException` | Aprobada |
+| CP-02 | Unitaria | `Dequeue` en cola vacía | `EmptyStructureException` | Aprobada |
+| CP-03 | Unitaria | Buffer estático lleno | Rechaza el elemento sin fallar | Aprobada |
+| CP-04 | Unitaria | Colisiones en tabla hash | Se encadenan y se pueden eliminar | Aprobada |
+| CP-05 | Unitaria | Claves ordenadas en ABB | Degenera sin desbordamiento | Aprobada |
+| CP-06 | Unitaria | Ruta N01 → N05 | N01 → N02 → N05, 15.3 km | Aprobada (15.3 km) |
+| CP-07 | Unitaria | Nodo aislado (grafo no conexo) | Informa que no hay ruta | Aprobada |
+| CP-08 | Unitaria | Ciclo en predecesores | Excepción controlada | Aprobada |
+| CP-09 | Integración | Pedido, despacho, ruta, entrega y deshacer | Estados consistentes | Aprobada |
+| CP-10 | Integración | Zona sin cobertura | Pedido rechazado y nada registrado | Aprobada |
+| CP-11 | Estrés | Muchos pedidos por todo el flujo | Sin errores | Aprobada |
 
 ---
 
@@ -272,7 +277,7 @@ La suite en `LogisticsSystem.Tests/` contiene 226 métodos de prueba (`Fact`/`Th
 | Tabla hash (encadenamiento) | Acceso directo por guía; rehash con factor > 0.75 | Promedio O(1); peor O(n) | O(n + m) |
 | Grafo con listas de adyacencia | La red de calles tiene pocas aristas | Recorrer vecinos O(grado) | O(V + E) |
 | Dijkstra con heap propio | Distancias positivas | O((V + E) log V) | O(V + E) |
-| QuickSort | Rápido en memoria | Promedio O(n log n); peor O(n²) | Pila O(log n) |
+| QuickSort | Rápido en memoria; usa inserción en particiones de 16 elementos o menos | Promedio O(n log n); peor O(n²) | Pila O(log n) |
 | MergeSort | Referencia estable | O(n log n) | O(n) |
 | HeapSort | Garantía en el peor caso | O(n log n) | O(1) |
 
@@ -313,15 +318,15 @@ Función tipo djb2: `h = 5381`; por cada carácter, `h = (h × 33) XOR c`; cubet
 
 ## 12. Benchmarks
 
-> Medidos en Linux, 1 vCPU Intel Xeon 2.30 GHz, .NET 10, modo Release, compilando solo la lógica (sin la interfaz). Los tiempos cambian según el equipo, así que conviene repetirlos en el suyo.
+> Tiempos medidos en Windows x64 (NT 10.0.26300.0), runtime .NET 10.0.13, 16 procesadores lógicos y 15.2 GB de memoria disponible para el runtime. Cambian según el equipo.
 
-### Ordenamiento por peso (mediana de 5 repeticiones)
+### Ordenamiento por peso (semilla 2026, mediana de 5 repeticiones)
 
 | N | QuickSort ms | MergeSort ms | HeapSort ms | Comparaciones Quick / Merge / Heap |
 |---|---|---|---|---|
-| 10,000 | 3.9 | 4.3 | 2.7 | 147,308 / 126,588 / 235,191 |
-| 50,000 | 22.7 | 24.3 | 20.1 | 872,211 / 747,387 / 1,409,797 |
-| 100,000 | 47.5 | 52.3 | 48.6 | 1,846,155 / 1,594,582 / 3,019,968 |
+| 10,000 | 4.113 | 4.400 | 2.536 | 147,308 / 126,588 / 235,191 |
+| 50,000 | 30.471 | 10.646 | 17.310 | 872,211 / 747,387 / 1,409,797 |
+| 100,000 | 24.241 | 31.619 | 52.669 | 1,846,155 / 1,594,582 / 3,019,968 |
 
 ```mermaid
 xychart-beta
@@ -334,13 +339,13 @@ xychart-beta
 
 Al multiplicar N por 10, las comparaciones de QuickSort crecen unas 12.5 veces, cerca de las 12.5 que predice n log n. Un algoritmo O(n²) crecería unas 100 veces.
 
-### Búsqueda (1,000 consultas)
+### Búsqueda (5,000 consultas)
 
 | N | Secuencial µs | ABB µs | Hash µs | Comparaciones Sec. / ABB / Hash |
 |---|---|---|---|---|
-| 10,000 | 24.77 | 0.134 | 0.017 | 4,896 / 15.9 / 1.39 |
-| 50,000 | 119.19 | 0.440 | 0.065 | 24,804 / 19.4 / 1.22 |
-| 100,000 | 349.23 | 0.598 | 0.020 | 51,135 / 20.2 / 1.23 |
+| 10,000 | 26.922 | 0.144 | 0.024 | 4,924 / 15.8 / 1.37 |
+| 50,000 | 132.192 | 0.231 | 0.026 | 25,243 / 19.5 / 1.23 |
+| 100,000 | 282.241 | 0.365 | 0.036 | 50,558 / 20.3 / 1.22 |
 
 La búsqueda secuencial crece de forma lineal, el ABB de forma logarítmica y la tabla hash se mantiene en poco más de una comparación.
 
@@ -348,7 +353,5 @@ La búsqueda secuencial crece de forma lineal, el ABB de forma logarítmica y la
 
 ## 13. Conclusiones
 
-### Institucional
-
-El proyecto integra Estructura de Datos e Ingeniería de Software en un problema de logística. Las mediciones muestran que elegir bien la estructura reduce de forma importante el costo de búsqueda, y la separación por capas facilita probar y cambiar implementaciones.
+El proyecto integra Estructura de Datos e Ingeniería de Software en un problema de logística. Las mediciones muestran que elegir bien la estructura reduce de forma importante el costo de búsqueda, y la separación por capas
 
