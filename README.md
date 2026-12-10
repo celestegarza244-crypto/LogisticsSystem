@@ -9,45 +9,72 @@
 
 ## Autores
 
-| Integrante | Rol | Responsabilidades |
+| Integrante | Enfoque | Responsabilidades |
 |---|---|---|
-| **ROSSEMBERT JARED ORTIZ REYES** | A: Arquitectura, ruteo y gestión | Viabilidad, riesgos, Gantt, UML de clases, grafo y Dijkstra, benchmark, refactorización |
-| **CELESTE ANYELIQUE GARZA MAURICIO** | B: Datos, despacho y calidad | Requerimientos, casos de uso, cola de prioridad, pila de auditoría, índices, pruebas |
+| **CELESTE ANYELIQUE GARZA MAURICIO** | Gestión de datos, despacho y aseguramiento de calidad | Requerimientos, casos de uso, cola de prioridad, pila de auditoría, índices y pruebas |
+| **ROSSEMBERT JARED ORTIZ REYES** | Arquitectura, algoritmos de ruteo y gestión | Viabilidad, riesgos, cronograma, UML de clases, grafo y Dijkstra, benchmark y refactorización |
+
+## Descripción
+
+Aplicación de escritorio para administrar envíos de paquetería: recepción de pedidos, despacho priorizado, inventario y catálogo por número de guía, auditoría con reversión de operaciones, cálculo de rutas óptimas y pruebas comparativas de rendimiento.
+
+Las estructuras de datos de la lógica del sistema (pila, montículo, árbol binario de búsqueda, tabla hash, buffers y grafo) están implementadas desde cero.
 
 ---
 
-## 1. Resumen ejecutivo
+## 1. Requerimientos
 
-Aplicación de escritorio (Windows Forms, C# sobre .NET 10) para administrar envíos de paquetería. Cubre la recepción de pedidos, el despacho priorizado (express antes que estándar), la auditoría con reversión de operaciones, un catálogo indexado por número de guía, el cálculo de rutas óptimas sobre un grafo ponderado y el ordenamiento masivo con pruebas de rendimiento.
+### Requerimientos del sistema
 
-Las estructuras de datos y los algoritmos de la lógica del sistema están implementados desde cero, sin `List`, `Stack`, `Queue`, `Dictionary` ni `PriorityQueue`.
+| Elemento | Requisito |
+|---|---|
+| Sistema operativo | Windows (la interfaz usa Windows Forms) |
+| SDK | .NET 10 |
+| IDE (opcional) | Visual Studio 2026 con la carga de trabajo «Desarrollo de escritorio de .NET», o cualquier editor con la CLI de .NET |
+| Control de versiones | Git (para clonar el repositorio) |
 
-La aplicación no usa paquetes de terceros. El proyecto de pruebas usa xUnit y coverlet.
+La aplicación no usa paquetes de terceros. Las pruebas usan xUnit y coverlet, que se descargan de NuGet al restaurar (requiere internet la primera vez).
 
-### Requisitos y ejecución
+### Requerimientos funcionales
 
-Windows y SDK de .NET 10.
+| ID | Requerimiento |
+|---|---|
+| RF-01 | Registrar clientes con nombre, teléfono, dirección y zona (código postal) |
+| RF-02 | Crear pedidos con uno o más paquetes y generar guías únicas |
+| RF-03 | Recibir pedidos en un buffer estático o dinámico |
+| RF-04 | Despachar los pedidos express antes que los estándar |
+| RF-05 | Asignar la carga a vehículos según peso y volumen disponibles |
+| RF-06 | Cancelar pedidos y completar entregas |
+| RF-07 | Registrar operaciones y deshacer la última |
+| RF-08 | Buscar, mover de ubicación y eliminar paquetes por guía |
+| RF-09 | Administrar nodos, caminos y vehículos |
+| RF-10 | Calcular rutas punto a punto con Dijkstra y generar la hoja de ruta |
+| RF-11 | Calcular la ruta de reparto de un vehículo |
+| RF-12 | Bloquear y reabrir tramos de la red, y recalcular la ruta activa |
+| RF-13 | Ordenar paquetes por peso, código postal o urgencia |
+| RF-14 | Medir el rendimiento de búsqueda y ordenamiento y exportar resultados |
+| RF-15 | Cargar datos desde un archivo JSON |
+| RF-16 | Filtrar el inventario por estado, servicio y paquetes entregados |
 
-```bash
-dotnet build LogisticsSystem.sln
-dotnet run --project LogisticsSystem
-dotnet test LogisticsSystem.sln
-```
+### Requerimientos no funcionales
 
-## 2. Uso de la aplicación
+| ID | Requerimiento |
+|---|---|
+| RNF-01 | Estructuras de datos implementadas desde cero |
+| RNF-02 | Búsqueda indexada en O(1) u O(log n) en promedio |
+| RNF-03 | Ordenamiento en O(n log n) en promedio |
+| RNF-04 | Entradas inválidas informadas sin cerrar la aplicación |
+| RNF-05 | Código modular organizado por capas |
 
-1. **Recepción:** registre clientes, agregue paquetes y cree el pedido. El buffer (estático o dinámico) solo se puede cambiar cuando está vacío.
-2. **Despacho:** despache el siguiente pedido, cancele, marque como entregado o deshaga la última operación.
-3. **Catálogo:** busque, elimine o actualice paquetes por guía y alterne entre ABB y tabla hash.
-4. **Red y unidades:** agregue nodos, caminos y vehículos.
-5. **Rutas:** elija origen y destino para ver el mapa, la hoja de ruta (exportable a `.txt`) y la traza de Dijkstra.
-6. **Ordenamiento:** ordene por peso, código postal o urgencia, ejecute el banco de pruebas y exporte a CSV.
+---
 
-## 3. Arquitectura
+## 2. Arquitectura
+
+El proyecto está organizado por capas: la interfaz usa los servicios, y estos trabajan con el modelo de dominio y las estructuras propias.
 
 ```mermaid
 flowchart TD
-    F[Forms: interfaz Windows Forms] --> S[Services: casos de uso y algoritmos]
+    F[Forms: interfaz gráfica] --> S[Services: lógica y algoritmos]
     S --> M[Models: dominio logístico]
     S --> D[DataStructures: TDAs propios]
     S --> A[Abstractions: interfaces]
@@ -55,22 +82,127 @@ flowchart TD
     M --> D
 ```
 
-```
+```text
 LogisticsSystem.sln
-LogisticsSystem/
-  Abstractions/     Interfaces de los TDAs
-  DataStructures/   Pila, heap, ABB, hash, buffers, arreglo dinámico
-  Models/           Package, Order, Customer, Vehicle, nodos y aristas
-  Services/         Despacho, ruteo, ordenamiento, benchmarks
-  Forms/            Interfaz gráfica
-  Data/             demo_data.json
-LogisticsSystem.Tests/   Pruebas unitarias y de integración
-.github/workflows/ci.yml Compilación y pruebas automáticas
+├── LogisticsSystem/
+│   ├── Abstractions/      Interfaces (pila, cola de prioridad, índice, buffer, ruteo, ordenamiento)
+│   ├── DataStructures/    Implementaciones propias de los TDAs
+│   ├── Models/            Paquetes, pedidos, clientes, vehículos, nodos y aristas
+│   ├── Services/          Despacho, almacén, ruteo, ordenamiento y benchmarks
+│   ├── Forms/             Interfaz Windows Forms
+│   ├── Data/              demo_data.json
+│   └── Program.cs         Punto de entrada
+├── LogisticsSystem.Tests/ Pruebas unitarias y de integración
+└── .github/workflows/     Compilación y pruebas automáticas (CI)
+```
+
+### Estructuras y algoritmos principales
+
+| Componente | Uso en el sistema | Complejidad temporal |
+|---|---|---|
+| Montículo binario | Cola de prioridad de despacho | Insertar y extraer O(log n) |
+| Pila enlazada | Historial para deshacer | O(1) |
+| Tabla hash | Índice por número de guía | Promedio O(1), peor O(n) |
+| Árbol binario de búsqueda | Índice alternativo por guía | Promedio O(log n), peor O(n) |
+| Buffer circular | Recepción de pedidos | O(1) (amortizado si crece) |
+| Grafo con listas de adyacencia | Red de distribución | Espacio O(V + E) |
+| Dijkstra | Ruta más corta | O((V + E) log V) |
+| QuickSort | Ordenamiento de paquetes | Promedio O(n log n), peor O(n²) |
+| MergeSort y HeapSort | Comparación de rendimiento | O(n log n) |
+
+### Principios de diseño (POO)
+
+- **Abstracción:** los TDAs se definen mediante interfaces como `IStack<T>`, `IPriorityQueue<T>` e `IIndex<T>`.
+- **Encapsulamiento:** los nodos y arreglos internos de las estructuras son privados.
+- **Polimorfismo:** el catálogo puede usar un ABB o una tabla hash a través de la misma interfaz.
+- **Responsabilidad única:** la interfaz, la lógica, el dominio y las estructuras están en capas separadas.
+- **Excepciones:** las operaciones sobre estructuras vacías lanzan una excepción controlada.
+
+### Gestión de memoria
+
+C# administra la memoria con un recolector de basura, por lo que no se libera manualmente. Las estructuras propias ayudan soltando las referencias que ya no usan: `Pop` desvincula el nodo y su dato, y `Dequeue` limpia la casilla del montículo. Los arreglos crecen cuando se llenan (por ejemplo, el montículo duplica su capacidad).
+
+---
+
+## 3. Compilación y ejecución
+
+### Obtener el código
+
+Clone el repositorio con `git clone` o descargue el ZIP desde GitHub y descomprímalo. Después abra una terminal en la carpeta que contiene `LogisticsSystem.sln`.
+
+### Desde la terminal
+
+```bash
+dotnet --version                              # debe mostrar 10.x
+dotnet restore LogisticsSystem.sln
+dotnet build LogisticsSystem.sln
+dotnet run --project LogisticsSystem
+```
+
+### Desde Visual Studio
+
+1. Abra `LogisticsSystem.sln`.
+2. Establezca `LogisticsSystem` como proyecto de inicio.
+3. Presione **F5** para ejecutar.
+
+> Al compilar en Windows, el proyecto cierra automáticamente cualquier instancia abierta de `LogisticsSystem.exe`. Los datos que no se hayan exportado se pierden.
+
+### Ejecutar las pruebas
+
+```bash
+dotnet test LogisticsSystem.sln
 ```
 
 ---
 
-## 4. Estudio de viabilidad
+## 4. Uso básico
+
+La aplicación inicia **vacía**. Para cargar los datos de ejemplo, pulse **«Cargar datos JSON»** y seleccione `demo_data.json`.
+
+| Pestaña | Qué se puede hacer |
+|---|---|
+| Recepción y Pedidos | Registrar clientes, agregar paquetes, crear pedidos y liberarlos a despacho |
+| Despacho y Flota | Despachar el siguiente pedido, cancelar o deshacer la última acción |
+| Rutas y Mapa | Calcular rutas, bloquear tramos, completar entregas y guardar la hoja de ruta |
+| Inventario y Catálogo | Filtrar, ordenar, buscar, mover o eliminar paquetes y elegir ABB o hash |
+| Red y Unidades | Agregar vehículos, caminos y nodos |
+| Análisis de Rendimiento | Comparar búsqueda y ordenamiento con 10,000, 50,000 y 100,000 elementos |
+
+### Bloqueo de tramos
+
+En **Rutas y Mapa** se selecciona un camino y se pulsa **«Bloquear tramo»** para simular un cierre vial.
+
+- Dijkstra ignora los tramos bloqueados y la ruta activa se recalcula automáticamente.
+- Si todos los accesos a un destino están cerrados, no se encuentra ruta.
+- El mismo botón cambia a **«Desbloquear tramo»**, y **«Reabrir todas»** libera todos los caminos.
+
+**Cómo funciona:** cada camino (`RoadEdge`) tiene la propiedad `IsBlocked`. Al bloquear un tramo se marca (en ambos sentidos si es de doble vía) y Dijkstra lo omite al revisar los vecinos. El camino no se elimina del grafo, por eso se puede reabrir.
+
+Ejemplo: la ruta de N01 a N04 mide 12.7 km. Al bloquear el tramo N02–N04, cambia al camino directo de 14 km.
+
+### Filtros del inventario
+
+En **Inventario y Catálogo → Inventario General** los filtros se pueden combinar:
+
+| Filtro | Opciones |
+|---|---|
+| Estado | Todos, Recibido, En cola, En tránsito, Entregado, Cancelado |
+| Servicio | Todos, Express, Estándar |
+| Entregados | Casilla para mostrarlos u ocultarlos |
+
+- Al elegir el estado «Entregado», la casilla de entregados se activa sola. Si se desmarca, el estado regresa a «Todos».
+- **«Limpiar filtros»** restablece los valores iniciales.
+- La tabla muestra como máximo 300 filas e indica cuántas coincidencias hay.
+
+**Cómo funciona:** se recorren todos los paquetes y se revisa que cada uno cumpla a la vez con el estado, el servicio y la casilla de entregados. Las coincidencias se guardan en un `DynamicArray` propio.
+
+Es una búsqueda lineal, O(n), porque el ABB y la tabla hash están indexados por número de guía, no por estado ni servicio.
+
+La información se mantiene en memoria: al cerrar la aplicación se pierden los cambios.
+
+---
+
+## 5. Estudio de viabilidad
 
 | Dimensión | Análisis | Dictamen |
 |---|---|---|
@@ -103,7 +235,9 @@ LogisticsSystem.Tests/   Pruebas unitarias y de integración
 - **Recuperación de la inversión:** aproximadamente **13 meses**
 - **Relación a 2 años, sin mantenimiento ni tasa de descuento:** 42,000 / 23,000 = **1.83**
 
-## 5. Matriz de riesgos
+---
+
+## 6. Matriz de riesgos
 
 Probabilidad (P) e impacto (I) van de 1 a 5. Severidad = P × I: baja (1–6), media (7–12), alta (13–25).
 
@@ -117,7 +251,9 @@ Probabilidad (P) e impacto (I) van de 1 a 5. Severidad = P × I: baja (1–6), m
 | R6 | Tecnológico | Aplicación limitada a Windows | 2 | 3 | 6 | Baja | Probar en el equipo de la demostración | Tener un segundo equipo |
 | R7 | Operativo | Fallo en la grabación del video | 2 | 4 | 8 | Media | Prueba previa de audio y cámara | Grabar con anticipación |
 
-## 6. Cronograma (Gantt)
+---
+
+## 7. Cronograma (Gantt)
 
 > Fechas propuestas. Ajústenlas a las fechas reales de trabajo.
 
@@ -140,39 +276,7 @@ gantt
 
 ---
 
-## 7. Catálogo de requerimientos
-
-Estructura basada en IEEE 830.
-
-### Funcionales
-
-| ID | Requerimiento | Prioridad |
-|---|---|---|
-| RF-01 | Registrar clientes con nombre, teléfono, dirección y zona (C.P.) | Alta |
-| RF-02 | Crear pedidos con uno o más paquetes y generar guías únicas | Alta |
-| RF-03 | Recibir pedidos en un buffer estático o dinámico | Media |
-| RF-04 | Despachar express antes que estándar | Alta |
-| RF-05 | Asignar carga según peso y volumen disponibles (mejor ajuste) | Alta |
-| RF-06 | Cancelar pedidos y marcar entregas | Media |
-| RF-07 | Registrar operaciones y deshacer la última | Alta |
-| RF-08 | Buscar, actualizar y eliminar paquetes por guía | Alta |
-| RF-09 | Administrar nodos, caminos y vehículos | Alta |
-| RF-10 | Calcular la ruta mínima con Dijkstra y generar la hoja de ruta | Alta |
-| RF-11 | Ordenar paquetes por peso, C.P. o urgencia | Alta |
-| RF-12 | Ejecutar benchmarks de búsqueda y ordenamiento | Media |
-
-### No funcionales
-
-| ID | Requerimiento | Criterio de verificación |
-|---|---|---|
-| RNF-01 | Estructuras implementadas desde cero | Revisión de código |
-| RNF-02 | Búsqueda en O(1) u O(log n) promedio | Benchmark de búsqueda |
-| RNF-03 | Ordenamiento en O(n log n) | Benchmark de ordenamiento |
-| RNF-04 | Entradas inválidas informadas sin cerrar la aplicación | Pruebas de validación |
-| RNF-05 | Código modular por capas | Revisión de arquitectura |
-| RNF-06 | Ejecución en Windows con .NET 10 | Compilación en CI |
-
-## 8. Diagramas UML
+## 8. Casos de uso y diagrama de clases (UML)
 
 ### Casos de uso
 
@@ -246,9 +350,11 @@ classDiagram
     IStack <|.. LinkedStack
 ```
 
+---
+
 ## 9. Plan de pruebas
 
-La suite en `LogisticsSystem.Tests/` contiene 226 métodos de prueba (`Fact`/`Theory`), unitarios y de integración, que generan 311 casos. Resultado reportado en configuración Release (.NET SDK 10.0.402, Windows x64): **311 aprobadas, 0 fallidas**.
+La suite en `LogisticsSystem.Tests/` contiene pruebas unitarias y de integración (229 atributos `Fact`/`Theory`). Se ejecuta con `dotnet test LogisticsSystem.sln`.
 
 | ID | Tipo | Caso | Resultado esperado | Resultado obtenido |
 |---|---|---|---|---|
@@ -263,10 +369,13 @@ La suite en `LogisticsSystem.Tests/` contiene 226 métodos de prueba (`Fact`/`Th
 | CP-09 | Integración | Pedido, despacho, ruta, entrega y deshacer | Estados consistentes | Aprobada |
 | CP-10 | Integración | Zona sin cobertura | Pedido rechazado y nada registrado | Aprobada |
 | CP-11 | Estrés | Muchos pedidos por todo el flujo | Sin errores | Aprobada |
+| CP-12 | Unitaria | Tramo bloqueado | Dijkstra encuentra una ruta alterna | Por ejecutar |
+| CP-13 | Unitaria | Todos los accesos bloqueados | Informa que no hay ruta | Por ejecutar |
+| CP-14 | Unitaria | Reabrir tramos | Se recupera la ruta mínima original | Por ejecutar |
 
 ---
 
-## 10. Estructuras de datos y complejidad
+## 10. Estructuras de datos y análisis de complejidad
 
 | Estructura / algoritmo | Justificación | Tiempo | Espacio |
 |---|---|---|---|
@@ -280,6 +389,8 @@ La suite en `LogisticsSystem.Tests/` contiene 226 métodos de prueba (`Fact`/`Th
 | QuickSort | Rápido en memoria; usa inserción en particiones de 16 elementos o menos | Promedio O(n log n); peor O(n²) | Pila O(log n) |
 | MergeSort | Referencia estable | O(n log n) | O(n) |
 | HeapSort | Garantía en el peor caso | O(n log n) | O(1) |
+
+---
 
 ## 11. Trazas de algoritmos
 
@@ -315,6 +426,8 @@ Buscar 40: `40 < 50` (izquierda), `40 > 30` (derecha), `40 = 40` (encontrado). S
 ### Tabla hash
 
 Función tipo djb2: `h = 5381`; por cada carácter, `h = (h × 33) XOR c`; cubeta = `h mod m`. Con enteros de 32 bits, la guía `MX1234567890` y `m = 101` dan la cubeta **56**. Las colisiones se agregan a la lista de esa cubeta.
+
+---
 
 ## 12. Benchmarks
 
@@ -353,5 +466,14 @@ La búsqueda secuencial crece de forma lineal, el ABB de forma logarítmica y la
 
 ## 13. Conclusiones
 
-El proyecto integra Estructura de Datos e Ingeniería de Software en un problema de logística. Las mediciones muestran que elegir bien la estructura reduce de forma importante el costo de búsqueda, y la separación por capas
+El proyecto integra Estructura de Datos e Ingeniería de Software en un problema de logística. Las mediciones muestran que elegir bien la estructura reduce de forma importante el costo de búsqueda, y la separación por capas facilita probar y mantener cada parte del sistema por separado.
+
+Como trabajo a futuro se propone agregar persistencia de datos y evaluar un árbol balanceado (AVL) para el índice ordenado.
+
+
+
+
+
+
+
 
