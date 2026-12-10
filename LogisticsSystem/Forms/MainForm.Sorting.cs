@@ -57,8 +57,11 @@ public partial class MainForm
         for (int i = 0; i < shown; i++)
         {
             Package p = packages[i];
-            rows[i] = Ui.Row(p, (i + 1).ToString(), p.TrackingNumber, p.WeightKg.ToString("0.##"), _network.DescribeZip(p.DestinationZip),
-                ServiceText(p.Service), p.Status.ToString(), p.OrderId ?? "-", p.Location);
+            ListViewItem row = Ui.Row(p, (i + 1).ToString(), p.TrackingNumber, p.WeightKg.ToString("0.##"),
+                _network.DescribeZip(p.DestinationZip), ServiceText(p.Service),
+                StatusText(p.Status), p.OrderId ?? "-", p.Location);
+            ApplyPackageRowStyle(row, p);
+            rows[i] = row;
         }
 
         Ui.Fill(_lvSortedCatalog, rows);

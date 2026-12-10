@@ -36,6 +36,16 @@ public partial class MainForm
 
     private void btnRefreshCatalog_Click(object? sender, EventArgs e) => RefreshCatalog();
 
+    private void _cmbInventoryFilter_SelectedIndexChanged(object? sender, EventArgs e) => OnInventoryFilterChanged();
+
+    private void _chkShowDelivered_CheckedChanged(object? sender, EventArgs e) => OnShowDeliveredChanged();
+
+    private void btnClearInventoryFilters_Click(object? sender, EventArgs e) => ClearInventoryFilters();
+
+    private void _lvInventory_SelectedIndexChanged(object? sender, EventArgs e) => SelectPackageFromList(_lvInventory);
+
+    private void _lvSortedCatalog_SelectedIndexChanged(object? sender, EventArgs e) => SelectPackageFromList(_lvSortedCatalog);
+
     private async void _btnBenchmark_Click(object? sender, EventArgs e) => await RunBenchmarkAsync();
 
     private void btnAddNode_Click(object? sender, EventArgs e) => Guard(AddNode);

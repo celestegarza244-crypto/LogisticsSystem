@@ -31,6 +31,8 @@ namespace LogisticsSystem.Forms
         {
             InitializeComponent();
             SetupNavigation();
+            _cmbFilterStatus.SelectedIndex = 0;
+            _cmbFilterService.SelectedIndex = 0;
             Order.DispatchMode = DispatchPriorityMode.ExpressThenLargestFirst;
 
             _warehouse = new WarehouseService(_catalog, 10, _network);

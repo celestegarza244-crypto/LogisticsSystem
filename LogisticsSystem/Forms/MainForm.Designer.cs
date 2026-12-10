@@ -189,6 +189,12 @@ namespace LogisticsSystem.Forms
             gbInventory = new GroupBox();
             _lblStructure = new Label();
             _lblInventory = new Label();
+            lblFilterStatus = new Label();
+            _cmbFilterStatus = new ComboBox();
+            lblFilterService = new Label();
+            _cmbFilterService = new ComboBox();
+            btnClearInventoryFilters = new Button();
+            _chkShowDelivered = new CheckBox();
             btnRefreshCatalog = new Button();
             _lvInventory = new ListView();
             colInventory1 = new ColumnHeader();
@@ -2134,6 +2140,12 @@ namespace LogisticsSystem.Forms
             // 
             gbInventory.Controls.Add(_lblStructure);
             gbInventory.Controls.Add(_lblInventory);
+            gbInventory.Controls.Add(lblFilterStatus);
+            gbInventory.Controls.Add(_cmbFilterStatus);
+            gbInventory.Controls.Add(lblFilterService);
+            gbInventory.Controls.Add(_cmbFilterService);
+            gbInventory.Controls.Add(btnClearInventoryFilters);
+            gbInventory.Controls.Add(_chkShowDelivered);
             gbInventory.Controls.Add(btnRefreshCatalog);
             gbInventory.Controls.Add(_lvInventory);
             gbInventory.Dock = DockStyle.Fill;
@@ -2161,6 +2173,78 @@ namespace LogisticsSystem.Forms
             _lblInventory.Size = new Size(420, 18);
             _lblInventory.TabIndex = 1;
             // 
+            // lblFilterStatus
+            // 
+            lblFilterStatus.Font = new Font("Segoe UI", 9F);
+            lblFilterStatus.Location = new Point(6, 51);
+            lblFilterStatus.Name = "lblFilterStatus";
+            lblFilterStatus.Size = new Size(46, 20);
+            lblFilterStatus.TabIndex = 2;
+            lblFilterStatus.Text = "Estado";
+            // 
+            // _cmbFilterStatus
+            // 
+            _cmbFilterStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+            _cmbFilterStatus.Font = new Font("Segoe UI", 9F);
+            _cmbFilterStatus.Items.AddRange(new object[] { "Todos", "Recibido", "En cola", "En tránsito", "Entregado", "Cancelado" });
+            _cmbFilterStatus.Location = new Point(54, 48);
+            _cmbFilterStatus.Name = "_cmbFilterStatus";
+            _cmbFilterStatus.Size = new Size(118, 23);
+            _cmbFilterStatus.TabIndex = 3;
+            _cmbFilterStatus.SelectedIndexChanged += _cmbInventoryFilter_SelectedIndexChanged;
+            // 
+            // lblFilterService
+            // 
+            lblFilterService.Font = new Font("Segoe UI", 9F);
+            lblFilterService.Location = new Point(184, 51);
+            lblFilterService.Name = "lblFilterService";
+            lblFilterService.Size = new Size(52, 20);
+            lblFilterService.TabIndex = 4;
+            lblFilterService.Text = "Servicio";
+            // 
+            // _cmbFilterService
+            // 
+            _cmbFilterService.DropDownStyle = ComboBoxStyle.DropDownList;
+            _cmbFilterService.Font = new Font("Segoe UI", 9F);
+            _cmbFilterService.Items.AddRange(new object[] { "Todos", "Express", "Estándar" });
+            _cmbFilterService.Location = new Point(238, 48);
+            _cmbFilterService.Name = "_cmbFilterService";
+            _cmbFilterService.Size = new Size(102, 23);
+            _cmbFilterService.TabIndex = 5;
+            _cmbFilterService.SelectedIndexChanged += _cmbInventoryFilter_SelectedIndexChanged;
+            // 
+            // btnClearInventoryFilters
+            // 
+            btnClearInventoryFilters.BackColor = Color.FromArgb(241, 245, 249);
+            btnClearInventoryFilters.Cursor = Cursors.Hand;
+            btnClearInventoryFilters.Enabled = false;
+            btnClearInventoryFilters.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            btnClearInventoryFilters.FlatStyle = FlatStyle.Flat;
+            btnClearInventoryFilters.Font = new Font("Segoe UI", 8.5F);
+            btnClearInventoryFilters.ForeColor = Color.FromArgb(30, 41, 59);
+            btnClearInventoryFilters.Location = new Point(348, 46);
+            btnClearInventoryFilters.Name = "btnClearInventoryFilters";
+            btnClearInventoryFilters.Size = new Size(108, 26);
+            btnClearInventoryFilters.TabIndex = 6;
+            btnClearInventoryFilters.Text = "Limpiar filtros";
+            btnClearInventoryFilters.UseVisualStyleBackColor = false;
+            btnClearInventoryFilters.Click += btnClearInventoryFilters_Click;
+            // 
+            // _chkShowDelivered
+            // 
+            _chkShowDelivered.AutoSize = true;
+            _chkShowDelivered.Checked = true;
+            _chkShowDelivered.CheckState = CheckState.Checked;
+            _chkShowDelivered.Font = new Font("Segoe UI", 9F);
+            _chkShowDelivered.ForeColor = Color.FromArgb(30, 41, 59);
+            _chkShowDelivered.Location = new Point(468, 50);
+            _chkShowDelivered.Name = "_chkShowDelivered";
+            _chkShowDelivered.Size = new Size(134, 19);
+            _chkShowDelivered.TabIndex = 7;
+            _chkShowDelivered.Text = "Mostrar entregados";
+            _chkShowDelivered.UseVisualStyleBackColor = true;
+            _chkShowDelivered.CheckedChanged += _chkShowDelivered_CheckedChanged;
+            // 
             // btnRefreshCatalog
             // 
             btnRefreshCatalog.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -2186,13 +2270,14 @@ namespace LogisticsSystem.Forms
             _lvInventory.Font = new Font("Segoe UI", 9F);
             _lvInventory.FullRowSelect = true;
             _lvInventory.GridLines = true;
-            _lvInventory.Location = new Point(6, 50);
+            _lvInventory.Location = new Point(6, 80);
             _lvInventory.MultiSelect = false;
             _lvInventory.Name = "_lvInventory";
-            _lvInventory.Size = new Size(664, 572);
-            _lvInventory.TabIndex = 3;
+            _lvInventory.Size = new Size(664, 542);
+            _lvInventory.TabIndex = 7;
             _lvInventory.UseCompatibleStateImageBehavior = false;
             _lvInventory.View = View.Details;
+            _lvInventory.SelectedIndexChanged += _lvInventory_SelectedIndexChanged;
             // 
             // colInventory1
             // 
@@ -2255,6 +2340,7 @@ namespace LogisticsSystem.Forms
             _lvSortedCatalog.TabIndex = 0;
             _lvSortedCatalog.UseCompatibleStateImageBehavior = false;
             _lvSortedCatalog.View = View.Details;
+            _lvSortedCatalog.SelectedIndexChanged += _lvSortedCatalog_SelectedIndexChanged;
             // 
             // colSorted1
             // 
@@ -3611,6 +3697,12 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.ColumnHeader colInventory7;
         private System.Windows.Forms.ListView _lvInventory;
         private System.Windows.Forms.Label _lblInventory;
+        private System.Windows.Forms.Label lblFilterStatus;
+        private System.Windows.Forms.ComboBox _cmbFilterStatus;
+        private System.Windows.Forms.Label lblFilterService;
+        private System.Windows.Forms.ComboBox _cmbFilterService;
+        private System.Windows.Forms.Button btnClearInventoryFilters;
+        private System.Windows.Forms.CheckBox _chkShowDelivered;
         private System.Windows.Forms.Button btnRefreshCatalog;
         private System.Windows.Forms.GroupBox gbBench;
         private System.Windows.Forms.Label lblSearches;
