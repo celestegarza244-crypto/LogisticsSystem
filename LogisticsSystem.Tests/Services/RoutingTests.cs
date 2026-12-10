@@ -617,4 +617,54 @@ public class RouteSheetBuilderTests
 
         Assert.Throws<InvalidOperationException>(() => RouteSheetBuilder.BuildLegs(corrupted));
     }
+
+    [Fact]
+    public void BlockedRoad_DijkstraFindsAlternateRoute()
+    {
+        DistributionNetwork network = TestNetworks.Demo();
+        DijkstraRouter router = new(network);
+
+        RouteResult normal = router.FindShortestPath(0, 3);
+        Assert.True(normal.Found);
+        Assert.Equal(12.7, normal.TotalKm, 6);
+
+        network.SetRoadBlocked(1, 3, true);
+        RouteResult detour = router.FindShortestPath(0, 3);
+
+        Assert.True(detour.Found);
+        Assert.Equal(14.0, detour.TotalKm, 6);
+        Assert.Equal(new[] { "N01", "N04" }, detour.Path.Select(n => n.Code).ToArray());
+    }
+
+    [Fact]
+    public void BlockedRoad_WhenAllAccessCut_ReturnsNotFound()
+    {
+        DistributionNetwork network = TestNetworks.Demo();
+        DijkstraRouter router = new(network);
+
+        network.SetRoadBlocked(2, 5, true);
+        RouteResult cut = router.FindShortestPath(0, 5);
+
+        Assert.False(cut.Found);
+        Assert.Empty(cut.Path);
+    }
+
+    [Fact]
+    public void UnblockRoad_AndUnblockAll_RestoreOriginalShortestPath()
+    {
+        DistributionNetwork network = TestNetworks.Demo();
+        DijkstraRouter router = new(network);
+
+        network.SetRoadBlocked(1, 3, true);
+        network.SetRoadBlocked(2, 5, true);
+        Assert.Equal(2, network.CountBlockedRoads());
+
+        int reopened = network.UnblockAllRoads();
+        Assert.Equal(2, reopened);
+        Assert.Equal(0, network.CountBlockedRoads());
+
+        RouteResult restored = router.FindShortestPath(0, 3);
+        Assert.True(restored.Found);
+        Assert.Equal(12.7, restored.TotalKm, 6);
+    }
 }

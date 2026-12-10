@@ -177,6 +177,11 @@ namespace LogisticsSystem.Forms
             btnDeliveryRoute = new Button();
             btnCompleteDelivery = new Button();
             btnSaveRouteSheet = new Button();
+            lblRoadBlock = new Label();
+            _cmbRoadBlock = new ComboBox();
+            btnToggleRoadBlock = new Button();
+            btnUnblockAllRoads = new Button();
+            _lblBlockedCount = new Label();
             _lblRouteSummary = new Label();
             tabCatalog = new TabPage();
             subTabsCatalog = new TabControl();
@@ -1718,9 +1723,9 @@ namespace LogisticsSystem.Forms
             gbTrace.Controls.Add(_lvTrace);
             gbTrace.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbTrace.ForeColor = Color.FromArgb(30, 41, 59);
-            gbTrace.Location = new Point(534, 358);
+            gbTrace.Location = new Point(534, 366);
             gbTrace.Name = "gbTrace";
-            gbTrace.Size = new Size(590, 320);
+            gbTrace.Size = new Size(590, 312);
             gbTrace.TabIndex = 0;
             gbTrace.TabStop = false;
             gbTrace.Text = "Traza de exploración de caminos (Dijkstra)";
@@ -1736,7 +1741,7 @@ namespace LogisticsSystem.Forms
             _lvTrace.Location = new Point(3, 20);
             _lvTrace.MultiSelect = false;
             _lvTrace.Name = "_lvTrace";
-            _lvTrace.Size = new Size(584, 297);
+            _lvTrace.Size = new Size(584, 289);
             _lvTrace.TabIndex = 0;
             _lvTrace.UseCompatibleStateImageBehavior = false;
             _lvTrace.View = View.Details;
@@ -1773,9 +1778,9 @@ namespace LogisticsSystem.Forms
             gbDistances.Controls.Add(_lvDistances);
             gbDistances.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbDistances.ForeColor = Color.FromArgb(30, 41, 59);
-            gbDistances.Location = new Point(534, 100);
+            gbDistances.Location = new Point(534, 130);
             gbDistances.Name = "gbDistances";
-            gbDistances.Size = new Size(590, 250);
+            gbDistances.Size = new Size(590, 228);
             gbDistances.TabIndex = 1;
             gbDistances.TabStop = false;
             gbDistances.Text = "Distancias mínimas desde el origen";
@@ -1791,7 +1796,7 @@ namespace LogisticsSystem.Forms
             _lvDistances.Location = new Point(3, 20);
             _lvDistances.MultiSelect = false;
             _lvDistances.Name = "_lvDistances";
-            _lvDistances.Size = new Size(584, 227);
+            _lvDistances.Size = new Size(584, 205);
             _lvDistances.TabIndex = 0;
             _lvDistances.UseCompatibleStateImageBehavior = false;
             _lvDistances.View = View.Details;
@@ -1823,9 +1828,9 @@ namespace LogisticsSystem.Forms
             gbSheet.Controls.Add(_txtRouteSheet);
             gbSheet.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbSheet.ForeColor = Color.FromArgb(30, 41, 59);
-            gbSheet.Location = new Point(4, 428);
+            gbSheet.Location = new Point(4, 436);
             gbSheet.Name = "gbSheet";
-            gbSheet.Size = new Size(520, 250);
+            gbSheet.Size = new Size(520, 242);
             gbSheet.TabIndex = 2;
             gbSheet.TabStop = false;
             gbSheet.Text = "Hoja de ruta del transportista";
@@ -1841,7 +1846,7 @@ namespace LogisticsSystem.Forms
             _txtRouteSheet.Name = "_txtRouteSheet";
             _txtRouteSheet.ReadOnly = true;
             _txtRouteSheet.ScrollBars = ScrollBars.Vertical;
-            _txtRouteSheet.Size = new Size(514, 227);
+            _txtRouteSheet.Size = new Size(514, 219);
             _txtRouteSheet.TabIndex = 0;
             // 
             // gbMap
@@ -1850,9 +1855,9 @@ namespace LogisticsSystem.Forms
             gbMap.Controls.Add(_map);
             gbMap.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbMap.ForeColor = Color.FromArgb(30, 41, 59);
-            gbMap.Location = new Point(4, 100);
+            gbMap.Location = new Point(4, 130);
             gbMap.Name = "gbMap";
-            gbMap.Size = new Size(520, 320);
+            gbMap.Size = new Size(520, 298);
             gbMap.TabIndex = 3;
             gbMap.TabStop = false;
             gbMap.Text = "Mapa interactivo de la red (ruta óptima resaltada en rojo)";
@@ -1864,7 +1869,7 @@ namespace LogisticsSystem.Forms
             _map.Dock = DockStyle.Fill;
             _map.Location = new Point(3, 20);
             _map.Name = "_map";
-            _map.Size = new Size(514, 297);
+            _map.Size = new Size(514, 275);
             _map.TabIndex = 0;
             // 
             // gbRoute
@@ -1881,12 +1886,17 @@ namespace LogisticsSystem.Forms
             gbRoute.Controls.Add(btnDeliveryRoute);
             gbRoute.Controls.Add(btnCompleteDelivery);
             gbRoute.Controls.Add(btnSaveRouteSheet);
+            gbRoute.Controls.Add(lblRoadBlock);
+            gbRoute.Controls.Add(_cmbRoadBlock);
+            gbRoute.Controls.Add(btnToggleRoadBlock);
+            gbRoute.Controls.Add(btnUnblockAllRoads);
+            gbRoute.Controls.Add(_lblBlockedCount);
             gbRoute.Controls.Add(_lblRouteSummary);
             gbRoute.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             gbRoute.ForeColor = Color.FromArgb(30, 41, 59);
             gbRoute.Location = new Point(4, 4);
             gbRoute.Name = "gbRoute";
-            gbRoute.Size = new Size(1120, 88);
+            gbRoute.Size = new Size(1120, 118);
             gbRoute.TabIndex = 4;
             gbRoute.TabStop = false;
             gbRoute.Text = "Planificador de rutas óptimas";
@@ -2012,14 +2022,77 @@ namespace LogisticsSystem.Forms
             btnSaveRouteSheet.UseVisualStyleBackColor = false;
             btnSaveRouteSheet.Click += btnSaveRouteSheet_Click;
             // 
+            // lblRoadBlock
+            // 
+            lblRoadBlock.Font = new Font("Segoe UI", 9F);
+            lblRoadBlock.Location = new Point(14, 60);
+            lblRoadBlock.Name = "lblRoadBlock";
+            lblRoadBlock.Size = new Size(70, 22);
+            lblRoadBlock.TabIndex = 9;
+            lblRoadBlock.Text = "Cierre vial";
+            // 
+            // _cmbRoadBlock
+            // 
+            _cmbRoadBlock.DropDownStyle = ComboBoxStyle.DropDownList;
+            _cmbRoadBlock.Font = new Font("Segoe UI", 9F);
+            _cmbRoadBlock.Location = new Point(86, 57);
+            _cmbRoadBlock.Name = "_cmbRoadBlock";
+            _cmbRoadBlock.Size = new Size(360, 23);
+            _cmbRoadBlock.TabIndex = 10;
+            _cmbRoadBlock.SelectedIndexChanged += _cmbRoadBlock_SelectedIndexChanged;
+            // 
+            // btnToggleRoadBlock
+            // 
+            btnToggleRoadBlock.BackColor = Color.FromArgb(234, 88, 12);
+            btnToggleRoadBlock.Cursor = Cursors.Hand;
+            btnToggleRoadBlock.Enabled = false;
+            btnToggleRoadBlock.FlatAppearance.BorderSize = 0;
+            btnToggleRoadBlock.FlatStyle = FlatStyle.Flat;
+            btnToggleRoadBlock.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnToggleRoadBlock.ForeColor = Color.White;
+            btnToggleRoadBlock.Location = new Point(454, 55);
+            btnToggleRoadBlock.Name = "btnToggleRoadBlock";
+            btnToggleRoadBlock.Size = new Size(150, 27);
+            btnToggleRoadBlock.TabIndex = 11;
+            btnToggleRoadBlock.Text = "Bloquear tramo";
+            btnToggleRoadBlock.UseVisualStyleBackColor = false;
+            btnToggleRoadBlock.Click += btnToggleRoadBlock_Click;
+            // 
+            // btnUnblockAllRoads
+            // 
+            btnUnblockAllRoads.BackColor = Color.FromArgb(241, 245, 249);
+            btnUnblockAllRoads.Cursor = Cursors.Hand;
+            btnUnblockAllRoads.Enabled = false;
+            btnUnblockAllRoads.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
+            btnUnblockAllRoads.FlatStyle = FlatStyle.Flat;
+            btnUnblockAllRoads.Font = new Font("Segoe UI", 9F);
+            btnUnblockAllRoads.ForeColor = Color.FromArgb(30, 41, 59);
+            btnUnblockAllRoads.Location = new Point(612, 55);
+            btnUnblockAllRoads.Name = "btnUnblockAllRoads";
+            btnUnblockAllRoads.Size = new Size(128, 27);
+            btnUnblockAllRoads.TabIndex = 12;
+            btnUnblockAllRoads.Text = "Reabrir todas";
+            btnUnblockAllRoads.UseVisualStyleBackColor = false;
+            btnUnblockAllRoads.Click += btnUnblockAllRoads_Click;
+            // 
+            // _lblBlockedCount
+            // 
+            _lblBlockedCount.Font = new Font("Segoe UI", 8.5F);
+            _lblBlockedCount.ForeColor = Color.FromArgb(100, 116, 139);
+            _lblBlockedCount.Location = new Point(750, 60);
+            _lblBlockedCount.Name = "_lblBlockedCount";
+            _lblBlockedCount.Size = new Size(354, 20);
+            _lblBlockedCount.TabIndex = 13;
+            _lblBlockedCount.Text = "Sin tramos bloqueados";
+            // 
             // _lblRouteSummary
             // 
             _lblRouteSummary.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             _lblRouteSummary.ForeColor = Color.FromArgb(37, 99, 235);
-            _lblRouteSummary.Location = new Point(14, 58);
+            _lblRouteSummary.Location = new Point(14, 90);
             _lblRouteSummary.Name = "_lblRouteSummary";
             _lblRouteSummary.Size = new Size(1090, 20);
-            _lblRouteSummary.TabIndex = 9;
+            _lblRouteSummary.TabIndex = 14;
             _lblRouteSummary.Text = "Elige origen y destino (ruta punto a punto) o una unidad con pedidos a bordo (ruta de reparto).";
             // 
             // tabCatalog
@@ -3615,6 +3688,11 @@ namespace LogisticsSystem.Forms
         private System.Windows.Forms.Button btnDeliveryRoute;
         private System.Windows.Forms.Button btnCompleteDelivery;
         private System.Windows.Forms.Button btnSaveRouteSheet;
+        private System.Windows.Forms.Label lblRoadBlock;
+        private System.Windows.Forms.ComboBox _cmbRoadBlock;
+        private System.Windows.Forms.Button btnToggleRoadBlock;
+        private System.Windows.Forms.Button btnUnblockAllRoads;
+        private System.Windows.Forms.Label _lblBlockedCount;
         private System.Windows.Forms.Label _lblRouteSummary;
         private System.Windows.Forms.GroupBox gbMap;
         private LogisticsSystem.Forms.NetworkMapPanel _map;

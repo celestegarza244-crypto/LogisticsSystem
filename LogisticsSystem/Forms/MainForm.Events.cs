@@ -1,4 +1,4 @@
-﻿namespace LogisticsSystem.Forms;
+namespace LogisticsSystem.Forms;
 
 public partial class MainForm
 {
@@ -55,6 +55,12 @@ public partial class MainForm
     private void _cmbOrderCustomer_SelectedIndexChanged(object? sender, EventArgs e) => FillZipFromCustomer();
 
     private void btnSaveRouteSheet_Click(object? sender, EventArgs e) => Guard(SaveRouteSheet);
+
+    private void btnToggleRoadBlock_Click(object? sender, EventArgs e) => Guard(ToggleSelectedRoadBlock);
+
+    private void btnUnblockAllRoads_Click(object? sender, EventArgs e) => Guard(UnblockAllRoads);
+
+    private void _cmbRoadBlock_SelectedIndexChanged(object? sender, EventArgs e) => UpdateRoadBlockControls();
 
     private void btnSortCatalog_Click(object? sender, EventArgs e) => Guard(SortCatalog);
 

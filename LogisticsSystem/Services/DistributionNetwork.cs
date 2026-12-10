@@ -1,4 +1,4 @@
-﻿using LogisticsSystem.DataStructures;
+using LogisticsSystem.DataStructures;
 using LogisticsSystem.Models;
 
 namespace LogisticsSystem.Services;
@@ -156,5 +156,103 @@ public sealed class DistributionNetwork
             to.AddEdge(from, distanceKm);
             EdgeCount++;
         }
+    }
+
+    /// <summary>Bloquea o reabre una carretera existente (en ambos sentidos si <paramref name="bidirectional"/> es true).</summary>
+    public void SetRoadBlocked(int fromIndex, int toIndex, bool blocked, bool bidirectional = true)
+    {
+        if ((uint)fromIndex >= (uint)_nodes.Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(fromIndex), "El nodo de origen no existe en la red.");
+        }
+
+        if ((uint)toIndex >= (uint)_nodes.Count)
+        {
+            throw new ArgumentOutOfRangeException(nameof(toIndex), "El nodo de destino no existe en la red.");
+        }
+
+        DistributionNode from = _nodes[fromIndex];
+        DistributionNode to = _nodes[toIndex];
+        RoadEdge? forward = from.FindEdgeTo(to);
+        if (forward is null)
+        {
+            throw new InvalidOperationException($"No existe un camino de {from.Code} a {to.Code}.");
+        }
+
+        forward.IsBlocked = blocked;
+        if (bidirectional)
+        {
+            RoadEdge? reverse = to.FindEdgeTo(from);
+            if (reverse is not null)
+            {
+                reverse.IsBlocked = blocked;
+            }
+        }
+    }
+
+    /// <summary>True si la carretera entre <paramref name="fromIndex"/> y <paramref name="toIndex"/> está bloqueada.</summary>
+    public bool IsRoadBlocked(int fromIndex, int toIndex)
+    {
+        if ((uint)fromIndex >= (uint)_nodes.Count || (uint)toIndex >= (uint)_nodes.Count)
+        {
+            return false;
+        }
+
+        DistributionNode from = _nodes[fromIndex];
+        DistributionNode to = _nodes[toIndex];
+        RoadEdge? forward = from.FindEdgeTo(to);
+        if (forward is null)
+        {
+            return false;
+        }
+
+        if (forward.IsBlocked)
+        {
+            return true;
+        }
+
+        RoadEdge? reverse = to.FindEdgeTo(from);
+        return reverse is not null && reverse.IsBlocked;
+    }
+
+    /// <summary>Cantidad de tramos viales únicos actualmente bloqueados.</summary>
+    public int CountBlockedRoads()
+    {
+        int total = 0;
+        for (int i = 0; i < _nodes.Count; i++)
+        {
+            DistributionNode node = _nodes[i];
+            for (RoadEdge? edge = node.FirstEdge; edge is not null; edge = edge.Next)
+            {
+                DistributionNode target = edge.Target;
+                RoadEdge? reverse = target.FindEdgeTo(node);
+                if (reverse is not null && node.Index > target.Index)
+                {
+                    continue;
+                }
+
+                if (edge.IsBlocked || (reverse is not null && reverse.IsBlocked))
+                {
+                    total++;
+                }
+            }
+        }
+
+        return total;
+    }
+
+    /// <summary>Reabre todas las carreteras bloqueadas de la red y devuelve cuántos tramos se reabrieron.</summary>
+    public int UnblockAllRoads()
+    {
+        int reopened = CountBlockedRoads();
+        for (int i = 0; i < _nodes.Count; i++)
+        {
+            for (RoadEdge? edge = _nodes[i].FirstEdge; edge is not null; edge = edge.Next)
+            {
+                edge.IsBlocked = false;
+            }
+        }
+
+        return reopened;
     }
 }

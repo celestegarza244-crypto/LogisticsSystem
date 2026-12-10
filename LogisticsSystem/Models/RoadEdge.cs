@@ -21,4 +21,7 @@ public sealed class RoadEdge
 
     /// <summary>Siguiente arista saliente del mismo nodo origen.</summary>
     public RoadEdge? Next { get; }
+
+    /// <summary>True si el tramo está cerrado o bloqueado temporalmente al tránsito.</summary>
+    public bool IsBlocked { get; set; }
 }

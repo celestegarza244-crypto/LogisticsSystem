@@ -16,6 +16,7 @@ public class NetworkMapPanel : Panel
     private static readonly Color CenterColor = Color.FromArgb(245, 158, 11);
     private static readonly Color AddressColor = Color.FromArgb(16, 185, 129);
     private static readonly Color RouteColor = Color.FromArgb(220, 38, 38);
+    private static readonly Color BlockedColor = Color.FromArgb(234, 88, 12);
     private static readonly Color DepotHighlightColor = Color.FromArgb(21, 128, 61);
 
     private readonly ToolTip _tip = new();
@@ -507,13 +508,15 @@ public class NetworkMapPanel : Panel
         using Pen pen = highlighted
             ? new Pen(RouteColor, 3.2f)
             : new Pen(Color.FromArgb(180, 192, 206), 1.4f);
+        using Pen blockedPen = new(BlockedColor, 2.2f) { DashStyle = DashStyle.Dash };
 
         foreach (DistributionNode node in _nodes)
         {
             for (RoadEdge? edge = node.FirstEdge; edge is not null; edge = edge.Next)
             {
                 DistributionNode target = edge.Target;
-                bool twoWay = target.HasEdgeTo(node);
+                RoadEdge? reverse = target.FindEdgeTo(node);
+                bool twoWay = reverse is not null;
                 if (twoWay && node.Index > target.Index)
                 {
                     continue;
@@ -524,20 +527,23 @@ public class NetworkMapPanel : Panel
                     continue;
                 }
 
+                bool blocked = !highlighted && (edge.IsBlocked || (reverse is not null && reverse.IsBlocked));
+                Pen activePen = blocked ? blockedPen : pen;
+
                 PointF from = points[node.Index];
                 PointF to = points[target.Index];
                 if (!twoWay)
                 {
                     to = Shorten(from, to, NodeRadius + 3f);
-                    pen.EndCap = LineCap.ArrowAnchor;
+                    activePen.EndCap = LineCap.ArrowAnchor;
                 }
                 else
                 {
-                    pen.EndCap = LineCap.Flat;
+                    activePen.EndCap = LineCap.Flat;
                 }
 
-                g.DrawLine(pen, from, to);
-                DrawDistanceLabel(g, labelFont, from, to, edge.DistanceKm, highlighted, node.Index, target.Index, occupied);
+                g.DrawLine(activePen, from, to);
+                DrawDistanceLabel(g, labelFont, from, to, edge.DistanceKm, highlighted, blocked, node.Index, target.Index, occupied);
             }
         }
 
@@ -596,9 +602,9 @@ public class NetworkMapPanel : Panel
         return new PointF(to.X - dx / length * amount, to.Y - dy / length * amount);
     }
 
-    private void DrawDistanceLabel(Graphics g, Font font, PointF from, PointF to, double km, bool highlighted, int idxA, int idxB, DynamicArray<RectangleF> occupied)
+    private void DrawDistanceLabel(Graphics g, Font font, PointF from, PointF to, double km, bool highlighted, bool blocked, int idxA, int idxB, DynamicArray<RectangleF> occupied)
     {
-        string text = km.ToString("0.##");
+        string text = blocked ? $"✕ {km:0.##}" : km.ToString("0.##");
         SizeF size = g.MeasureString(text, font);
         float padX = 3.5f;
         float padY = 0.5f;
@@ -646,12 +652,22 @@ public class NetworkMapPanel : Panel
 
         occupied.Add(RectangleF.Inflate(chosen, 2f, 2f));
 
-        using Brush bg = new SolidBrush(highlighted ? Color.FromArgb(254, 242, 242) : Color.White);
-        using Pen border = new(highlighted ? Color.FromArgb(248, 113, 113) : Color.FromArgb(203, 213, 225), 1f);
+        Color bgColor = highlighted
+            ? Color.FromArgb(254, 242, 242)
+            : (blocked ? Color.FromArgb(255, 247, 237) : Color.White);
+        Color borderColor = highlighted
+            ? Color.FromArgb(248, 113, 113)
+            : (blocked ? Color.FromArgb(251, 146, 60) : Color.FromArgb(203, 213, 225));
+        Color fgColor = highlighted
+            ? Color.FromArgb(185, 28, 28)
+            : (blocked ? Color.FromArgb(194, 65, 12) : Color.FromArgb(71, 85, 105));
+
+        using Brush bg = new SolidBrush(bgColor);
+        using Pen border = new(borderColor, 1f);
         g.FillRectangle(bg, chosen);
         g.DrawRectangle(border, chosen.X, chosen.Y, chosen.Width, chosen.Height);
 
-        using Brush textBrush = new SolidBrush(highlighted ? Color.FromArgb(185, 28, 28) : Color.FromArgb(71, 85, 105));
+        using Brush textBrush = new SolidBrush(fgColor);
         g.DrawString(text, font, textBrush, chosen.X + padX, chosen.Y + padY);
     }
 
@@ -781,6 +797,10 @@ public class NetworkMapPanel : Panel
         using Pen routePen = new(RouteColor, 3f);
         g.DrawLine(routePen, x, y + 6, x + 18, y + 6);
         g.DrawString("Ruta", font, Brushes.Black, x + 22, y);
+        x += 22 + g.MeasureString("Ruta", font).Width + 8;
+        using Pen blockedPen = new(BlockedColor, 2.2f) { DashStyle = DashStyle.Dash };
+        g.DrawLine(blockedPen, x, y + 6, x + 18, y + 6);
+        g.DrawString("Bloqueada", font, Brushes.Black, x + 22, y);
     }
 
     private static float DrawLegendDot(Graphics g, Font font, Color color, string text, float x, float y)

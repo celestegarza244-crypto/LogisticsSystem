@@ -1,4 +1,4 @@
-﻿namespace LogisticsSystem.Models;
+namespace LogisticsSystem.Models;
 
 /// <summary>Vértice de la red logística (almacén central, centro de acopio o domicilio de entrega).</summary>
 public sealed class DistributionNode
@@ -39,19 +39,22 @@ public sealed class DistributionNode
     /// <summary>Inicio de la lista de adyacencia.</summary>
     public RoadEdge? FirstEdge => _firstEdge;
 
-    /// <summary>True si ya existe una carretera desde este nodo hacia <paramref name="target"/>.</summary>
-    public bool HasEdgeTo(DistributionNode target)
+    /// <summary>Busca la carretera saliente hacia <paramref name="target"/>, o null si no existe.</summary>
+    public RoadEdge? FindEdgeTo(DistributionNode target)
     {
         for (RoadEdge? e = _firstEdge; e is not null; e = e.Next)
         {
             if (ReferenceEquals(e.Target, target))
             {
-                return true;
+                return e;
             }
         }
 
-        return false;
+        return null;
     }
+
+    /// <summary>True si ya existe una carretera desde este nodo hacia <paramref name="target"/>.</summary>
+    public bool HasEdgeTo(DistributionNode target) => FindEdgeTo(target) is not null;
 
     /// <summary>Agrega una carretera saliente en O(1) al inicio de la lista de adyacencia.</summary>
     public void AddEdge(DistributionNode target, double distanceKm)

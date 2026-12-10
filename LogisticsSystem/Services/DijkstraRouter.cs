@@ -63,6 +63,11 @@ public sealed class DijkstraRouter : IRouteFinder
 
             for (RoadEdge? edge = node.FirstEdge; edge is not null; edge = edge.Next)
             {
+                if (edge.IsBlocked)
+                {
+                    continue;
+                }
+
                 int v = edge.Target.Index;
                 if (settled[v])
                 {

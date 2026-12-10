@@ -307,6 +307,7 @@ public partial class MainForm
         int vehicleIndex = previousVehicle is null ? -1 : _cmbRouteVehicle.Items.IndexOf(previousVehicle);
         _cmbRouteVehicle.SelectedIndex = vehicleIndex >= 0 ? vehicleIndex : 0;
         UpdateCompleteDeliveryButton();
+        RefreshRoadBlockSelector();
 
         bool networkChanged = _routeNodeCount != _network.NodeCount || _routeEdgeCount != _network.EdgeCount;
         _routeNodeCount = _network.NodeCount;
@@ -336,5 +337,176 @@ public partial class MainForm
         Ui.Fill(_lvDistances, Array.Empty<ListViewItem>());
         _map.SetData(nodes, null);
         UpdateCompleteDeliveryButton();
+    }
+
+    private sealed class RoadSegmentItem
+    {
+        public RoadSegmentItem(int fromIndex, int toIndex, bool bidirectional, string label)
+        {
+            FromIndex = fromIndex;
+            ToIndex = toIndex;
+            Bidirectional = bidirectional;
+            Label = label;
+        }
+
+        public int FromIndex { get; }
+
+        public int ToIndex { get; }
+
+        public bool Bidirectional { get; }
+
+        public string Label { get; }
+
+        public override string ToString() => Label;
+    }
+
+    private void RefreshRoadBlockSelector()
+    {
+        if (_cmbRoadBlock is null)
+        {
+            return;
+        }
+
+        RoadSegmentItem? previous = _cmbRoadBlock.SelectedItem as RoadSegmentItem;
+        _cmbRoadBlock.Items.Clear();
+
+        DistributionNode[] nodes = _network.GetNodes();
+        int selectedIndex = -1;
+        for (int i = 0; i < nodes.Length; i++)
+        {
+            DistributionNode node = nodes[i];
+            for (RoadEdge? edge = node.FirstEdge; edge is not null; edge = edge.Next)
+            {
+                DistributionNode target = edge.Target;
+                RoadEdge? reverse = target.FindEdgeTo(node);
+                bool twoWay = reverse is not null;
+                if (twoWay && node.Index > target.Index)
+                {
+                    continue;
+                }
+
+                bool blocked = edge.IsBlocked || (reverse is not null && reverse.IsBlocked);
+                string arrow = twoWay ? "<->" : "->";
+                string prefix = blocked ? "[BLOQUEADA] " : string.Empty;
+                string label = $"{prefix}{node.Code} {arrow} {target.Code} ({edge.DistanceKm:0.##} km) — {ShortNodeLabel(node.Name)} / {ShortNodeLabel(target.Name)}";
+                RoadSegmentItem item = new(node.Index, target.Index, twoWay, label);
+                int addedIndex = _cmbRoadBlock.Items.Add(item);
+
+                if (previous is not null && previous.FromIndex == node.Index && previous.ToIndex == target.Index)
+                {
+                    selectedIndex = addedIndex;
+                }
+            }
+        }
+
+        if (_cmbRoadBlock.Items.Count > 0)
+        {
+            _cmbRoadBlock.SelectedIndex = selectedIndex >= 0 ? selectedIndex : 0;
+        }
+
+        UpdateRoadBlockControls();
+    }
+
+    private void UpdateRoadBlockControls()
+    {
+        if (btnToggleRoadBlock is null || btnUnblockAllRoads is null || _lblBlockedCount is null)
+        {
+            return;
+        }
+
+        int blockedCount = _network.CountBlockedRoads();
+        btnUnblockAllRoads.Enabled = blockedCount > 0;
+        _lblBlockedCount.Text = blockedCount == 0
+            ? "Sin tramos bloqueados"
+            : $"{blockedCount} tramo(s) bloqueado(s) — Dijkstra los esquiva";
+        _lblBlockedCount.ForeColor = blockedCount == 0
+            ? Color.FromArgb(100, 116, 139)
+            : Color.FromArgb(194, 65, 12);
+
+        if (_cmbRoadBlock.SelectedItem is RoadSegmentItem item)
+        {
+            bool blocked = _network.IsRoadBlocked(item.FromIndex, item.ToIndex);
+            btnToggleRoadBlock.Enabled = true;
+            btnToggleRoadBlock.Text = blocked ? "Desbloquear tramo" : "Bloquear tramo";
+            btnToggleRoadBlock.BackColor = blocked
+                ? Color.FromArgb(22, 163, 74)
+                : Color.FromArgb(234, 88, 12);
+        }
+        else
+        {
+            btnToggleRoadBlock.Enabled = false;
+            btnToggleRoadBlock.Text = "Bloquear tramo";
+            btnToggleRoadBlock.BackColor = Color.FromArgb(234, 88, 12);
+        }
+    }
+
+    /// <summary>Bloquea o reabre el tramo seleccionado y recalcula en vivo la ruta o el reparto mostrado.</summary>
+    private void ToggleSelectedRoadBlock()
+    {
+        if (_cmbRoadBlock.SelectedItem is not RoadSegmentItem item)
+        {
+            throw new InvalidOperationException("No hay tramos viales cargados para bloquear.");
+        }
+
+        bool newState = !_network.IsRoadBlocked(item.FromIndex, item.ToIndex);
+        _network.SetRoadBlocked(item.FromIndex, item.ToIndex, newState, item.Bidirectional);
+
+        DistributionNode from = _network.GetNode(item.FromIndex);
+        DistributionNode to = _network.GetNode(item.ToIndex);
+        string arrow = item.Bidirectional ? "<->" : "->";
+
+        RefreshRoadBlockSelector();
+        RecalculateActiveRoute();
+
+        SetStatus(newState
+            ? $"Tramo {from.Code} {arrow} {to.Code} bloqueado. Ruta recalculada automáticamente."
+            : $"Tramo {from.Code} {arrow} {to.Code} reabierto. Ruta recalculada automáticamente.");
+    }
+
+    /// <summary>Reabre todos los tramos bloqueados de la red y recalcula la ruta activa.</summary>
+    private void UnblockAllRoads()
+    {
+        int reopened = _network.UnblockAllRoads();
+        RefreshRoadBlockSelector();
+        RecalculateActiveRoute();
+        SetStatus(reopened > 0
+            ? $"Se reabrieron {reopened} tramo(s) bloqueado(s)."
+            : "No había tramos bloqueados.");
+    }
+
+    private void RecalculateActiveRoute()
+    {
+        if (_lastPlan is not null)
+        {
+            ShowPlan(_planner.Plan(_lastPlan.Vehicle));
+            return;
+        }
+
+        if (_lastRoute is not null)
+        {
+            RouteResult updated = _router.FindShortestPath(_lastRoute.Origin.Index, _lastRoute.Destination.Index);
+            _lastRoute = updated;
+            ShowRoute(updated);
+            return;
+        }
+
+        _map.SetData(_network.GetNodes(), null);
+    }
+
+    private static string ShortNodeLabel(string name)
+    {
+        const string deliveryPrefix = "Entrega - ";
+        const string centerPrefix = "Centro de Acopio ";
+        if (name.StartsWith(deliveryPrefix, StringComparison.Ordinal))
+        {
+            return name.Substring(deliveryPrefix.Length);
+        }
+
+        if (name.StartsWith(centerPrefix, StringComparison.Ordinal))
+        {
+            return name.Substring(centerPrefix.Length);
+        }
+
+        return name;
     }
 }
