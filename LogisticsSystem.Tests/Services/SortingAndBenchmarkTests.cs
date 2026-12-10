@@ -368,7 +368,7 @@ public class BenchmarkTests
 
         string[] lines = SortBenchmark.ToCsv(results)
             .Split('\n', StringSplitOptions.RemoveEmptyEntries)
-            .Select(l => l.TrimEnd('\n'))
+            .Select(l => l.TrimEnd('\r'))
             .ToArray();
 
 
