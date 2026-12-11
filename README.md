@@ -12,7 +12,7 @@
 | Integrante | Enfoque | Responsabilidades |
 |---|---|---|
 | **CELESTE ANYELIQUE GARZA MAURICIO** | Gestión de datos, despacho y aseguramiento de calidad | Requerimientos, casos de uso, cola de prioridad, pila de auditoría, índices y pruebas |
-| **ROSSEMBERT JARED ORTIZ REYES** | Arquitectura, algoritmos de ruteo y gestión | Viabilidad, riesgos, cronograma, UML de clases, grafo y Dijkstra, benchmark y refactorización |
+| **ROSEMBERT JARED ORTIZ REYES** | Arquitectura, algoritmos de ruteo y gestión | Viabilidad, riesgos, cronograma, UML de clases, grafo y Dijkstra, benchmark y refactorización |
 
 ## Descripción
 
